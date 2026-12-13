@@ -1,0 +1,146 @@
+{
+  "id": "3d-2",
+  "subchapter": "3ד",
+  "title": "משפט הקוסינוסים, שטחים, איזה משפט לבחור",
+  "sections": ["משפט הקוסינוסים", "שטחים", "איזה משפט לבחור", "טעויות נפוצות", "סיכום", "דף נוסחאות – 3ד"],
+  "beats": [
+    { "line": "המשפט השני: c בריבוע", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c", "scene": "cosineLaw" },
+      { "act": "text", "id": "q", "text": "משפט הקוסינוסים", "role": "muted" },
+      { "act": "step", "id": "c", "step": "show", "args": { "items": "la lb lc", "gap": 0.2 } },
+      { "word": "c בריבוע", "act": "tex", "id": "th", "tex": "[[c^2]] [[= a^2 + b^2]] [[- 2ab\\cos\\gamma]]", "big": true },
+      { "word": "c בריבוע", "act": "part", "id": "th", "n": 1 },
+      { "word": "a בריבוע ועוד b בריבוע", "act": "part", "id": "th", "n": 2 },
+      { "word": "פחות 2ab", "act": "part", "id": "th", "n": 3 },
+      { "word": "כאשר גמא היא הזווית", "act": "step", "id": "c", "step": "hi", "args": { "items": "aC", "role": "result" } },
+      { "word": "שמול c", "act": "step", "id": "c", "step": "hi", "args": { "items": "BA lc", "role": "result" } }
+    ]},
+    { "line": "זה נראה כמו פיתגורס עם תוספת", "do": [
+      { "word": "עם תוספת", "act": "mark", "id": "th", "n": 3, "role": "omer" }
+    ]},
+    { "line": "בדיוק. כשגמא שווה 90", "do": [
+      { "word": "כשגמא שווה 90", "act": "step", "id": "c", "step": "show", "args": { "items": "g90 r90 g90c", "gap": 0.3 } },
+      { "word": "הקוסינוס אפס", "act": "tex", "id": "c90", "tex": "\\cos 90^\\circ = 0", "role": "accent" },
+      { "word": "וחוזרים לפיתגורס", "act": "step", "id": "c", "step": "show", "args": { "items": "l90" } },
+      { "word": "וחוזרים לפיתגורס", "act": "mark", "id": "th", "n": 3, "role": "muted" },
+      { "word": "שתי צלעות והזווית שביניהן", "act": "text", "id": "u1", "text": "1. שתי צלעות והזווית ביניהן: מוצאים צלע" },
+      { "word": "שלוש צלעות", "act": "text", "id": "u2", "text": "2. שלוש צלעות: מוצאים זווית" }
+    ]},
+    { "line": "דוגמה ראשונה: a שווה 7", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c2", "scene": "cosineLaw" },
+      { "act": "step", "id": "c2", "step": "hide", "args": { "items": "aC" } },
+      { "word": "a שווה 7", "act": "step", "id": "c2", "step": "show", "args": { "items": "n7" } },
+      { "word": "a שווה 7", "act": "solve", "id": "s", "tex": "a = 7,\\;\\; b = 8,\\;\\; \\gamma = 60^\\circ", "role": "data" },
+      { "word": "b שווה 8", "act": "step", "id": "c2", "step": "show", "args": { "items": "n8" } },
+      { "word": "ביניהן 60", "act": "step", "id": "c2", "step": "show", "args": { "items": "n60" } },
+      { "word": "49 ועוד 64", "act": "solve", "id": "s", "tex": "c^2 = 49 + 64 - 2 \\cdot 56 \\cdot \\tfrac12" },
+      { "word": "113 פחות 56", "act": "solve", "id": "s", "tex": "c^2 = 113 - 56 = 57" },
+      { "word": "בערך 7.55", "act": "step", "id": "c2", "step": "show", "args": { "items": "nc" } },
+      { "word": "בערך 7.55", "act": "solve", "id": "s", "tex": "c = \\sqrt{57} \\approx 7.55", "role": "result" }
+    ]},
+    { "line": "דוגמה שנייה: משולש עם צלעות 5, 7, 8", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c3", "scene": "cosineLaw" },
+      { "act": "step", "id": "c3", "step": "hide", "args": { "items": "CB BA B aC" } },
+      { "word": "צלעות 5, 7, 8", "act": "step", "id": "c3", "step": "show", "args": { "items": "CB5 B5 B5A m5 m7 n8", "gap": 0.15 } },
+      { "word": "צלעות 5, 7, 8", "act": "solve", "id": "s", "tex": "5,\\;\\; 7,\\;\\; 8", "role": "data" },
+      { "word": "מול הצלע 7", "act": "step", "id": "c3", "step": "hi", "args": { "items": "B5A m7", "role": "result" } },
+      { "word": "קוסינוס הזווית שווה", "act": "solve", "id": "s", "tex": "\\cos\\gamma = \\dfrac{25 + 64 - 49}{2 \\cdot 5 \\cdot 8}" },
+      { "word": "40 חלקי 80", "act": "solve", "id": "s", "tex": "\\cos\\gamma = \\dfrac{40}{80} = \\dfrac12" },
+      { "word": "60 מעלות בדיוק", "act": "step", "id": "c3", "step": "show", "args": { "items": "n60" } },
+      { "word": "60 מעלות בדיוק", "act": "solve", "id": "s", "tex": "\\gamma = 60^\\circ", "role": "result" }
+    ]},
+    { "line": "ואם הקוסינוס יוצא שלילי?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c4", "scene": "cosineLaw" },
+      { "act": "step", "id": "c4", "step": "show", "args": { "items": "la lb lc", "gap": 0.1 } },
+      { "act": "text", "id": "q", "text": "ואם $\\cos\\gamma < 0$?", "role": "muted" }
+    ]},
+    { "line": "אז הזווית קהה, בין 90 ל-180", "do": [
+      { "act": "step", "id": "c4", "step": "show", "args": { "items": "g120 g120c a120 l120", "gap": 0.3 } },
+      { "act": "text", "id": "obt", "text": "$\\cos\\gamma < 0$: הזווית קהה", "role": "error" },
+      { "word": "בניגוד לסינוס", "act": "text", "id": "one", "text": "קוסינוס: תשובה אחת, בלי מלכודת", "role": "accent" },
+      { "word": "עדיף למצוא זוויות עם קוסינוס", "act": "text", "id": "pref", "text": "כשיש בחירה: זוויות עם קוסינוס", "role": "result" }
+    ]},
+
+    { "line": "ושטח?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "ar", "scene": "sasArea" },
+      { "act": "text", "id": "q", "text": "שטח משולש", "role": "muted" }
+    ]},
+    { "line": "שטח משולש שווה חצי כפול", "do": [
+      { "act": "step", "id": "ar", "step": "show", "args": { "items": "f" } },
+      { "word": "חצי כפול שתי צלעות", "act": "tex", "id": "S", "tex": "S = [[\\tfrac12\\,a\\,b]] [[\\sin\\gamma]]", "role": "data", "big": true },
+      { "word": "חצי כפול שתי צלעות", "act": "part", "id": "S", "n": 1 },
+      { "word": "סינוס הזווית", "act": "part", "id": "S", "n": 2 },
+      { "word": "סינוס הזווית", "act": "step", "id": "ar", "step": "show", "args": { "items": "h rF lh", "gap": 0.3 } },
+      { "word": "בדוגמה של 7, 8 ו-60", "act": "solve", "id": "s", "tex": "S = \\tfrac12 \\cdot 7 \\cdot 8 \\cdot \\tfrac{\\sqrt3}{2}" },
+      { "word": "14 שורש 3", "act": "solve", "id": "s", "tex": "S = 14\\sqrt3 \\approx 24.25", "role": "result" }
+    ]},
+    { "line": "ושתי הרחבות שימושיות", "do": [
+      { "word": "שטח מקבילית", "act": "step", "id": "ar", "step": "hide", "args": { "items": "h rF lh" } },
+      { "word": "שטח מקבילית", "act": "step", "id": "ar", "step": "show", "args": { "items": "pBD pAD f2", "gap": 0.3 } },
+      { "word": "שטח מקבילית", "act": "tex", "id": "par", "tex": "S_{\\square} = a\\,b\\sin\\alpha", "role": "data" },
+      { "word": "בלי חצי", "act": "mark", "id": "par", "role": "result" },
+      { "word": "ושטח מרובע כלשהו", "act": "step", "id": "ar", "step": "hide", "args": { "items": "CA CB AB aC la lb f pBD pAD f2" } },
+      { "word": "ושטח מרובע כלשהו", "act": "step", "id": "ar", "step": "show", "args": { "items": "quad" } },
+      { "word": "מכפלת האלכסונים", "act": "step", "id": "ar", "step": "show", "args": { "items": "d1 ld1 d2 ld2", "gap": 0.3 } },
+      { "word": "סינוס הזווית שביניהם", "act": "step", "id": "ar", "step": "show", "args": { "items": "aX" } },
+      { "word": "סינוס הזווית שביניהם", "act": "tex", "id": "quad", "tex": "S = \\tfrac12\\,d_1\\,d_2 \\sin\\theta", "role": "data" }
+    ]},
+
+    { "line": "אז בוא נסכם מתי מה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "איזה משפט לבחור" }
+    ]},
+    { "line": "שתי זוויות וצלע: סינוסים", "do": [
+      { "act": "text", "id": "w1", "text": "שתי זוויות וצלע: סינוסים", "role": "data" },
+      { "word": "שתי צלעות והזווית שביניהן", "act": "text", "id": "w2", "text": "שתי צלעות והזווית ביניהן: קוסינוסים", "role": "accent" },
+      { "word": "שלוש צלעות", "act": "text", "id": "w3", "text": "שלוש צלעות: קוסינוסים", "role": "accent" },
+      { "word": "שתי צלעות וזווית שמול", "act": "text", "id": "w4", "text": "שתי צלעות וזווית מול אחת מהן: סינוסים", "role": "data" },
+      { "word": "ולשים לב למלכודת", "act": "text", "id": "w5", "text": "ולשים לב למלכודת!", "role": "error" },
+      { "word": "ובמצבים מסובכים", "act": "clear" },
+      { "word": "ובמצבים מסובכים", "act": "scene", "id": "qs", "scene": "quadSplit" },
+      { "word": "ובמצבים מסובכים", "act": "text", "id": "m", "text": "מרובע: מפרקים למשולשים", "role": "muted" },
+      { "word": "בעזרת אלכסון", "act": "step", "id": "qs", "step": "show", "args": { "items": "AC" } },
+      { "word": "ופותרים משולש", "act": "step", "id": "qs", "step": "show", "args": { "items": "f1" } },
+      { "word": "אחרי משולש", "act": "step", "id": "qs", "step": "show", "args": { "items": "f2" } },
+      { "word": "הצלע המשותפת", "act": "step", "id": "qs", "step": "hi", "args": { "items": "AC", "role": "result" } },
+      { "word": "הצלע המשותפת", "act": "step", "id": "qs", "step": "show", "args": { "items": "lAC" } },
+      { "word": "הגשר ביניהם", "act": "text", "id": "br", "text": "הצלע המשותפת היא הגשר", "role": "result" }
+    ]},
+
+    { "line": "אחת: מחשבון במצב רדיאנים", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "\\sin 30 = -0.988" },
+      { "word": "מחשבון", "act": "cross", "id": "e1" },
+      { "word": "רדיאנים", "act": "fix", "id": "e1", "tex": "\\sin 30^\\circ = 0.5" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\sin B = 0.8 \\;\\Rightarrow\\; B = 53.1^\\circ" },
+      { "word": "האפשרות הקהה", "act": "cross", "id": "e2" },
+      { "word": "במשפט הסינוסים", "act": "fix", "id": "e2", "tex": "B = 53.1^\\circ,\\;\\; B = 126.9^\\circ" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "c^2 = a^2 + b^2 - 2ab\\cos\\alpha" },
+      { "word": "לקחת זווית", "act": "cross", "id": "e3" },
+      { "word": "מול הצלע שמחפשים", "act": "fix", "id": "e3", "tex": "c^2 = a^2 + b^2 - 2ab\\cos\\gamma" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "c \\approx 7.5 \\;\\Rightarrow\\; c^2 \\approx 56.25" },
+      { "word": "ולצבור שגיאות", "act": "cross", "id": "e4" },
+      { "word": "שומרים במחשבון", "act": "fix", "id": "e4", "tex": "c^2 = 57,\\;\\; c = 7.549\\ldots" },
+      { "word": "ומעגלים רק בסוף", "act": "text", "id": "end", "text": "מעגלים רק בסוף", "role": "accent" }
+    ]},
+
+    { "line": "במשולש ישר-זווית: סינוס, קוסינוס, טנגנס", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "tex", "id": "b1", "tex": "\\sin\\alpha,\\;\\; \\cos\\alpha,\\;\\; \\tan\\alpha", "role": "data" },
+      { "word": "סינוסים כשיש זוג", "act": "text", "id": "b2", "text": "סינוסים: כשיש צלע והזווית שמולה", "role": "data" },
+      { "word": "קוסינוסים כשאין", "act": "text", "id": "b3", "text": "קוסינוסים: כשאין זוג כזה", "role": "accent" },
+      { "word": "שטח", "act": "tex", "id": "b4", "tex": "S = \\tfrac12\\,a\\,b\\sin\\gamma", "role": "result" }
+    ]},
+    { "line": "ובפרק הבא יוצאים מהמישור למרחב", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

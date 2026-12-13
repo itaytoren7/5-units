@@ -1,0 +1,6 @@
+/* Chapter 2 scenes: fills that fade smoothly when a step dims them, and the "given" veil.
+   Scoped under .vb-scene-svg so they win over the shared .vb-area / .vb-dot rules. */
+.vb-scene-svg .vb-ch2-fill { transition: fill-opacity calc(600ms / var(--vb-rate)) ease, color calc(300ms / var(--vb-rate)) ease; }
+.vb-scene-svg .vb-ch2-dim { fill: var(--vb-bg); }
+.vb-scene-svg .vb-ch2-ball { stroke: rgb(0 0 0 / 0.25); stroke-width: 1.5; }
+.vb-scene-svg .vb-ch2-ball[data-ring] { stroke: var(--vb-result); stroke-width: 4; stroke-opacity: 1; }

@@ -1,0 +1,3 @@
+/* Chapter 10 scenes: curves draw themselves slower than plain lines; open endpoints on a number line. */
+.vb-ch10-slow .vb-a-draw { animation-duration: calc(1300ms / var(--vb-rate)); }
+.vb-ch10-ring { fill: var(--vb-bg); stroke: currentColor; stroke-width: 3; transform-box: fill-box; transform-origin: center; }

@@ -1,0 +1,112 @@
+{
+  "id": "2a-2",
+  "subchapter": "2א",
+  "title": "עם החזרה ובלי החזרה, ותלות",
+  "sections": ["עם החזרה ובלי החזרה", "תלות ואי-תלות"],
+  "beats": [
+    { "line": "בוא ניקח דוגמה.", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "bag", "scene": "ballBag", "props": { "red": 5, "blue": 3 } }
+    ]},
+    { "line": "בשקית 5 כדורים אדומים", "do": [
+      { "word": "5 כדורים אדומים", "act": "step", "id": "bag", "step": "bag" },
+      { "word": "5 כדורים אדומים", "act": "text", "id": "g", "text": "$5$ אדומים ו-$3$ כחולים", "role": "data" },
+      { "word": "בלי החזרה", "act": "text", "id": "g2", "text": "מוציאים שניים, בלי החזרה", "role": "data" },
+      { "word": "ששניהם אדומים", "act": "text", "id": "ask", "text": "מה ההסתברות ששניהם אדומים?" },
+      { "end": true, "act": "try", "hint": "בשלב השני כבר יש בשקית רק $7$ כדורים" }
+    ]},
+    { "line": "בשלב הראשון 5 מתוך 8", "do": [
+      { "word": "5 מתוך 8", "act": "step", "id": "bag", "step": "pick", "args": { "color": "red", "text": "שלב 1: $\\dfrac58$" } }
+    ]},
+    { "line": "פה כל העניין", "do": [
+      { "word": "נשארו 7 כדורים", "act": "step", "id": "bag", "step": "draw", "args": { "color": "red" } },
+      { "word": "4 שביעיות", "act": "step", "id": "bag", "step": "pick", "args": { "color": "red", "text": "שלב 2: $\\dfrac47$" } },
+      { "word": "כופלים", "act": "solve", "id": "s", "tex": "\\dfrac58 \\cdot \\dfrac47" },
+      { "word": "20 חלקי 56", "act": "solve", "id": "s", "tex": "= \\dfrac{20}{56}" },
+      { "word": "5 חלקי 14", "act": "solve", "id": "s", "tex": "= \\dfrac{5}{14}", "role": "result" }
+    ]},
+
+    { "line": "ומה ההסתברות לכדור אחד מכל צבע?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "probTree", "props": { "branches": [
+        { "id": "R", "label": "אדום", "p": "\\dfrac58", "role": "error", "kids": [{ "id": "R", "label": "אדום", "p": "\\dfrac47", "role": "error" }, { "id": "B", "label": "כחול", "p": "\\dfrac37", "role": "data" }] },
+        { "id": "B", "label": "כחול", "p": "\\dfrac38", "role": "data", "kids": [{ "id": "R", "label": "אדום", "p": "\\dfrac57", "role": "error" }, { "id": "B", "label": "כחול", "p": "\\dfrac27", "role": "data" }] }
+      ] } },
+      { "act": "step", "id": "t", "step": "grow", "args": { "level": 1 } },
+      { "word": "אחד מכל צבע", "act": "step", "id": "t", "step": "grow", "args": { "level": 2 } },
+      { "word": "אחד מכל צבע", "act": "text", "id": "q", "text": "כדור אחד מכל צבע?", "role": "muted" }
+    ]},
+    { "line": "יש שני מסלולים", "do": [
+      { "word": "אדום-כחול:", "act": "step", "id": "t", "step": "path", "args": { "path": "R.B", "value": "\\dfrac{15}{56}", "role": "accent" } },
+      { "word": "אדום-כחול:", "act": "solve", "id": "s", "tex": "\\dfrac58 \\cdot \\dfrac37 = \\dfrac{15}{56}" },
+      { "word": "כחול-אדום:", "act": "step", "id": "t", "step": "path", "args": { "path": "B.R", "value": "\\dfrac{15}{56}", "role": "accent" } },
+      { "word": "כחול-אדום:", "act": "solve", "id": "s", "tex": "\\dfrac38 \\cdot \\dfrac57 = \\dfrac{15}{56}" },
+      { "word": "מחברים", "act": "step", "id": "t", "step": "sum", "args": { "paths": ["R.B", "B.R"], "text": "$\\dfrac{30}{56} = \\dfrac{15}{28}$", "role": "result" } },
+      { "word": "15 חלקי 28", "act": "solve", "id": "s", "tex": "\\dfrac{30}{56} = \\dfrac{15}{28}", "role": "result" }
+    ]},
+    { "line": "ושני כחולים", "do": [
+      { "act": "step", "id": "t", "step": "path", "args": { "path": "B.B", "value": "\\dfrac{6}{56}", "role": "data" } },
+      { "word": "3 שמיניות", "act": "solve", "id": "s", "tex": "\\dfrac38 \\cdot \\dfrac27 = \\dfrac{6}{56}" },
+      { "word": "ובדיקה", "act": "step", "id": "t", "step": "path", "args": { "path": "R.R", "value": "\\dfrac{20}{56}", "role": "result" } },
+      { "word": "20 ועוד 30 ועוד 6", "act": "solve", "id": "s", "tex": "20 + 30 + 6 = 56", "role": "accent" },
+      { "word": "הכול מסתכם ל-1", "act": "step", "id": "t", "step": "sum", "args": { "paths": ["R.R", "R.B", "B.R", "B.B"], "text": "$\\dfrac{56}{56} = 1 \\;\\checkmark$", "role": "accent" } }
+    ]},
+
+    { "line": "ועם החזרה?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "bag", "scene": "ballBag", "props": { "red": 5, "blue": 3 } },
+      { "act": "step", "id": "bag", "step": "bag" },
+      { "act": "text", "id": "w", "text": "עם החזרה", "role": "muted" }
+    ]},
+    { "line": "אז השקית חוזרת", "do": [
+      { "act": "step", "id": "bag", "step": "draw", "args": { "color": "red" } },
+      { "word": "חוזרת למצב ההתחלתי", "act": "step", "id": "bag", "step": "back" },
+      { "word": "חוזרת למצב ההתחלתי", "act": "text", "id": "w2", "text": "הכדור חוזר: השקית כמו בהתחלה" },
+      { "word": "זהות לשלב הראשון", "act": "step", "id": "bag", "step": "pick", "args": { "color": "red", "text": "שלב 2: שוב $\\dfrac58$" } },
+      { "word": "5 שמיניות בריבוע", "act": "solve", "id": "s", "tex": "\\left(\\dfrac58\\right)^2" },
+      { "word": "25 חלקי 64", "act": "solve", "id": "s", "tex": "= \\dfrac{25}{64}", "role": "result" }
+    ]},
+
+    { "line": "מתי מאורעות נקראים בלתי תלויים?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "בלתי תלויים" }
+    ]},
+    { "line": "כשהתרחשות של אחד", "do": [
+      { "act": "text", "id": "d1", "text": "אחד קרה? זה לא משנה את הסיכוי של השני" },
+      { "word": "ההגדרה המתמטית", "act": "tex", "id": "ind", "tex": "[[P(A \\cap B)]] = [[P(A) \\cdot P(B)]]", "role": "data", "big": true },
+      { "word": "לשניהם יחד", "act": "part", "id": "ind", "n": 1 },
+      { "word": "למכפלת ההסתברויות", "act": "part", "id": "ind", "n": 2 }
+    ]},
+    { "line": "דוגמה: מטילים קובייה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "d", "scene": "dieEvents" },
+      { "act": "tex", "id": "ind", "tex": "P(A \\cap B) \\overset{?}{=} P(A) \\cdot P(B)", "role": "data" },
+      { "word": "מטילים קובייה", "act": "step", "id": "d", "step": "faces" },
+      { "word": "יצא זוגי", "act": "step", "id": "d", "step": "event", "args": { "name": "A", "set": [2, 4, 6] } },
+      { "word": "יצא 4 או פחות", "act": "step", "id": "d", "step": "event", "args": { "name": "B", "set": [1, 2, 3, 4], "role": "accent" } },
+      { "word": "של A היא חצי", "act": "solve", "id": "s", "tex": "P(A) = \\dfrac36 = \\dfrac12" },
+      { "word": "של B שני שלישים", "act": "solve", "id": "s", "tex": "P(B) = \\dfrac46 = \\dfrac23" },
+      { "word": "החיתוך הוא 2 או 4", "act": "step", "id": "d", "step": "both" },
+      { "word": "כלומר שליש", "act": "solve", "id": "s", "tex": "P(A \\cap B) = \\dfrac26 = \\dfrac13" },
+      { "word": "וחצי כפול שני שלישים", "act": "solve", "id": "s", "tex": "\\dfrac12 \\cdot \\dfrac23 = \\dfrac13 \\;\\checkmark", "role": "accent" },
+      { "word": "וחצי כפול שני שלישים", "act": "step", "id": "d", "step": "caption", "args": { "text": "$\\dfrac12 \\cdot \\dfrac23 = \\dfrac13$" } },
+      { "word": "אז הם בלתי תלויים", "act": "text", "id": "v", "text": "בלתי תלויים, למרות שזו אותה קובייה", "role": "result" }
+    ]},
+    { "line": "ומה ההבדל בין", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vennSets", "props": { "two": true } },
+      { "act": "step", "id": "v", "step": "space" },
+      { "act": "step", "id": "v", "step": "a" },
+      { "act": "step", "id": "v", "step": "b" },
+      { "act": "text", "id": "q", "text": "זרים, או בלתי תלויים?", "role": "muted" }
+    ]},
+    { "line": "אלה כמעט הפכים", "do": [
+      { "word": "זרים אומר", "act": "step", "id": "v", "step": "apart" },
+      { "word": "זרים אומר", "act": "text", "id": "d1", "text": "זרים: אם $A$ קרה, $B$ בטוח לא קרה" },
+      { "word": "A משפיע מאוד", "act": "text", "id": "d2", "text": "כלומר $A$ משפיע מאוד על $B$", "role": "accent" },
+      { "word": "תמיד תלויים", "act": "text", "id": "d3", "text": "שני מאורעות זרים: תמיד תלויים", "role": "result" },
+      { "word": "תמיד תלויים", "act": "text", "id": "d4", "text": "(כשלכל אחד מהם הסתברות חיובית)", "role": "muted" },
+      { "word": "תמיד תלויים", "act": "tex", "id": "why", "tex": "P(A \\cap B) = 0 \\neq P(A) \\cdot P(B)", "role": "data" }
+    ]}
+  ]
+}

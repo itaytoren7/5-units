@@ -1,0 +1,103 @@
+{
+  "id": "7c-2",
+  "subchapter": "7ג",
+  "title": "עבודה בשלבים, ו״מהר יותר״",
+  "sections": ["מישהו מצטרף או עוזב באמצע", "\"מסיים x שעות מהר יותר\": המשוואה הריבועית"],
+  "beats": [
+    { "line": "ומה אם הם לא עובדים כל הזמן ביחד?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "מצטרף או עוזב באמצע" }
+    ]},
+    { "line": "אז מחלקים לשלבים", "do": [
+      { "act": "text", "id": "rule", "text": "מחלקים לשלבים, ועוקבים אחרי כמות העבודה", "role": "accent" },
+      { "word": "פועל A מסיים", "act": "text", "id": "d1", "text": "A: 10 שעות, B: 15 שעות", "role": "data" },
+      { "word": "התחילו יחד", "act": "text", "id": "d2", "text": "יחד שעתיים, ואז A עוזב", "role": "data" },
+      { "word": "כמה זמן B יסיים", "act": "text", "id": "q", "text": "כמה זמן B יסיים לבדו?" },
+      { "end": true, "act": "try", "hint": "שלב 1: יחד, $\\tfrac{1}{10} + \\tfrac{1}{15}$ בשעה. כמה מהעבודה נשאר?" }
+    ]},
+    { "line": "שלב ראשון: ביחד שעתיים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "d", "text": "A: 10, B: 15. יחד שעתיים, ואז B לבד", "role": "muted" },
+      { "act": "scene", "id": "tk", "scene": "tankFill", "props": { "tanks": [{ "label": "העבודה", "ticks": 6, "role": "accent" }] } },
+      { "word": "ההספק המשותף", "act": "solve", "id": "s", "tex": "\\tfrac{1}{10} + \\tfrac{1}{15}" }
+    ]},
+    { "line": "זה 3 חלקי 30", "do": [
+      { "act": "solve", "id": "s", "tex": "= \\tfrac{3}{30} + \\tfrac{2}{30} = \\tfrac16" },
+      { "word": "כלומר 1 חלקי 6", "act": "step", "id": "tk", "step": "inflow", "args": { "tank": 0, "tex": "\\tfrac16" } },
+      { "word": "בשעתיים עשו", "act": "step", "id": "tk", "step": "run", "args": { "hours": 2, "rates": [0.16666666666666666], "role": "accent", "dur": 2 } },
+      { "word": "בשעתיים עשו", "act": "solve", "id": "s", "tex": "2 \\cdot \\tfrac16 = \\tfrac13" },
+      { "word": "שליש מהעבודה", "act": "step", "id": "tk", "step": "mark", "args": { "tank": 0, "at": 0.3333333333333333, "tex": "\\tfrac13", "role": "accent" } },
+      { "word": "נשארו שני שלישים", "act": "solve", "id": "s", "tex": "1 - \\tfrac13 = \\tfrac23" },
+      { "word": "שלב שני", "act": "step", "id": "tk", "step": "inflow", "args": { "tank": 0, "tex": "\\tfrac{1}{15}" } },
+      { "word": "ההספק 1 חלקי 15", "act": "step", "id": "tk", "step": "run", "args": { "hours": 10, "rates": [0.06666666666666667], "role": "data", "dur": 4 } },
+      { "word": "שני שלישים כפול 15", "act": "solve", "id": "s", "tex": "\\tfrac23 : \\tfrac{1}{15} = \\tfrac23 \\cdot 15 = 10", "role": "result" }
+    ]},
+    { "line": "אז סך הכול 12 שעות", "do": [
+      { "word": "12 שעות", "act": "step", "id": "tk", "step": "top", "args": { "tank": 0, "tex": "2 + 10 = 12", "role": "result" } }
+    ]},
+    { "line": "נכון, ושימו לב מה השאלה שואלת", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "מה השאלה שואלת?", "role": "muted" },
+      { "word": "כמה זמן B עבד לבדו", "act": "text", "id": "a1", "text": "״כמה זמן B עבד לבדו?״ 10 שעות" },
+      { "word": "אחרי כמה זמן הסתיימה", "act": "text", "id": "a2", "text": "״אחרי כמה זמן הסתיימה העבודה?״ 12 שעות" },
+      { "word": "קוראים עד הסוף", "act": "text", "id": "r", "text": "קוראים עד הסוף", "role": "accent" }
+    ]},
+
+    { "line": "וזו השאלה הקלאסית", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "השאלה הקלאסית", "role": "muted" },
+      { "word": "יחד ב-6 שעות", "act": "text", "id": "d1", "text": "שני פועלים יחד: 6 שעות", "role": "data" },
+      { "word": "5 שעות מהר יותר", "act": "text", "id": "d2", "text": "הראשון לבדו: מהר יותר ב-5 שעות", "role": "data" },
+      { "word": "בכמה זמן מסיים", "act": "text", "id": "q", "text": "בכמה זמן מסיים כל אחד לבדו?" },
+      { "end": true, "act": "try", "hint": "השני: $x$ שעות. מי שמהיר יותר צריך פחות זמן" }
+    ]},
+    { "line": "נסמן x את הזמן של השני", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "tb", "scene": "rateTable", "props": { "cols": ["הספק", "זמן", "עבודה"], "rows": ["ראשון", "שני", "יחד"] } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 2, "tex": "1", "role": "muted" } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 2, "tex": "1", "role": "muted" } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 2, "tex": "1", "role": "muted" } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 1, "tex": "6", "role": "data" } },
+      { "word": "הזמן של השני", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 1, "tex": "x", "role": "data" } },
+      { "word": "x ועוד 5", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 1, "tex": "x + 5", "role": "omer" } },
+      { "word": "x ועוד 5", "act": "mistake", "id": "m", "tex": "x + 5" }
+    ]},
+    { "line": "עצור. הראשון מהר יותר", "do": [
+      { "act": "cross", "id": "m" },
+      { "word": "הראשון מסיים ב-x פחות 5", "act": "fix", "id": "m", "tex": "x - 5" },
+      { "word": "הראשון מסיים ב-x פחות 5", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 1, "tex": "x - 5", "role": "data" } },
+      { "word": "מי לוקח יותר זמן", "act": "text", "id": "ask", "text": "לפני שכותבים: מי לוקח יותר זמן?", "role": "accent" }
+    ]},
+    { "line": "אז ההספקים: 1 חלקי x", "do": [
+      { "word": "1 חלקי x", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 0, "tex": "\\tfrac{1}{x}", "role": "accent" } },
+      { "word": "ו-1 חלקי x פחות 5", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 0, "tex": "\\tfrac{1}{x - 5}", "role": "accent" } },
+      { "word": "וביחד", "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 0, "tex": "\\tfrac16", "role": "accent" } },
+      { "word": "וביחד", "act": "step", "id": "tb", "step": "col", "args": { "c": 0, "role": "accent" } }
+    ]},
+    { "line": "המשוואה: 1 חלקי x, ועוד 1 חלקי x פחות 5", "do": [
+      { "act": "tex", "id": "eq", "tex": "\\dfrac1x + \\dfrac{1}{x - 5} = \\dfrac16", "role": "data", "big": true },
+      { "word": "6 כפול x פחות 5, ועוד 6x", "act": "solve", "id": "s", "tex": "6(x - 5) + 6x = x(x - 5)" },
+      { "word": "כלומר 12x", "act": "solve", "id": "s", "tex": "12x - 30 = x^2 - 5x" },
+      { "word": "מסדרים", "act": "solve", "id": "s", "tex": "x^2 - 17x + 30 = 0", "role": "result" }
+    ]},
+    { "line": "פירוק: x פחות 15", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "eq", "tex": "x^2 - 17x + 30 = 0", "role": "data" },
+      { "act": "scene", "id": "tk", "scene": "tankFill", "props": { "tanks": [{ "label": "ראשון", "rate": 0.1, "ticks": 10, "role": "data" }, { "label": "שני", "rate": 0.06666666666666667, "role": "accent" }, { "label": "יחד", "rate": 0.16666666666666666, "ticks": 6, "role": "result" }] } },
+      { "act": "solve", "id": "s", "tex": "(x - 15)(x - 2) = 0" },
+      { "word": "אז x שווה 15 או 2", "act": "solve", "id": "s", "tex": "x = 15,\\;\\; x = 2" }
+    ]},
+    { "line": "ועכשיו הפסילה", "do": [
+      { "word": "מינוס 3 שעות", "act": "solve", "id": "s", "text": "$x = 2$ נפסל: לראשון יוצא זמן שלילי", "role": "error" },
+      { "word": "הראשון ב-10", "act": "solve", "id": "s", "text": "השני: 15 שעות, הראשון: 10", "role": "result" },
+      { "word": "הראשון ב-10", "act": "step", "id": "tk", "step": "inflow", "args": { "tank": 0, "tex": "\\tfrac{1}{10}" } },
+      { "word": "הראשון ב-10", "act": "step", "id": "tk", "step": "inflow", "args": { "tank": 1, "tex": "\\tfrac{1}{15}" } },
+      { "word": "בדיקה", "act": "step", "id": "tk", "step": "inflow", "args": { "tank": 2, "tex": "\\tfrac16" } },
+      { "word": "בדיקה", "act": "step", "id": "tk", "step": "run", "args": { "hours": 6, "dur": 3.5 } },
+      { "word": "5 חלקי 30", "act": "solve", "id": "s", "tex": "\\tfrac{1}{15} + \\tfrac{1}{10} = \\tfrac{5}{30} = \\tfrac16 \\;\\checkmark", "role": "accent" },
+      { "word": "מתאים", "act": "step", "id": "tk", "step": "top", "args": { "tank": 0, "tex": "0.6", "role": "data" } },
+      { "word": "מתאים", "act": "step", "id": "tk", "step": "top", "args": { "tank": 1, "tex": "0.4", "role": "accent" } },
+      { "word": "מתאים", "act": "step", "id": "tk", "step": "top", "args": { "tank": 2, "tex": "1", "role": "result" } }
+    ]}
+  ]
+}

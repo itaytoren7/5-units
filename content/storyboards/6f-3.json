@@ -1,0 +1,94 @@
+{
+  "id": "6f-3",
+  "subchapter": "6ו",
+  "title": "נפח גוף סיבוב, וסיום הסדרה",
+  "sections": ["נפח גוף סיבוב", "טעויות נפוצות", "סיכום וסיום הסדרה", "דף נוסחאות – 6ו"],
+  "beats": [
+    { "line": "ונפח של גוף סיבוב?", "do": [
+      { "act": "title", "text": "נפח גוף סיבוב" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.6, 4.8], "y": [-2.6, 2.7], "xTicks": [4] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "sqrt(x)", "from": 0, "to": 4, "role": "data", "label": "\\sqrt{x}", "at": [2.4, 2.0] } }
+    ]},
+    { "line": "תדמיין שמסובבים את השטח", "do": [
+      { "word": "את השטח שמתחת לגרף", "act": "step", "id": "g", "step": "area", "args": { "on": "f", "from": 0, "to": 4, "role": "data" } },
+      { "word": "כמו במחרטה", "act": "step", "id": "g", "step": "solid", "args": { "on": "f", "from": 0, "to": 4, "n": 10 } },
+      { "word": "הנפח שלו", "act": "tex", "id": "v", "tex": "V = \\pi\\int_a^b [[f^2(x)]]\\,dx", "role": "data", "big": true },
+      { "word": "f בריבוע", "act": "part", "id": "v", "n": 1 }
+    ]},
+    { "line": "למה f בריבוע?", "do": [
+      { "act": "mark", "id": "v", "n": 1, "role": "omer" }
+    ]},
+    { "line": "כי כל פרוסה דקה", "do": [
+      { "word": "עיגול עם רדיוס f של x", "act": "step", "id": "g", "step": "disc", "args": { "on": "f", "x": 2.6, "label": "r = f(x)" } },
+      { "word": "פאי רדיוס בריבוע", "act": "text", "id": "slice", "text": "פרוסה: עיגול, שטח $\\pi f^2(x)$", "role": "result" },
+      { "word": "מחברים את כל הפרוסות", "act": "mark", "id": "v", "n": 1, "role": "result" }
+    ]},
+    { "line": "דוגמה: שורש x מ-0 עד 4", "do": [
+      { "word": "f בריבוע הוא פשוט x", "act": "try", "hint": "$V = \\pi\\int_0^4 (\\sqrt{x})^2\\,dx$" },
+      { "word": "f בריבוע הוא פשוט x", "act": "solve", "id": "s", "tex": "f^2(x) = (\\sqrt{x})^2 = x" },
+      { "word": "16 חלקי 2", "act": "solve", "id": "s", "tex": "\\int_0^4 x\\,dx = \\dfrac{16}{2} = 8" },
+      { "word": "הנפח: 8 פאי", "act": "solve", "id": "s", "tex": "V = 8\\pi", "role": "result" }
+    ]},
+    { "line": "ואם מסובבים את השטח שבין שני גרפים?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.3, 1.35], "y": [-1.2, 1.25], "xTicks": [1] } },
+      { "act": "text", "id": "h", "text": "סיבוב השטח שבין שני גרפים", "role": "muted" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x", "from": 0, "to": 1, "role": "data", "label": "y = x", "at": [0.55, 0.82] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "p", "f": "x^2", "from": 0, "to": 1, "role": "result", "label": "y = x^2", "at": [1.08, 0.62], "delay": 0.4 } },
+      { "act": "step", "id": "g", "step": "area", "args": { "on": "f", "under": "p", "from": 0, "to": 1, "role": "accent", "delay": 0.8 } }
+    ]},
+    { "line": "מקבלים גוף עם חור באמצע", "do": [
+      { "act": "step", "id": "g", "step": "solid", "args": { "f": "x", "g": "x^2", "from": 0, "to": 1, "n": 8 } },
+      { "word": "הנפח הוא פאי כפול", "act": "tex", "id": "v", "tex": "V = \\pi\\int_a^b \\big([[f^2 - g^2]]\\big)\\,dx", "role": "data", "big": true },
+      { "word": "העליונה בריבוע", "act": "part", "id": "v", "n": 1 },
+      { "word": "הפרש של ריבועים", "act": "mark", "id": "v", "n": 1, "role": "accent" },
+      { "word": "לא ריבוע של הפרש", "act": "mistake", "id": "m", "tex": "\\pi\\int (f - g)^2\\,dx" },
+      { "word": "לא ריבוע של הפרש", "act": "cross", "id": "m" },
+      { "word": "לא ריבוע של הפרש", "act": "fix", "id": "m", "tex": "\\pi\\int (f^2 - g^2)\\,dx" },
+      { "word": "פאי כפול אינטגרל של x בריבוע", "act": "solve", "id": "s", "tex": "V = \\pi\\int_0^1 (x^2 - x^4)\\,dx" },
+      { "word": "שליש פחות חמישית", "act": "solve", "id": "s", "tex": "= \\pi\\left(\\tfrac13 - \\tfrac15\\right) = \\dfrac{2\\pi}{15}", "role": "result" }
+    ]},
+
+    { "line": "אחת: לשכוח את C", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "\\int \\cos x\\,dx = \\sin x" },
+      { "word": "לשכוח את C", "act": "cross", "id": "e1" },
+      { "word": "באינטגרל לא מסוים", "act": "fix", "id": "e1", "tex": "\\sin x + C" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\int_0^2 (x^2 - 1)\\,dx = \\tfrac23" },
+      { "word": "באינטגרל אחד", "act": "cross", "id": "e2" },
+      { "word": "באינטגרל אחד", "act": "fix", "id": "e2", "tex": "\\tfrac23 + \\tfrac43 = 2" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "F(a) - F(b)" },
+      { "word": "להחליף את סדר הגבולות", "act": "cross", "id": "e3" },
+      { "word": "F של a פחות F של b", "act": "fix", "id": "e3", "tex": "F(b) - F(a)" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "V = \\int_0^4 \\sqrt{x}\\,dx" },
+      { "word": "לשכוח את פאי או את הריבוע", "act": "cross", "id": "e4" },
+      { "word": "לשכוח את פאי או את הריבוע", "act": "fix", "id": "e4", "tex": "V = \\pi\\int_0^4 x\\,dx" },
+      { "word": "חמש", "act": "mistake", "id": "e5", "tex": "\\int e^{x^2}\\,dx = \\dfrac{e^{x^2}}{2x}" },
+      { "word": "כשהיא לא לינארית", "act": "cross", "id": "e5" },
+      { "word": "רק לפנימית לינארית", "act": "fix", "id": "e5", "tex": "\\int e^{2x}\\,dx = \\dfrac{e^{2x}}{2}" }
+    ]},
+
+    { "line": "אינטגרל הוא הפעולה ההפוכה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "text", "id": "r1", "text": "אינטגרל: הפעולה ההפוכה לגזירה", "role": "data" },
+      { "word": "וכל תשובה נבדקת", "act": "text", "id": "r2", "text": "כל תשובה נבדקת בגזירה", "role": "accent" },
+      { "word": "אינטגרל מסוים", "act": "tex", "id": "r3", "tex": "\\int_a^b f(x)\\,dx = F(b) - F(a)", "role": "data" },
+      { "word": "שטח: משרטטים", "act": "text", "id": "r4", "text": "שטח: משרטטים, חיתוכים, עליונה פחות תחתונה", "role": "data" },
+      { "word": "ונפח", "act": "tex", "id": "r5", "tex": "V = \\pi\\int_a^b f^2(x)\\,dx", "role": "data" }
+    ]},
+    { "line": "ובזה סיימנו את כל הסדרה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיימנו את הסדרה" },
+      { "word": "סדרות", "act": "text", "id": "t1", "text": "סדרות   ·   הסתברות   ·   גאומטריה", "role": "muted" },
+      { "word": "מרחב", "act": "text", "id": "t2", "text": "מרחב   ·   מרוכבים   ·   חדו״א", "role": "muted" }
+    ]},
+    { "line": "והעצה האחרונה", "do": [
+      { "word": "רק תרגול", "act": "text", "id": "tip", "text": "תרגול מבחני בגרות קודמים, עם שעון", "role": "accent" },
+      { "word": "בהצלחה", "act": "title", "text": "בהצלחה!" },
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

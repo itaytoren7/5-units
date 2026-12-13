@@ -1,0 +1,135 @@
+{
+  "id": "8b-3",
+  "subchapter": "8ב",
+  "title": "דוגמה בסגנון בגרות, טעויות וסיכום",
+  "sections": ["דוגמה בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 8ב"],
+  "beats": [
+    { "line": "שאלה מלאה. נתונה האליפסה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "שאלה בסגנון בגרות", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6.5, 6.5], "y": [-4, 6], "ticks": 0 } },
+      { "word": "נתונה האליפסה", "act": "tex", "id": "g", "tex": "9x^2 + 25y^2 = 225", "role": "data" },
+      { "word": "נתונה האליפסה", "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 5, "b": 3, "role": "data" } },
+      { "word": "ומוקדיה F1 ו-F2", "act": "step", "id": "pl", "step": "point", "args": { "id": "F1", "x": -4, "y": 0, "label": "F_1", "pos": "s", "role": "accent" } },
+      { "word": "ומוקדיה F1 ו-F2", "act": "step", "id": "pl", "step": "point", "args": { "id": "F2", "x": 4, "y": 0, "label": "F_2", "pos": "s", "role": "accent", "delay": 0.3 } },
+      { "word": "סעיף א", "act": "text", "id": "a", "text": "א. קודקודים ומוקדים" },
+      { "word": "סעיף ב", "act": "text", "id": "b", "text": "ב. הראו ש-$y = 0.8x + 5$ משיק, ומצאו את $M$" },
+      { "word": "הראו שהישר", "act": "step", "id": "pl", "step": "line", "args": { "id": "l", "m": 0.8, "q": 5, "role": "text" } },
+      { "word": "סעיף ג", "act": "text", "id": "c", "text": "ג. המשיק מול המעגל $x^2 + y^2 = 9$" },
+      { "word": "נתון המעגל", "act": "step", "id": "pl", "step": "circle", "args": { "id": "c", "cx": 0, "cy": 0, "r": 3, "role": "muted" } },
+      { "word": "סעיף ד", "act": "text", "id": "d", "text": "ד. $MF_1 + MF_2$, ושטח $\\triangle MF_1F_2$" },
+      { "end": true, "act": "try", "hint": "חלקו ב-$225$. $c^2$ הוא המכנה הגדול פחות הקטן" }
+    ]},
+    { "line": "סעיף א. מחלקים ב-225", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "א. קודקודים ומוקדים", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6.5, 6.5], "y": [-4, 6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 5, "b": 3, "role": "data" } },
+      { "word": "מחלקים ב-225", "act": "solve", "id": "s", "tex": "\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1" },
+      { "word": "a שווה 5", "act": "solve", "id": "s", "tex": "a = 5,\\;\\; b = 3" },
+      { "word": "קודקודים 5 פסיק 0", "act": "solve", "id": "s", "tex": "(\\pm 5,\\, 0),\\;\\; (0,\\, \\pm 3)" },
+      { "word": "קודקודים 5 פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "V1", "x": 5, "y": 0, "label": "(5,0)", "pos": "ne", "role": "text" } },
+      { "word": "מינוס 5 פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "V2", "x": -5, "y": 0, "label": "(-5,0)", "pos": "nw", "role": "text" } },
+      { "word": "0 פסיק 3", "act": "step", "id": "pl", "step": "point", "args": { "id": "V3", "x": 0, "y": 3, "label": "(0,3)", "pos": "ne", "role": "text" } },
+      { "word": "0 פסיק מינוס 3", "act": "step", "id": "pl", "step": "point", "args": { "id": "V4", "x": 0, "y": -3, "label": "(0,-3)", "pos": "se", "role": "text" } },
+      { "word": "c בריבוע 25 פחות 9", "act": "solve", "id": "s", "tex": "c^2 = 25 - 9 = 16,\\;\\; c = 4" },
+      { "word": "מוקדים 4 פסיק 0", "act": "solve", "id": "s", "tex": "F_1(-4,\\, 0),\\;\\; F_2(4,\\, 0)", "role": "result" },
+      { "word": "מוקדים 4 פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "F2", "x": 4, "y": 0, "label": "F_2", "pos": "s", "role": "accent" } },
+      { "word": "ומינוס 4 פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "F1", "x": -4, "y": 0, "label": "F_1", "pos": "s", "role": "accent" } }
+    ]},
+    { "line": "סעיף ב. מציבים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ב. מציבים $y = 0.8x + 5$", "role": "muted" },
+      { "word": "9x בריבוע ועוד 25 כפול", "act": "solve", "id": "s", "tex": "9x^2 + 25\\,(0.8x + 5)^2 = 225" },
+      { "word": "הריבוע", "act": "solve", "id": "s", "tex": "(0.8x + 5)^2 = 0.64x^2 + 8x + 25" },
+      { "word": "כפול 25", "act": "solve", "id": "s", "tex": "25\\,(0.8x + 5)^2 = 16x^2 + 200x + 625" },
+      { "word": "יחד", "act": "solve", "id": "s", "tex": "25x^2 + 200x + 400 = 0" },
+      { "word": "מחלקים ב-25", "act": "solve", "id": "s", "tex": "x^2 + 8x + 16 = 0", "role": "result" }
+    ]},
+    { "line": "זה x ועוד 4 בריבוע!", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ב. נקודת ההשקה", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6.5, 6.5], "y": [-4, 6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 5, "b": 3, "role": "data" } },
+      { "act": "step", "id": "pl", "step": "line", "args": { "id": "l", "m": 0.8, "q": 5, "role": "text" } },
+      { "act": "solve", "id": "s", "tex": "(x + 4)^2 = 0" },
+      { "word": "דיסקרימיננטה אפס", "act": "solve", "id": "s", "tex": "\\Delta = 0,\\;\\; x = -4", "role": "accent" },
+      { "word": "אז משיק", "act": "step", "id": "pl", "step": "hi", "args": { "ids": ["l"], "role": "accent" } },
+      { "word": "ו-y שווה 0.8", "act": "solve", "id": "s", "tex": "y = 0.8 \\cdot (-4) + 5 = 1.8" },
+      { "word": "M היא", "act": "solve", "id": "s", "tex": "M(-4,\\, 1.8)", "role": "result" },
+      { "word": "M היא", "act": "step", "id": "pl", "step": "point", "args": { "id": "M", "x": -4, "y": 1.8, "label": "M(-4, 1.8)", "pos": "se", "role": "result" } }
+    ]},
+    { "line": "סעיף ג. מעגל במרכז הראשית", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ג. המשיק מול המעגל $x^2 + y^2 = 9$", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6.5, 6.5], "y": [-4, 6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 5, "b": 3, "role": "muted" } },
+      { "act": "step", "id": "pl", "step": "line", "args": { "id": "l", "m": 0.8, "q": 5, "role": "accent" } },
+      { "act": "step", "id": "pl", "step": "dim", "args": { "ids": ["e"] } },
+      { "word": "מעגל במרכז הראשית", "act": "step", "id": "pl", "step": "circle", "args": { "id": "c", "cx": 0, "cy": 0, "r": 3, "role": "data" } },
+      { "word": "מעגל במרכז הראשית", "act": "step", "id": "pl", "step": "point", "args": { "id": "O", "x": 0, "y": 0, "role": "data" } },
+      { "word": "כופלים ב-5", "act": "solve", "id": "s", "tex": "5y = 4x + 25" },
+      { "word": "כלומר 4x פחות 5y", "act": "solve", "id": "s", "tex": "4x - 5y + 25 = 0" },
+      { "word": "מרחק הראשית", "act": "step", "id": "pl", "step": "perp", "args": { "id": "h", "from": "O", "a": 4, "b": -5, "c": 25, "role": "result", "label": "3.9", "pos": "ne" } },
+      { "word": "מרחק הראשית", "act": "solve", "id": "s", "tex": "d = \\dfrac{25}{\\sqrt{16 + 25}} = \\dfrac{25}{\\sqrt{41}} \\approx 3.9" },
+      { "word": "גדול מ-3", "act": "text", "id": "res", "text": "$d > R$: הישר לא פוגש את המעגל", "role": "result" }
+    ]},
+    { "line": "סעיף ד. M היא", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ד. $MF_1 + MF_2$, ושטח המשולש", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6.5, 6.5], "y": [-4, 6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 5, "b": 3, "role": "data" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "F1", "x": -4, "y": 0, "label": "F_1", "pos": "s", "role": "accent" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "F2", "x": 4, "y": 0, "label": "F_2", "pos": "s", "role": "accent" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "M", "x": -4, "y": 1.8, "label": "M", "pos": "nw", "role": "result" } },
+      { "word": "אותו x", "act": "step", "id": "pl", "step": "segment", "args": { "id": "MF1", "from": "M", "to": "F1", "label": "1.8", "pos": "e", "role": "accent" } },
+      { "word": "פשוט 1.8", "act": "solve", "id": "s", "tex": "MF_1 = 1.8" }
+    ]},
+    { "line": "ו-MF2, ל-4 פסיק 0", "do": [
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "MF2", "from": "M", "to": "F2", "role": "accent" } },
+      { "word": "והשורש הוא 8.2", "act": "solve", "id": "s", "tex": "MF_2 = \\sqrt{64 + 3.24} = 8.2" },
+      { "word": "והשורש הוא 8.2", "act": "step", "id": "pl", "step": "label", "args": { "id": "l82", "x": 2, "y": 0.45, "text": "8.2", "pos": "n", "role": "accent" } },
+      { "word": "סכום", "act": "solve", "id": "s", "tex": "MF_1 + MF_2 = 10 = 2a \\;\\checkmark", "role": "accent" },
+      { "word": "ושטח המשולש", "act": "step", "id": "pl", "step": "poly", "args": { "id": "tri", "pts": ["M", "F1", "F2"], "role": "result" } },
+      { "word": "הבסיס F1 F2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "base", "from": "F1", "to": "F2", "label": "8", "pos": "s", "along": 0.7, "role": "result" } },
+      { "word": "שהוא ניצב לבסיס", "act": "step", "id": "pl", "step": "angle", "args": { "id": "ra", "at": "F1", "u": "M", "v": "F2", "role": "result" } },
+      { "word": "7.2", "act": "solve", "id": "s", "tex": "S = \\tfrac12 \\cdot 8 \\cdot 1.8 = 7.2", "role": "result" }
+    ]},
+
+    { "line": "אחת: c בריבוע שווה a בריבוע ועוד", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "c^2 = a^2 + b^2" },
+      { "word": "לא!", "act": "cross", "id": "e1" },
+      { "word": "פחות b בריבוע", "act": "fix", "id": "e1", "tex": "c^2 = a^2 - b^2" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\tfrac{x^2}{25} + \\tfrac{y^2}{9} = 1:\\;\\; PF_1 + PF_2 = 5" },
+      { "word": "a הוא חצי הציר", "act": "cross", "id": "e2" },
+      { "word": "וגם סכום המרחקים", "act": "fix", "id": "e2", "tex": "PF_1 + PF_2 = 2a = 10" }
+    ]},
+    { "line": "שלוש: לשים את המוקדים", "do": [
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "\\tfrac{x^2}{9} + \\tfrac{y^2}{16} = 1:\\;\\; F(\\pm\\sqrt7,\\, 0)" },
+      { "word": "הם על הציר הגדול", "act": "cross", "id": "e3" },
+      { "word": "המכנה הגדול", "act": "fix", "id": "e3", "tex": "F(0,\\, \\pm\\sqrt7)" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "(x + k)^2 = x^2 + k^2" },
+      { "word": "בשלמותו", "act": "cross", "id": "e4" },
+      { "word": "2kx", "act": "fix", "id": "e4", "tex": "(x + k)^2 = x^2 + 2kx + k^2" }
+    ]},
+
+    { "line": "אז מה לוקחים מכאן?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "אליפסה היא הנקודות", "do": [
+      { "act": "text", "id": "b1", "text": "אליפסה: $PF_1 + PF_2 = 2a$" },
+      { "word": "המשוואה הקנונית", "act": "tex", "id": "b2", "tex": "\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1", "role": "data" },
+      { "word": "ו-c בריבוע", "act": "text", "id": "b3", "text": "$c^2$: המכנה הגדול פחות הקטן" },
+      { "word": "המוקדים על הציר הגדול", "act": "text", "id": "b4", "text": "המוקדים על הציר הגדול" },
+      { "word": "אליפסה מנתונים", "act": "text", "id": "b5", "text": "אליפסה מנתונים: הגדרה או הצבה" },
+      { "word": "וישר מול אליפסה", "act": "text", "id": "b6", "text": "ישר מול אליפסה: מציבים, וסימן $\\Delta$", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא: פרבולה", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

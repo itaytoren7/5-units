@@ -1,0 +1,134 @@
+{
+  "id": "3d-1",
+  "subchapter": "3ד",
+  "title": "משולש ישר-זווית ומשפט הסינוסים",
+  "sections": ["פתיחה", "משולש ישר-זווית", "משפט הסינוסים", "המלכודת של משפט הסינוסים"],
+  "beats": [
+    { "line": "תת-פרק אחרון בגאומטריה", "do": [
+      { "act": "title", "text": "טריגונומטריה במישור", "sub": "תת-פרק 3ד" }
+    ]},
+    { "line": "כן, וזה הבסיס לפרק הבא", "do": [
+      { "word": "טריגונומטריה במרחב", "act": "text", "id": "next", "text": "הבסיס לפרק הבא: טריגונומטריה במרחב", "role": "muted" },
+      { "word": "במצב מעלות", "act": "text", "id": "deg", "text": "המחשבון במצב מעלות", "role": "accent" }
+    ]},
+
+    { "line": "סינוס, קוסינוס, טנגנס.", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r", "scene": "trigRight" },
+      { "act": "text", "id": "q", "text": "משולש ישר-זווית, זווית חדה $\\alpha$", "role": "muted" }
+    ]},
+    { "line": "עבור זווית חדה אלפא", "do": [
+      { "word": "הניצב שמול הזווית", "act": "step", "id": "r", "step": "show", "args": { "items": "lOpp" } },
+      { "word": "הניצב שמול הזווית", "act": "step", "id": "r", "step": "hi", "args": { "items": "BC lOpp", "role": "data" } },
+      { "word": "חלקי היתר", "act": "step", "id": "r", "step": "show", "args": { "items": "lHyp" } },
+      { "word": "חלקי היתר", "act": "step", "id": "r", "step": "hi", "args": { "items": "AB lHyp", "role": "data" } },
+      { "word": "חלקי היתר", "act": "text", "id": "sin", "text": "$\\sin\\alpha$: הניצב שמול חלקי היתר", "role": "data" },
+      { "word": "קוסינוס הוא", "act": "step", "id": "r", "step": "plain", "args": { "items": "*" } },
+      { "word": "הניצב שליד", "act": "step", "id": "r", "step": "show", "args": { "items": "lAdj" } },
+      { "word": "הניצב שליד", "act": "step", "id": "r", "step": "hi", "args": { "items": "CA lAdj", "role": "accent" } },
+      { "word": "חלקי היתר", "act": "step", "id": "r", "step": "hi", "args": { "items": "AB lHyp", "role": "accent" } },
+      { "word": "חלקי היתר", "act": "text", "id": "cos", "text": "$\\cos\\alpha$: הניצב שליד חלקי היתר", "role": "accent" },
+      { "word": "טנגנס הוא", "act": "step", "id": "r", "step": "plain", "args": { "items": "*" } },
+      { "word": "הניצב שמול", "act": "step", "id": "r", "step": "hi", "args": { "items": "BC lOpp", "role": "result" } },
+      { "word": "חלקי הניצב שליד", "act": "step", "id": "r", "step": "hi", "args": { "items": "CA lAdj", "role": "result" } },
+      { "word": "חלקי הניצב שליד", "act": "text", "id": "tan", "text": "$\\tan\\alpha$: הניצב שמול חלקי הניצב שליד", "role": "result" }
+    ]},
+    { "line": "לפי מה שיש ומה שרוצים", "do": [
+      { "act": "step", "id": "r", "step": "plain", "args": { "items": "*" } },
+      { "word": "אילו שתי צלעות", "act": "text", "id": "ask", "text": "איזו צלע ידועה, ואיזו מחפשים?", "role": "muted" },
+      { "word": "ניצב שמול ויתר", "act": "step", "id": "r", "step": "hi", "args": { "items": "BC AB", "role": "data" } },
+      { "word": "ניצב שליד ויתר", "act": "step", "id": "r", "step": "plain", "args": { "items": "*" } },
+      { "word": "ניצב שליד ויתר", "act": "step", "id": "r", "step": "hi", "args": { "items": "CA AB", "role": "accent" } },
+      { "word": "שני ניצבים", "act": "step", "id": "r", "step": "plain", "args": { "items": "*" } },
+      { "word": "שני ניצבים", "act": "step", "id": "r", "step": "hi", "args": { "items": "BC CA", "role": "result" } }
+    ]},
+    { "line": "וטיפ שישמש הרבה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r2", "scene": "trigRight" },
+      { "act": "step", "id": "r2", "step": "hide", "args": { "items": "AB BC CA rC aA" } },
+      { "act": "text", "id": "tip", "text": "טיפ: משולש שווה שוקיים", "role": "muted" },
+      { "word": "במשולש שווה שוקיים", "act": "step", "id": "r2", "step": "show", "args": { "items": "isoT it1 it2", "gap": 0.2 } },
+      { "word": "מורידים גובה לבסיס", "act": "step", "id": "r2", "step": "show", "args": { "items": "iAlt iR", "gap": 0.3 } },
+      { "word": "שני משולשים ישרי-זווית", "act": "step", "id": "r2", "step": "show", "args": { "items": "iF1 iF2", "gap": 0.4 } },
+      { "word": "שני משולשים ישרי-זווית", "act": "text", "id": "two", "text": "גובה לבסיס: שני משולשים ישרי-זווית", "role": "accent" },
+      { "word": "בטריגונומטריה במרחב", "act": "text", "id": "space", "text": "(ישמש מאוד בפרק 4)", "role": "muted" }
+    ]},
+
+    { "line": "ומה עושים כשהמשולש לא ישר-זווית?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "sineLaw" },
+      { "act": "text", "id": "q", "text": "משולש כלשהו", "role": "muted" }
+    ]},
+    { "line": "יש שני משפטים. הראשון, משפט הסינוסים", "do": [
+      { "act": "step", "id": "s", "step": "show", "args": { "items": "la lb lc", "gap": 0.2 } },
+      { "word": "משפט הסינוסים", "act": "text", "id": "q", "text": "משפט הסינוסים", "role": "muted" },
+      { "word": "צלע חלקי הסינוס של הזווית שמולה", "act": "step", "id": "s", "step": "hi", "args": { "items": "la aA", "role": "data" } },
+      { "word": "a חלקי סינוס אלפא", "act": "tex", "id": "th", "tex": "[[\\dfrac{a}{\\sin\\alpha}]] [[= \\dfrac{b}{\\sin\\beta}]] [[= \\dfrac{c}{\\sin\\gamma}]] [[= 2R]]" },
+      { "word": "a חלקי סינוס אלפא", "act": "part", "id": "th", "n": 1 },
+      { "word": "a חלקי סינוס אלפא", "act": "mark", "id": "th", "n": 1, "role": "data" },
+      { "word": "b חלקי סינוס בטא", "act": "part", "id": "th", "n": 2 },
+      { "word": "b חלקי סינוס בטא", "act": "mark", "id": "th", "n": 2, "role": "accent" },
+      { "word": "b חלקי סינוס בטא", "act": "step", "id": "s", "step": "hi", "args": { "items": "lb aB", "role": "accent" } },
+      { "word": "c חלקי סינוס גמא", "act": "part", "id": "th", "n": 3 },
+      { "word": "c חלקי סינוס גמא", "act": "mark", "id": "th", "n": 3, "role": "result" },
+      { "word": "c חלקי סינוס גמא", "act": "step", "id": "s", "step": "hi", "args": { "items": "lc aC", "role": "result" } },
+      { "word": "שווה ל-2R", "act": "part", "id": "th", "n": 4 },
+      { "word": "שווה ל-2R", "act": "step", "id": "s", "step": "show", "args": { "items": "circ O" } },
+      { "word": "פעמיים רדיוס", "act": "step", "id": "s", "step": "show", "args": { "items": "diam l2R" } }
+    ]},
+    { "line": "כשיודעים צלע והזווית שמולה", "do": [
+      { "act": "text", "id": "w1", "text": "מתי: יש צלע והזווית שמולה, ועוד נתון", "role": "accent" },
+      { "word": "שתי זוויות וצלע", "act": "text", "id": "w2", "text": "שתי זוויות וצלע" },
+      { "word": "שתי צלעות וזווית", "act": "text", "id": "w3", "text": "שתי צלעות וזווית שמול אחת מהן" },
+      { "word": "רדיוס המעגל החוסם", "act": "text", "id": "w4", "text": "רדיוס המעגל החוסם" }
+    ]},
+    { "line": "דוגמה: במשולש ABC, AB שווה 10", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "e", "scene": "sineLawExample" },
+      { "word": "AB שווה 10", "act": "solve", "id": "s", "tex": "AB = 10,\\;\\; \\angle B = 45^\\circ,\\;\\; \\angle C = 60^\\circ", "role": "data" },
+      { "word": "מצא את AC", "act": "step", "id": "e", "step": "show", "args": { "items": "lq" } },
+      { "word": "מצא את AC", "act": "text", "id": "ask", "text": "מצא את $AC$" },
+      { "word": "AB מול זווית C", "act": "step", "id": "e", "step": "hi", "args": { "items": "AB l10 aC", "role": "data" } },
+      { "word": "ו-AC מול זווית B", "act": "step", "id": "e", "step": "hi", "args": { "items": "CA lq aB", "role": "accent" } },
+      { "word": "אז AC שווה", "act": "solve", "id": "s", "tex": "\\dfrac{AC}{\\sin 45^\\circ} = \\dfrac{10}{\\sin 60^\\circ}" },
+      { "word": "חלקי סינוס 60", "act": "solve", "id": "s", "tex": "AC = \\dfrac{10 \\sin 45^\\circ}{\\sin 60^\\circ}" },
+      { "word": "בערך 8.16", "act": "step", "id": "e", "step": "hide", "args": { "items": "lq" } },
+      { "word": "בערך 8.16", "act": "step", "id": "e", "step": "show", "args": { "items": "lAC" } },
+      { "word": "בערך 8.16", "act": "solve", "id": "s", "tex": "AC \\approx 8.16", "role": "result" }
+    ]},
+    { "line": "ודוגמה לרדיוס", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "דוגמה: רדיוס המעגל החוסם", "role": "muted" },
+      { "act": "tex", "id": "th", "tex": "\\dfrac{a}{\\sin\\alpha} = 2R", "role": "data", "big": true },
+      { "word": "זווית A היא 30", "act": "solve", "id": "s", "tex": "\\angle A = 30^\\circ,\\;\\; a = 5", "role": "data" },
+      { "word": "2R שווה 5 חלקי חצי", "act": "solve", "id": "s", "tex": "2R = \\dfrac{5}{\\sin 30^\\circ} = \\dfrac{5}{\\frac12} = 10" },
+      { "word": "ו-R שווה 5", "act": "solve", "id": "s", "tex": "R = 5", "role": "result" }
+    ]},
+
+    { "line": "שמעתי שיש פה מלכודת", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "המלכודת של משפט הסינוסים" }
+    ]},
+    { "line": "כשמוצאים זווית בעזרת סינוס", "do": [
+      { "word": "שתי זוויות בין 0 ל-180", "act": "text", "id": "two", "text": "שתי זוויות בין $0^\\circ$ ל-$180^\\circ$ עם אותו סינוס" },
+      { "word": "אלפא, ו-180 פחות אלפא", "act": "tex", "id": "id", "tex": "\\sin\\alpha = \\sin(180^\\circ - \\alpha)", "role": "data", "big": true },
+      { "word": "המחשבון נותן", "act": "text", "id": "calc", "text": "המחשבון נותן רק את הזווית החדה", "role": "error" }
+    ]},
+    { "line": "בודקים. דוגמה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "a", "scene": "ambiguousCase" },
+      { "word": "a שווה 5", "act": "solve", "id": "s", "tex": "a = 5,\\;\\; b = 8,\\;\\; \\angle A = 30^\\circ", "role": "data" },
+      { "word": "סינוס B שווה", "act": "solve", "id": "s", "tex": "\\sin B = \\dfrac{8 \\cdot \\frac12}{5} = 0.8" },
+      { "word": "B יכולה להיות", "act": "step", "id": "a", "step": "show", "args": { "items": "swing" } },
+      { "word": "53.1", "act": "step", "id": "a", "step": "show", "args": { "items": "B2 CB2 l5b f2 a2", "gap": 0.2 } },
+      { "word": "או 126.9", "act": "step", "id": "a", "step": "show", "args": { "items": "B1 CB1 l5a f1 a1", "gap": 0.2 } },
+      { "word": "או 126.9", "act": "solve", "id": "s", "tex": "B \\approx 53.1^\\circ,\\;\\; B \\approx 126.9^\\circ", "role": "result" },
+      { "word": "קטן מ-180", "act": "solve", "id": "s", "tex": "30^\\circ + 126.9^\\circ < 180^\\circ \\;\\checkmark", "role": "accent" },
+      { "word": "שני משולשים אפשריים", "act": "text", "id": "both", "text": "שני משולשים אפשריים", "role": "result" }
+    ]},
+    { "line": "והכלל שעוזר לפסול", "do": [
+      { "word": "מול צלע קטנה יותר", "act": "text", "id": "rule", "text": "מול הצלע הקטנה: הזווית הקטנה, ולכן חדה", "role": "accent" },
+      { "word": "נתון שהזווית קהה", "act": "text", "id": "obt", "text": "ולפעמים נתון בשאלה שהזווית קהה", "role": "muted" }
+    ]}
+  ]
+}

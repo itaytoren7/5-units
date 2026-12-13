@@ -1,0 +1,115 @@
+{
+  "id": "8b-1",
+  "subchapter": "8ב",
+  "title": "אליפסה: הגדרה, משוואה וקריאה",
+  "sections": ["פתיחה", "מההגדרה למשוואה", "לקרוא אליפסה מהמשוואה"],
+  "beats": [
+    { "line": "אליפסה. זה מעגל מעוך?", "do": [
+      { "act": "title", "text": "אליפסה", "sub": "תת-פרק 8ב" }
+    ]},
+    { "line": "תמונה נכונה", "do": [
+      { "word": "ההגדרה המתמטית", "act": "clear" },
+      { "word": "ההגדרה המתמטית", "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6, 6], "y": [-4, 4], "ticks": 0 } },
+      { "word": "האליפסה היא כל הנקודות", "act": "text", "id": "def", "text": "אליפסה: כל הנקודות שסכום המרחקים שלהן משני המוקדים קבוע", "role": "accent" },
+      { "word": "משתי נקודות קבועות", "act": "step", "id": "pl", "step": "point", "args": { "id": "F1", "x": -4, "y": 0, "label": "F_1", "pos": "s", "role": "accent" } },
+      { "word": "משתי נקודות קבועות", "act": "step", "id": "pl", "step": "point", "args": { "id": "F2", "x": 4, "y": 0, "label": "F_2", "pos": "s", "role": "accent", "delay": 0.3 } },
+      { "word": "הוא קבוע", "act": "text", "id": "sum", "text": "$PF_1 + PF_2$ קבוע", "role": "data" },
+      { "word": "ועיפרון שמותח", "act": "step", "id": "pl", "step": "pins", "args": { "id": "pins", "a": 5, "b": 3, "dur": 5, "start": 60, "traceRole": "result" } }
+    ]},
+    { "line": "בשאלה 1 של שאלון 572", "do": [
+      { "act": "text", "id": "where", "text": "שאלון 572, שאלה 1: לרוב עם ישר או מעגל", "role": "muted" }
+    ]},
+
+    { "line": "אז איך מההגדרה מגיעים למשוואה?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "מההגדרה למשוואה", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6, 6], "y": [-4, 4], "ticks": 0 } }
+    ]},
+    { "line": "מסמנים את סכום המרחקים ב-2a", "do": [
+      { "act": "tex", "id": "s2a", "tex": "PF_1 + PF_2 = 2a", "role": "data" },
+      { "word": "ואת המוקדים", "act": "tex", "id": "foc", "tex": "F_{1,2} = (\\pm c,\\, 0)", "role": "data" },
+      { "word": "ואת המוקדים", "act": "step", "id": "pl", "step": "point", "args": { "id": "F2", "x": 4, "y": 0, "label": "(c,0)", "pos": "s", "role": "accent" } },
+      { "word": "ומינוס c פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "F1", "x": -4, "y": 0, "label": "(-c,0)", "pos": "s", "role": "accent" } },
+      { "word": "המשוואה הקנונית", "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 5, "b": 3, "role": "result" } },
+      { "word": "x בריבוע חלקי a בריבוע", "act": "tex", "id": "can", "tex": "\\dfrac{x^2}{[[a^2]]} + \\dfrac{y^2}{[[b^2]]} = 1", "role": "result", "big": true },
+      { "word": "x בריבוע חלקי a בריבוע", "act": "part", "id": "can", "n": 1 },
+      { "word": "x בריבוע חלקי a בריבוע", "act": "step", "id": "pl", "step": "segment", "args": { "id": "sa", "from": [0, 0], "to": [5, 0], "label": "a", "pos": "n", "along": 0.3, "role": "accent" } },
+      { "word": "y בריבוע חלקי b בריבוע", "act": "part", "id": "can", "n": 2 },
+      { "word": "y בריבוע חלקי b בריבוע", "act": "step", "id": "pl", "step": "segment", "args": { "id": "sb", "from": [0, 0], "to": [0, 3], "label": "b", "pos": "w", "role": "data" } },
+      { "word": "כאשר b בריבוע", "act": "tex", "id": "rel", "tex": "b^2 = a^2 - c^2", "role": "accent" }
+    ]},
+    { "line": "בוא ניקח מספרים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "giv", "text": "מוקדים $(\\pm 4, 0)$, סכום מרחקים $10$", "role": "data" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6, 6], "y": [-4, 4], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "F1", "x": -4, "y": 0, "label": "(-4,0)", "pos": "s", "role": "accent" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "F2", "x": 4, "y": 0, "label": "(4,0)", "pos": "s", "role": "accent", "delay": 0.3 } }
+    ]},
+    { "line": "אז 2a שווה 10, a שווה 5", "do": [
+      { "act": "solve", "id": "s", "tex": "2a = 10 \\;\\Rightarrow\\; a = 5,\\;\\; c = 4" },
+      { "word": "b בריבוע שווה 25 פחות 16", "act": "solve", "id": "s", "tex": "b^2 = 25 - 16 = 9,\\;\\; b = 3" },
+      { "word": "המשוואה", "act": "solve", "id": "s", "tex": "\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1", "role": "result" },
+      { "word": "המשוואה", "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 5, "b": 3, "role": "result" } }
+    ]},
+    { "line": "ואפשר לבדוק את ההגדרה על נקודה?", "do": [
+      { "word": "נגיד 0 פסיק 3", "act": "step", "id": "pl", "step": "point", "args": { "id": "P", "x": 0, "y": 3, "label": "(0,3)", "pos": "ne", "role": "result" } }
+    ]},
+    { "line": "מצוין. המרחק מ-0 פסיק 3", "do": [
+      { "word": "המרחק מ-0 פסיק 3", "act": "step", "id": "pl", "step": "segment", "args": { "id": "PF2", "from": "P", "to": [4, 0], "label": "5", "pos": "ne", "role": "accent" } },
+      { "word": "למוקד השני", "act": "step", "id": "pl", "step": "segment", "args": { "id": "PF1", "from": "P", "to": [-4, 0], "label": "5", "pos": "nw", "role": "accent" } },
+      { "word": "סכום 10", "act": "solve", "id": "s", "tex": "5 + 5 = 10 = 2a \\;\\checkmark", "role": "accent" },
+      { "word": "משולש עם ניצבים", "act": "step", "id": "pl", "step": "dim", "args": { "ids": ["PF1"] } },
+      { "word": "משולש עם ניצבים", "act": "step", "id": "pl", "step": "segment", "args": { "id": "sb", "from": [0, 0], "to": "P", "label": "b", "pos": "w", "role": "data" } },
+      { "word": "ו-c", "act": "step", "id": "pl", "step": "segment", "args": { "id": "sc", "from": [0, 0], "to": [4, 0], "label": "c", "pos": "s", "along": 0.35, "role": "data" } },
+      { "word": "ו-c", "act": "step", "id": "pl", "step": "angle", "args": { "id": "ra", "at": [0, 0], "u": "P", "v": [4, 0], "role": "data" } },
+      { "word": "ויתר a", "act": "step", "id": "pl", "step": "hi", "args": { "ids": ["PF2"], "role": "result" } },
+      { "word": "ויתר a", "act": "step", "id": "pl", "step": "label", "args": { "id": "la", "x": 2.4, "y": 1.2, "text": "a", "pos": "sw", "role": "result" } },
+      { "word": "a הוא היתר", "act": "text", "id": "hyp", "text": "$a$ הוא היתר, הכי גדול", "role": "accent" }
+    ]},
+
+    { "line": "ואם נותנים לי משוואה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-5.5, 5.5], "y": [-4.6, 4.6], "ticks": 0 } }
+    ]},
+    { "line": "קודם מביאים לצורה עם 1", "do": [
+      { "word": "למשל 9x", "act": "tex", "id": "g", "tex": "9x^2 + 16y^2 = 144", "role": "data" },
+      { "word": "מחלקים ב-144", "act": "solve", "id": "s", "tex": "\\dfrac{x^2}{16} + \\dfrac{y^2}{9} = 1" },
+      { "word": "מחלקים ב-144", "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 4, "b": 3, "role": "data" } },
+      { "word": "a שווה 4", "act": "solve", "id": "s", "tex": "a = 4,\\;\\; b = 3", "role": "result" }
+    ]},
+    { "line": "עכשיו הקריאה", "do": [
+      { "word": "הקודקודים על ציר x", "act": "step", "id": "pl", "step": "point", "args": { "id": "V1", "x": 4, "y": 0, "label": "(4,0)", "pos": "ne", "role": "text" } },
+      { "word": "הקודקודים על ציר x", "act": "step", "id": "pl", "step": "point", "args": { "id": "V2", "x": -4, "y": 0, "label": "(-4,0)", "pos": "nw", "role": "text", "delay": 0.3 } },
+      { "word": "הציר הגדול", "act": "step", "id": "pl", "step": "segment", "args": { "id": "maj", "from": [-4, 0], "to": [4, 0], "label": "2a = 8", "pos": "n", "along": 0.25, "role": "accent" } },
+      { "word": "הקודקודים על ציר y", "act": "step", "id": "pl", "step": "point", "args": { "id": "V3", "x": 0, "y": 3, "label": "(0,3)", "pos": "ne", "role": "text" } },
+      { "word": "הקודקודים על ציר y", "act": "step", "id": "pl", "step": "point", "args": { "id": "V4", "x": 0, "y": -3, "label": "(0,-3)", "pos": "se", "role": "text", "delay": 0.3 } },
+      { "word": "הציר הקטן", "act": "step", "id": "pl", "step": "segment", "args": { "id": "min", "from": [0, -3], "to": [0, 3], "label": "2b = 6", "pos": "e", "along": 0.25, "role": "data" } },
+      { "word": "c בריבוע שווה 16 פחות 9", "act": "solve", "id": "s", "tex": "c^2 = 16 - 9 = 7" },
+      { "word": "בערך 2.65", "act": "solve", "id": "s", "tex": "c = \\sqrt7 \\approx 2.65" },
+      { "word": "המוקדים בשורש 7", "act": "step", "id": "pl", "step": "point", "args": { "id": "F2", "x": 2.6458, "y": 0, "label": "F_2", "pos": "s", "role": "accent" } },
+      { "word": "המוקדים בשורש 7", "act": "text", "id": "foc", "text": "מוקדים: $(\\pm\\sqrt7,\\, 0)$", "role": "result" },
+      { "word": "ומינוס שורש 7", "act": "step", "id": "pl", "step": "point", "args": { "id": "F1", "x": -2.6458, "y": 0, "label": "F_1", "pos": "s", "role": "accent" } }
+    ]},
+    { "line": "למה המוקדים דווקא על ציר x?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "למה המוקדים על ציר $x$?", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-5.5, 5.5], "y": [-4.6, 4.6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 4, "b": 3, "foci": true, "role": "data" } }
+    ]},
+    { "line": "המוקדים תמיד על הציר הגדול", "do": [
+      { "act": "text", "id": "rule1", "text": "המוקדים על הציר הגדול: זה שמתחתיו המכנה הגדול", "role": "accent" },
+      { "word": "שמתחתיו המכנה הגדול", "act": "step", "id": "pl", "step": "segment", "args": { "id": "maj", "from": [-4, 0], "to": [4, 0], "role": "accent" } },
+      { "word": "אם המשוואה הייתה", "act": "tex", "id": "g2", "tex": "\\dfrac{x^2}{9} + \\dfrac{y^2}{16} = 1", "role": "data" },
+      { "word": "אם המשוואה הייתה", "act": "step", "id": "pl", "step": "dim", "args": { "ids": ["e", "e.F1", "e.F2", "maj"] } },
+      { "word": "ועוד y בריבוע חלקי 16", "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e2", "a": 3, "b": 4, "foci": true, "role": "result" } },
+      { "word": "הציר הגדול היה ציר y", "act": "step", "id": "pl", "step": "segment", "args": { "id": "maj2", "from": [0, -4], "to": [0, 4], "role": "accent" } },
+      { "word": "פלוס מינוס שורש 7", "act": "text", "id": "foc2", "text": "מוקדים: $(0,\\, \\pm\\sqrt7)$", "role": "result" }
+    ]},
+    { "line": "אז הכלל: c בריבוע", "do": [
+      { "word": "c בריבוע שווה", "act": "text", "id": "rule", "text": "$c^2$: המכנה הגדול פחות המכנה הקטן", "role": "result" }
+    ]},
+    { "line": "בדיוק, וזה מנצח", "do": [
+      { "word": "מנצח", "act": "mark", "id": "rule", "role": "accent" }
+    ]}
+  ]
+}

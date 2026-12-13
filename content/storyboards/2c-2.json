@@ -1,0 +1,124 @@
+{
+  "id": "2c-2",
+  "subchapter": "2ג",
+  "title": "סדר קבוע, ברנולי והסתברות מותנית, מציאת n",
+  "sections": ["הצלחה ראשונה, והצלחה ה-k בניסיון מסוים", "ברנולי והסתברות מותנית", "מציאת n", "טעויות נפוצות", "סיכום", "דף נוסחאות – 2ג"],
+  "beats": [
+    { "line": "יש שאלות של", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r", "scene": "bernoulliRows", "props": { "n": 5, "p": "0.7", "q": "0.3" } },
+      { "word": "הקליעה הראשונה", "act": "text", "id": "q", "text": "הקליעה הראשונה: בזריקה השלישית", "role": "muted" },
+      { "word": "הקליעה הראשונה", "act": "text", "id": "g", "text": "אותו קלע: $p = 0.7$", "role": "data" }
+    ]},
+    { "line": "לא, וזו מלכודת נפוצה", "do": [
+      { "word": "מלכודת נפוצה", "act": "text", "id": "e", "text": "לא ברנולי: הסדר קבוע", "role": "error" },
+      { "word": "מסלול אחד בלבד", "act": "step", "id": "r", "step": "fixed", "args": { "seq": "MMH" } },
+      { "word": "שזה 0.063", "act": "solve", "id": "s", "tex": "0.3^2 \\cdot 0.7 = 0.063", "role": "result" },
+      { "word": "בלי מקדם בינומי", "act": "text", "id": "n", "text": "מסלול אחד, בלי מקדם בינומי", "role": "accent" }
+    ]},
+    { "line": "והגרסה המתוחכמת", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r", "scene": "bernoulliRows", "props": { "n": 5, "p": "0.7", "q": "0.3" } },
+      { "word": "הקליעה השלישית", "act": "text", "id": "q", "text": "הקליעה השלישית: בזריקה החמישית", "role": "muted" },
+      { "word": "בארבע הזריקות הראשונות", "act": "step", "id": "r", "step": "last", "args": { "n": 5, "r": 3 } },
+      { "word": "בארבע הזריקות הראשונות", "act": "text", "id": "m", "text": "ב-$4$ הראשונות: בדיוק $2$ קליעות, ואז קליעה" },
+      { "word": "שזה 6", "act": "solve", "id": "s", "tex": "\\binom42 = 6" },
+      { "word": "כפול 0.7 בריבוע", "act": "solve", "id": "s", "tex": "6 \\cdot 0.7^2 \\cdot 0.3^2 \\cdot 0.7" },
+      { "word": "בערך 0.185", "act": "solve", "id": "s", "tex": "\\approx 0.185", "role": "result" }
+    ]},
+
+    { "line": "ומה קורה כשמשלבים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "bb", "scene": "binomBars", "props": { "n": 5, "p": 0.7 } },
+      { "act": "step", "id": "bb", "step": "bars" },
+      { "act": "text", "id": "h", "text": "ברנולי, והסתברות מותנית", "role": "muted" }
+    ]},
+    { "line": "שאלה טיפוסית", "do": [
+      { "word": "לפחות פעמיים מתוך 5", "act": "step", "id": "bb", "step": "world", "args": { "ks": [2, 3, 4, 5] } },
+      { "word": "לפחות פעמיים מתוך 5", "act": "text", "id": "q", "text": "ידוע: לפחות $2$ מתוך $5$. בדיוק $3$?" },
+      { "word": "כלומר 0.96922", "act": "solve", "id": "s", "text": "מכנה: $1 - P_5(0) - P_5(1) = 0.96922$", "role": "data" },
+      { "word": "המונה הוא", "act": "step", "id": "bb", "step": "pick", "args": { "ks": [3], "role": "result" } },
+      { "word": "שזה פשוט", "act": "solve", "id": "s", "text": "מונה: $P_5(3) = 0.3087$", "role": "data" },
+      { "word": "בערך 0.319", "act": "solve", "id": "s", "tex": "\\dfrac{0.3087}{0.96922} \\approx 0.319", "role": "result" }
+    ]},
+    { "line": "שאלה שנייה, שלב כפול", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "probTree", "props": { "branches": [
+        { "id": "f", "label": "הוגן", "p": "\\dfrac12", "kids": [{ "id": "3", "label": "$3$ פעמים עץ", "p": "\\left(\\dfrac12\\right)^3", "role": "result" }] },
+        { "id": "z", "label": "מזויף", "p": "\\dfrac12", "kids": [{ "id": "3", "label": "$3$ פעמים עץ", "p": "0.8^3", "role": "result" }] }
+      ] } },
+      { "word": "אחד הוגן", "act": "step", "id": "t", "step": "grow", "args": { "level": 1 } },
+      { "word": "בהסתברות 0.8", "act": "text", "id": "g", "text": "מטבע הוגן, ומטבע מזויף: עץ ב-$0.8$", "role": "data" },
+      { "word": "מה הסיכוי ל-3 פעמים עץ", "act": "text", "id": "ask", "text": "בוחרים מטבע ומטילים $3$ פעמים. מה הסיכוי ל-$3$ פעמים עץ?" },
+      { "end": true, "act": "try", "hint": "קודם בוחרים מטבע ($\\dfrac12$), ואז ברנולי בכל ענף" }
+    ]},
+    { "line": "עץ עם שני ענפים בהתחלה", "do": [
+      { "word": "ובכל ענף ברנולי", "act": "step", "id": "t", "step": "grow", "args": { "level": 2 } }
+    ]},
+    { "line": "בדיוק. הוגן: חצי", "do": [
+      { "word": "הוגן:", "act": "step", "id": "t", "step": "path", "args": { "path": "f.3", "value": "0.0625", "role": "data" } },
+      { "word": "שזה 0.0625", "act": "solve", "id": "s", "tex": "\\dfrac12 \\cdot \\left(\\dfrac12\\right)^3 = 0.0625" },
+      { "word": "מזויף:", "act": "step", "id": "t", "step": "path", "args": { "path": "z.3", "value": "0.256", "role": "data" } },
+      { "word": "שזה 0.256", "act": "solve", "id": "s", "tex": "\\dfrac12 \\cdot 0.8^3 = 0.256" },
+      { "word": "ביחד", "act": "step", "id": "t", "step": "sum", "args": { "paths": ["f.3", "z.3"], "text": "$0.0625 + 0.256 = 0.3185$", "role": "result" } },
+      { "word": "מה הסיכוי שהמטבע מזויף", "act": "step", "id": "t", "step": "path", "args": { "path": "z.3", "value": "0.256", "role": "accent" } },
+      { "word": "זו שאלה הפוכה", "act": "text", "id": "rev", "text": "יצא $3$ פעמים עץ. מזויף?", "role": "muted" },
+      { "word": "בערך 0.8", "act": "solve", "id": "s", "tex": "\\dfrac{0.256}{0.3185} \\approx 0.8", "role": "result" }
+    ]},
+
+    { "line": "ומה אם שואלים כמה ניסיונות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "al", "scene": "atLeastOnce", "props": { "p": 0.3, "target": 0.99, "upto": 15 } }
+    ]},
+    { "line": "למשל: סיכוי להצלחה", "do": [
+      { "word": "הוא 0.3", "act": "text", "id": "g", "text": "$p = 0.3$. לפחות הצלחה אחת, מעל $0.99$?", "role": "data" },
+      { "word": "כמה ניסיונות צריך", "act": "step", "id": "al", "step": "dots" },
+      { "word": "כותבים 1 פחות", "act": "solve", "id": "s", "tex": "1 - 0.7^n > 0.99" },
+      { "word": "כלומר 0.7 בחזקת n", "act": "solve", "id": "s", "tex": "0.7^n < 0.01" },
+      { "word": "מנסים במחשבון", "act": "step", "id": "al", "step": "zoom" },
+      { "word": "n גדול מ-12.9", "act": "solve", "id": "s", "tex": "n > \\dfrac{\\log 0.01}{\\log 0.7} \\approx 12.9" },
+      { "word": "13 ניסיונות", "act": "step", "id": "al", "step": "pick", "args": { "n": 13 } },
+      { "word": "13 ניסיונות", "act": "solve", "id": "s", "tex": "n = 13", "role": "result" }
+    ]},
+    { "line": "רגע, כשמחלקים בלוג", "do": [
+      { "word": "מתהפך", "act": "focus", "id": "s", "line": 3 }
+    ]},
+    { "line": "כי לוג של מספר קטן מ-1", "do": [
+      { "word": "הוא שלילי", "act": "text", "id": "f", "text": "$\\log 0.7 < 0$: הסימן מתהפך", "role": "accent" }
+    ]},
+
+    { "line": "אחת: לשכוח את המקדם הבינומי", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "P_5(3) = 0.7^3 \\cdot 0.3^2" },
+      { "word": "לשכוח", "act": "cross", "id": "e1" },
+      { "word": "המקדם הבינומי", "act": "fix", "id": "e1", "tex": "P_5(3) = \\binom53\\, 0.7^3 \\cdot 0.3^2" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\left(\\dfrac58\\right)^2" },
+      { "word": "להשתמש בברנולי בלי", "act": "cross", "id": "e2" },
+      { "word": "בלי החזרה", "act": "fix", "id": "e2", "tex": "\\dfrac58 \\cdot \\dfrac47" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "\\binom31\\, 0.7 \\cdot 0.3^2" },
+      { "word": "כשהסדר קבוע", "act": "cross", "id": "e3" },
+      { "word": "הצלחה ראשונה", "act": "fix", "id": "e3", "tex": "0.3^2 \\cdot 0.7" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "P(1) + P(2) + \\cdots + P(5)" },
+      { "word": "אחד-אחד", "act": "cross", "id": "e4" },
+      { "word": "דרך המשלים", "act": "fix", "id": "e4", "tex": "1 - P(0)" },
+      { "word": "חמש", "act": "mistake", "id": "e5", "tex": "P_5(3) = \\binom53\\, 0.3^3 \\cdot 0.7^2" },
+      { "word": "לבלבל", "act": "cross", "id": "e5" },
+      { "word": "ל-1 פחות p", "act": "fix", "id": "e5", "tex": "\\binom53\\, 0.7^3 \\cdot 0.3^2" }
+    ]},
+
+    { "line": "ברנולי: n ניסויים זהים", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "word": "n ניסויים זהים", "act": "text", "id": "s1", "text": "$n$ ניסויים זהים ובלתי תלויים" },
+      { "word": "מקדם בינומי כפול", "act": "tex", "id": "s2", "tex": "P_n(k) = \\binom{n}{k}\\, p^k (1-p)^{n-k}", "role": "data" },
+      { "word": "דרך המשלים", "act": "text", "id": "s3", "text": "\"לפחות\": דרך המשלים" },
+      { "word": "סדר קבוע", "act": "text", "id": "s4", "text": "סדר קבוע: מסלול אחד" },
+      { "word": "ידוע ש", "act": "text", "id": "s5", "text": "\"ידוע ש\": הסתברות מותנית, מהסתברויות של ברנולי", "role": "accent" }
+    ]},
+    { "line": "ובזה סיימנו הסתברות", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

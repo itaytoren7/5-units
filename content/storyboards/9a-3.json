@@ -1,0 +1,143 @@
+{
+  "id": "9a-3",
+  "subchapter": "9א",
+  "title": "דוגמה בסגנון בגרות, טעויות וסיכום",
+  "sections": ["דוגמה בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 9א"],
+  "beats": [
+    { "line": "במשולש ABC מסמנים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,8], "y": [0,6]} },
+      { "act": "step", "id": "v", "step": "def", "args": {"pts": {"A": [0.5,0.5], "B": [7.5,1], "C": [3,5.5], "D": [4.5,4], "E": [4,0.75], "G": [3.5,3.125]}} },
+      { "word": "במשולש ABC", "act": "step", "id": "v", "step": "path", "args": {"pts": ["A", "B", "C"], "closed": true} },
+      { "word": "במשולש ABC", "act": "step", "id": "v", "step": "points", "args": {"names": ["A", "B", "C"], "pos": {"A": "sw", "B": "se", "C": "n", "D": "ne", "E": "s", "G": "se"}, "r": 6} },
+      { "word": "את הווקטור AB ב-a", "act": "step", "id": "v", "step": "arrow", "args": {"key": "a", "from": "A", "to": "B", "label": "\\underline{a}", "side": "r", "at": 0.22} },
+      { "word": "ואת הווקטור AC ב-b", "act": "step", "id": "v", "step": "arrow", "args": {"key": "b", "from": "A", "to": "C", "label": "\\underline{b}", "side": "l"} },
+      { "word": "הנקודה D על הצלע BC", "act": "step", "id": "v", "step": "ticks", "args": {"from": "B", "to": "C", "n": 3} },
+      { "word": "שווה 2 ל-1", "act": "step", "id": "v", "step": "points", "args": {"names": ["D"], "pos": {"A": "sw", "B": "se", "C": "n", "D": "ne", "E": "s", "G": "se"}, "r": 6, "role": "accent"} },
+      { "word": "שווה 2 ל-1", "act": "tex", "id": "g1", "tex": "BD : DC = 2 : 1", "role": "data" },
+      { "word": "E היא אמצע AB", "act": "step", "id": "v", "step": "points", "args": {"names": ["E"], "pos": {"A": "sw", "B": "se", "C": "n", "D": "ne", "E": "s", "G": "se"}, "r": 6, "role": "accent"} },
+      { "word": "E היא אמצע AB", "act": "tex", "id": "g2", "tex": "AE = EB", "role": "data" },
+      { "word": "סעיף א", "act": "text", "id": "qa", "text": "א. הביעו את $\\underline{AD}$ באמצעות $\\underline{a}$, $\\underline{b}$" },
+      { "end": true, "act": "try", "hint": "$D$ על $BC$: הולכים מ-$A$ ל-$B$, ואז חלק מ-$\\underline{BC}$" }
+    ]},
+    { "line": "AD שווה AB ועוד BD", "do": [
+      { "word": "AD שווה AB ועוד BD", "act": "step", "id": "v", "step": "arrow", "args": {"key": "bd", "from": "B", "to": "D", "role": "accent"} },
+      { "word": "AD שווה AB ועוד BD", "act": "solve", "id": "s", "tex": "\\underline{AD} = \\underline{AB} + \\underline{BD}" },
+      { "word": "BD זה שני שלישים", "act": "solve", "id": "s", "tex": "\\underline{BD} = \\tfrac23\\,\\underline{BC} = \\tfrac23\\,(\\underline{b} - \\underline{a})" }
+    ]},
+    { "line": "אז AD שווה a ועוד שני שלישים", "do": [
+      { "word": "אז AD שווה", "act": "solve", "id": "s", "tex": "\\underline{AD} = \\underline{a} + \\tfrac23\\,(\\underline{b} - \\underline{a})" },
+      { "word": "התשובה", "act": "solve", "id": "s", "tex": "\\underline{AD} = \\tfrac13\\underline{a} + \\tfrac23\\underline{b}", "role": "result" },
+      { "word": "התשובה", "act": "step", "id": "v", "step": "arrow", "args": {"key": "ad", "from": "A", "to": "D", "role": "result"} }
+    ]},
+    { "line": "סעיף ב: הביעו את ED", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,8], "y": [0,6]} },
+      { "act": "step", "id": "v", "step": "def", "args": {"pts": {"A": [0.5,0.5], "B": [7.5,1], "C": [3,5.5], "D": [4.5,4], "E": [4,0.75], "G": [3.5,3.125]}} },
+      { "act": "step", "id": "v", "step": "path", "args": {"pts": ["A", "B", "C"], "closed": true} },
+      { "act": "step", "id": "v", "step": "points", "args": {"names": ["A", "B", "C", "D", "E"], "pos": {"A": "sw", "B": "se", "C": "n", "D": "ne", "E": "s", "G": "se"}, "r": 6} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "a", "from": "A", "to": "B", "label": "\\underline{a}", "side": "r", "at": 0.22} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "b", "from": "A", "to": "C", "label": "\\underline{b}", "side": "l"} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "ad", "from": "A", "to": "D", "role": "data"} },
+      { "act": "text", "id": "qb", "text": "ב. הביעו את $\\underline{ED}$" },
+      { "act": "tex", "id": "ad", "tex": "\\underline{AD} = \\tfrac13\\underline{a} + \\tfrac23\\underline{b}", "role": "data" }
+    ]},
+    { "line": "ED שווה AD פחות AE", "do": [
+      { "word": "ED שווה AD פחות AE", "act": "step", "id": "v", "step": "arrow", "args": {"key": "ed", "from": "E", "to": "D", "role": "accent"} },
+      { "word": "ED שווה AD פחות AE", "act": "solve", "id": "s", "tex": "\\underline{ED} = \\underline{AD} - \\underline{AE}" },
+      { "word": "AE זה חצי a", "act": "solve", "id": "s", "tex": "\\underline{AE} = \\tfrac12\\underline{a}" },
+      { "word": "שליש a פחות חצי a", "act": "solve", "id": "s", "tex": "\\tfrac13\\underline{a} - \\tfrac12\\underline{a} = -\\tfrac16\\underline{a}" },
+      { "word": "ובסך הכול", "act": "solve", "id": "s", "tex": "\\underline{ED} = -\\tfrac16\\underline{a} + \\tfrac23\\underline{b}", "role": "result" }
+    ]},
+    { "line": "סעיף ג, הסעיף הקשה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,8], "y": [0,6]} },
+      { "act": "step", "id": "v", "step": "def", "args": {"pts": {"A": [0.5,0.5], "B": [7.5,1], "C": [3,5.5], "D": [4.5,4], "E": [4,0.75], "G": [3.5,3.125]}} },
+      { "act": "step", "id": "v", "step": "path", "args": {"pts": ["A", "B", "C"], "closed": true} },
+      { "act": "step", "id": "v", "step": "points", "args": {"names": ["A", "B", "C", "D", "E"], "pos": {"A": "sw", "B": "se", "C": "n", "D": "ne", "E": "s", "G": "se"}, "r": 6} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "a", "from": "A", "to": "B", "label": "\\underline{a}", "side": "r", "at": 0.22} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "b", "from": "A", "to": "C", "label": "\\underline{b}", "side": "l"} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "ad", "from": "A", "to": "D", "role": "data"} },
+      { "word": "הקטעים AD ו-CE", "act": "step", "id": "v", "step": "seg", "args": {"key": "ce", "from": "C", "to": "E", "role": "data"} },
+      { "word": "נחתכים בנקודה G", "act": "step", "id": "v", "step": "points", "args": {"names": ["G"], "pos": {"A": "sw", "B": "se", "C": "n", "D": "ne", "E": "s", "G": "se"}, "r": 7, "role": "result"} },
+      { "word": "מצאו את היחס", "act": "text", "id": "qc", "text": "ג. $AD$ ו-$CE$ נחתכים ב-$G$. מצאו $AG : GD$" },
+      { "end": true, "act": "try", "hint": "כתבו את $\\underline{AG}$ בשתי דרכים: פעם דרך $AD$ ופעם דרך $CE$" }
+    ]},
+    { "line": "איך מתחילים דבר כזה?", "do": [
+
+    ]},
+    { "line": "כותבים את AG בשתי דרכים", "do": [
+      { "word": "בשתי דרכים", "act": "text", "id": "two", "text": "את $\\underline{AG}$ בשתי דרכים", "role": "muted" },
+      { "word": "G על AD", "act": "step", "id": "v", "step": "arrow", "args": {"key": "ag", "from": "A", "to": "G", "role": "accent"} },
+      { "word": "אז AG שווה t כפול AD", "act": "solve", "id": "s", "tex": "\\underline{AG} = t\\,\\underline{AD} = \\tfrac{t}{3}\\underline{a} + \\tfrac{2t}{3}\\underline{b}" },
+      { "word": "ו-G גם על CE", "act": "step", "id": "v", "step": "arrow", "args": {"key": "cg", "from": "C", "to": "G", "role": "accent"} },
+      { "word": "CE שווה AE פחות AC", "act": "solve", "id": "s", "tex": "\\underline{CE} = \\tfrac12\\underline{a} - \\underline{b}" },
+      { "word": "כלומר s חצי a", "act": "solve", "id": "s", "tex": "\\underline{AG} = \\underline{b} + s\\,\\underline{CE} = \\tfrac{s}{2}\\underline{a} + (1 - s)\\,\\underline{b}" }
+    ]},
+    { "line": "עכשיו המשפט שמותר", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,8], "y": [0,6]} },
+      { "act": "step", "id": "v", "step": "def", "args": {"pts": {"A": [0.5,0.5], "B": [7.5,1], "C": [3,5.5], "D": [4.5,4], "E": [4,0.75], "G": [3.5,3.125]}} },
+      { "act": "step", "id": "v", "step": "path", "args": {"pts": ["A", "B", "C"], "closed": true} },
+      { "act": "step", "id": "v", "step": "points", "args": {"names": ["A", "B", "C", "D", "E"], "pos": {"A": "sw", "B": "se", "C": "n", "D": "ne", "E": "s", "G": "se"}, "r": 6} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "a", "from": "A", "to": "B", "label": "\\underline{a}", "side": "r", "at": 0.22} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "b", "from": "A", "to": "C", "label": "\\underline{b}", "side": "l"} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "ad", "from": "A", "to": "D", "role": "data"} },
+      { "act": "step", "id": "v", "step": "seg", "args": {"key": "ce", "from": "C", "to": "E", "role": "data"} },
+      { "act": "step", "id": "v", "step": "points", "args": {"names": ["G"], "pos": {"A": "sw", "B": "se", "C": "n", "D": "ne", "E": "s", "G": "se"}, "r": 7, "role": "result"} },
+      { "act": "tex", "id": "eq", "tex": "[[\\tfrac{t}{3}]]\\,\\underline{a} + [[\\tfrac{2t}{3}]]\\,\\underline{b} = [[\\tfrac{s}{2}]]\\,\\underline{a} + [[(1 - s)]]\\,\\underline{b}", "role": "data" },
+      { "act": "part", "id": "eq", "n": 1 },
+      { "act": "part", "id": "eq", "n": 2 },
+      { "act": "part", "id": "eq", "n": 3 },
+      { "act": "part", "id": "eq", "n": 4 },
+      { "word": "ההצגה של וקטור", "act": "text", "id": "uniq", "text": "ההצגה יחידה: משווים מקדמים", "role": "accent" },
+      { "word": "המקדמים של a שווים", "act": "mark", "id": "eq", "role": "accent", "n": 1 },
+      { "word": "המקדמים של a שווים", "act": "mark", "id": "eq", "role": "accent", "n": 3 },
+      { "word": "והמקדמים של b", "act": "mark", "id": "eq", "role": "result", "n": 2 },
+      { "word": "והמקדמים של b", "act": "mark", "id": "eq", "role": "result", "n": 4 }
+    ]},
+    { "line": "t שליש שווה s חצי", "do": [
+      { "word": "t שליש שווה s חצי", "act": "solve", "id": "s", "tex": "\\tfrac{t}{3} = \\tfrac{s}{2} \\;\\Rightarrow\\; s = \\tfrac{2t}{3}" },
+      { "word": "ו-2t שליש שווה 1 פחות s", "act": "solve", "id": "s", "tex": "\\tfrac{2t}{3} = 1 - \\tfrac{2t}{3}" },
+      { "word": "ו-t שווה שלושה רבעים", "act": "solve", "id": "s", "tex": "t = \\tfrac34", "role": "result" }
+    ]},
+    { "line": "ו-t שווה שלושה רבעים אומר", "do": [
+      { "word": "AG הוא שלושה רבעים מ-AD", "act": "step", "id": "v", "step": "ticks", "args": {"from": "A", "to": "D", "n": 4, "role": "result"} },
+      { "word": "והיחס AG ל-GD", "act": "tex", "id": "ans", "tex": "AG : GD = 3 : 1", "role": "result", "big": true }
+    ]},
+    { "line": "מה הטעויות שאת רואה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" }
+    ]},
+    { "line": "אחת: לכתוב AB שווה", "do": [
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "\\underline{AB} = A - B" },
+      { "word": "זה הפוך", "act": "cross", "id": "e1" },
+      { "word": "תמיד סוף פחות התחלה", "act": "fix", "id": "e1", "tex": "\\underline{AB} = B - A" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\underline{OP} = \\dfrac{m\\,\\underline{OA} + n\\,\\underline{OB}}{m + n}" },
+      { "word": "בנוסחת חלוקת קטע", "act": "cross", "id": "e2" },
+      { "word": "תבדקו תמיד על אמצע", "act": "fix", "id": "e2", "tex": "\\underline{OP} = \\dfrac{n\\,\\underline{OA} + m\\,\\underline{OB}}{m + n}" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "\\tfrac52 = 2.5 \\;\\Rightarrow\\; \\parallel" },
+      { "word": "רק רכיב אחד", "act": "cross", "id": "e3" },
+      { "word": "היחס חייב להיות זהה", "act": "fix", "id": "e3", "tex": "\\tfrac52 \\neq \\tfrac94 \\;\\Rightarrow\\; \\nparallel" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "\\underline{AD} = \\tfrac23\\,\\underline{b}" },
+      { "word": "לא על AC", "act": "cross", "id": "e4" },
+      { "word": "חייבים לעבור דרך", "act": "fix", "id": "e4", "tex": "\\underline{AD} = \\underline{AB} + \\underline{BD}" }
+    ]},
+    { "line": "אז מה לוקחים מכאן?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "וקטור הוא אורך וכיוון", "do": [
+      { "word": "וקטור הוא אורך וכיוון", "act": "text", "id": "b1", "text": "וקטור: אורך וכיוון, לא מקום" },
+      { "word": "חיבור בכלל המשולש", "act": "tex", "id": "b2", "tex": "\\underline{AB} + \\underline{BC} = \\underline{AC}", "role": "data" },
+      { "word": "חיסור הוא סוף פחות התחלה", "act": "tex", "id": "b3", "tex": "\\underline{AB} = \\underline{OB} - \\underline{OA}", "role": "data" },
+      { "word": "מקבילים אם ורק אם", "act": "tex", "id": "b4", "tex": "\\underline{a} \\parallel \\underline{b} \\iff \\underline{a} = k\\,\\underline{b}", "role": "data" },
+      { "word": "חלוקת קטע", "act": "text", "id": "b5", "text": "חלוקת קטע: משקל של קצה = החלק הרחוק ממנו" },
+      { "word": "ולהביע וקטור", "act": "text", "id": "b6", "text": "להביע וקטור: מסלול של וקטורים ידועים", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא: הצגה אלגברית", "do": [
+      { "act": "clear", "end": true },
+      { "act": "sheet", "end": true }
+    ]}
+  ]
+}

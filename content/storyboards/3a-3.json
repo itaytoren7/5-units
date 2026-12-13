@@ -1,0 +1,82 @@
+{
+  "id": "3a-3",
+  "subchapter": "3א",
+  "title": "הוכחת מכפלות, כתיבת הוכחה, טעויות וסיכום",
+  "sections": ["אסטרטגיה: הוכחת מכפלות של קטעים", "איך כותבים הוכחה", "טעויות נפוצות", "סיכום", "דף נוסחאות – 3א"],
+  "beats": [
+    { "line": "ומה עם שאלות של", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "הוכחת מכפלות של קטעים" },
+      { "word": "AB כפול CD", "act": "tex", "id": "goal", "tex": "AB \\cdot CD = EF \\cdot GH", "role": "data", "big": true }
+    ]},
+    { "line": "זה סימן כמעט ודאי לדמיון", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "p", "scene": "productHunt" },
+      { "act": "tex", "id": "goal", "tex": "AB \\cdot CD = EF \\cdot GH", "role": "data" },
+      { "word": "הופכים את המכפלה", "act": "tex", "id": "pr", "tex": "\\dfrac{[[AB]]}{[[EF]]} = \\dfrac{[[GH]]}{[[CD]]}", "big": true },
+      { "word": "AB חלקי EF", "act": "part", "id": "pr", "n": 1 },
+      { "word": "AB חלקי EF", "act": "part", "id": "pr", "n": 2 },
+      { "word": "GH חלקי CD", "act": "part", "id": "pr", "n": 3 },
+      { "word": "GH חלקי CD", "act": "part", "id": "pr", "n": 4 },
+      { "word": "משולש אחד", "act": "step", "id": "p", "step": "show", "args": { "items": "t1 AB lAB GH lGH", "gap": 0.25 } },
+      { "word": "משולש אחד", "act": "mark", "id": "pr", "n": 1, "role": "data" },
+      { "word": "משולש אחד", "act": "mark", "id": "pr", "n": 3, "role": "accent" },
+      { "word": "ומשולש שני", "act": "step", "id": "p", "step": "show", "args": { "items": "t2 EF lEF CD lCD", "gap": 0.25 } },
+      { "word": "ומשולש שני", "act": "mark", "id": "pr", "n": 2, "role": "data" },
+      { "word": "ומשולש שני", "act": "mark", "id": "pr", "n": 4, "role": "accent" },
+      { "word": "מוכיחים שהם דומים", "act": "step", "id": "p", "step": "show", "args": { "items": "sim" } }
+    ]},
+    { "line": "מסדרים את הפרופורציה אחרת", "do": [
+      { "act": "tex", "id": "pr2", "tex": "\\dfrac{AB}{GH} = \\dfrac{EF}{CD}", "role": "data" },
+      { "word": "שני זוגות", "act": "text", "id": "two", "text": "לפעמים: שני זוגות של משולשים דומים", "role": "muted" },
+      { "word": "יחס משותף באמצע", "act": "tex", "id": "chain", "tex": "\\dfrac{AB}{EF} = \\dfrac{x}{y} = \\dfrac{GH}{CD}", "role": "accent" }
+    ]},
+
+    { "line": "כמה כללי זהב", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "tb", "scene": "proofTable" },
+      { "act": "text", "id": "h", "text": "כללי זהב לכתיבת הוכחה", "role": "muted" },
+      { "word": "אחד: מסמנים", "act": "text", "id": "r1", "text": "1. מסמנים בשרטוט את כל הנתונים" },
+      { "word": "שתיים: כותבים בטבלה", "act": "text", "id": "r2", "text": "2. טבלה של טענה ונימוק" },
+      { "word": "שתיים: כותבים בטבלה", "act": "step", "id": "tb", "step": "show", "args": { "items": "grid hC hR" } },
+      { "word": "וכל נימוק", "act": "step", "id": "tb", "step": "show", "args": { "items": "c1 c2 r2 c3 r3", "gap": 0.35 } },
+      { "word": "שם מדויק של משפט", "act": "step", "id": "tb", "step": "hi", "args": { "items": "r2 r3", "role": "accent" } },
+      { "word": "שלוש: אסור להסיק", "act": "text", "id": "r3", "text": "3. לא מסיקים מהשרטוט" },
+      { "word": "שלוש: אסור להסיק", "act": "step", "id": "tb", "step": "plain", "args": { "items": "r2 r3" } },
+      { "word": "זה שקו נראה מקביל", "act": "step", "id": "tb", "step": "show", "args": { "items": "r1bad" } },
+      { "word": "זה לא נימוק", "act": "step", "id": "tb", "step": "show", "args": { "items": "r1x" } },
+      { "word": "זה לא נימוק", "act": "step", "id": "tb", "step": "show", "args": { "items": "r1", "delay": 0.6 } },
+      { "word": "ארבע", "act": "text", "id": "r4", "text": "4. לא הוכחת סעיף? מותר להשתמש בו בסעיף הבא" },
+      { "word": "אל תוותר", "act": "mark", "id": "r4", "role": "accent" }
+    ]},
+
+    { "line": "אחת: לכתוב את המשולשים הדומים", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "\\triangle ABC \\sim \\triangle DEF:\\;\\; \\dfrac{AB}{EF} = \\dfrac{BC}{DF}" },
+      { "word": "בסדר קודקודים לא נכון", "act": "cross", "id": "e1" },
+      { "word": "פרופורציה שגויה", "act": "fix", "id": "e1", "tex": "\\triangle ABC \\sim \\triangle DEF:\\;\\; \\dfrac{AB}{DE} = \\dfrac{BC}{EF}" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\dfrac{S_1}{S_2} = k" },
+      { "word": "במקום בריבוע שלו", "act": "cross", "id": "e2" },
+      { "word": "כשמחשבים שטחים", "act": "fix", "id": "e2", "tex": "\\dfrac{S_1}{S_2} = k^2" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "k = \\dfrac{AD}{DB}" },
+      { "word": "שהם לא צלעות מתאימות", "act": "cross", "id": "e3" },
+      { "word": "כמו AD חלקי DB", "act": "fix", "id": "e3", "tex": "k = \\dfrac{AD}{AB}" },
+      { "word": "צלע-צלע-זווית", "act": "text", "id": "e4a", "text": "צ.צ.ז: הזווית מול הצלע הגדולה", "role": "data" },
+      { "word": "לצלע-זווית-צלע", "act": "text", "id": "e4b", "text": "צ.ז.צ: הזווית בין שתי הצלעות", "role": "data" }
+    ]},
+
+    { "line": "חפיפה כדי להראות שוויון", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "text", "id": "b1", "text": "חפיפה: להראות שוויון" },
+      { "word": "דמיון כדי", "act": "text", "id": "b2", "text": "דמיון: להראות פרופורציה או מכפלה" },
+      { "word": "יחס שטחים", "act": "tex", "id": "b3", "tex": "\\dfrac{S_1}{S_2} = k^2", "role": "data" },
+      { "word": "וחוצה זווית", "act": "tex", "id": "b4", "tex": "\\dfrac{BD}{DC} = \\dfrac{AB}{AC}", "role": "data" }
+    ]},
+    { "line": "ובתת-פרק הבא: המעגל", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

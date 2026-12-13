@@ -1,0 +1,147 @@
+{
+  "id": "10a-3",
+  "subchapter": "10א",
+  "title": "אי-שוויונות, דוגמה בסגנון בגרות וטעויות",
+  "sections": ["אי-שוויונות מעריכיים ולוגריתמיים", "דוגמה בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 10א"],
+  "beats": [
+    { "line": "ואי-שוויונות? זה מה שמופיע", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "אי-שוויונות", "sub": "חוקי חזקות ולוגריתמים" },
+      { "word": "סימן של נגזרת", "act": "text", "id": "why", "text": "כשבודקים סימן של נגזרת", "role": "muted" }
+    ]},
+    { "line": "נכון. העיקרון", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [-2.2, 4.4], "y": [-2.4, 4.6], "xt": [1, 2, 3, 4], "yt": [1, 2, 3, 4] } },
+      { "word": "e בחזקת x ו-ln x", "act": "step", "id": "g", "step": "curve", "args": { "fn": "exp", "label": "e^x", "at": 1.35, "dx": -36, "dy": -4 } },
+      { "word": "e בחזקת x ו-ln x", "act": "step", "id": "g", "step": "curve", "args": { "fn": "ln", "role": "result", "label": "\\ln x", "at": 3.9, "dx": 0, "dy": -28 } },
+      { "word": "שתיהן עולות", "act": "text", "id": "up", "text": "$e^x$ ו-$\\ln x$ עולות: הכיוון נשמר", "role": "accent" },
+      { "word": "e בחזקת x פחות 1 גדול", "act": "solve", "id": "a", "tex": "e^{x-1} > 1 = e^0" },
+      { "word": "אומר x גדול מ-1", "act": "solve", "id": "a", "tex": "x - 1 > 0 \\;\\Rightarrow\\; x > 1", "role": "result" },
+      { "word": "ו-ln x קטן מ-0", "act": "solve", "id": "a", "tex": "\\ln x < 0" },
+      { "word": "בין 0 ל-1", "act": "solve", "id": "a", "tex": "0 < x < 1", "role": "result" },
+      { "word": "בין 0 ל-1", "act": "step", "id": "g", "step": "fill", "args": { "fn": "ln", "from": 0.001, "to": 1, "role": "error" } },
+      { "word": "בין 0 ל-1", "act": "step", "id": "g", "step": "band", "args": { "from": 0, "to": 1, "role": "accent" } }
+    ]},
+    { "line": "דוגמה מתוך נגזרת?", "do": [
+      { "act": "clear" }
+    ]},
+    { "line": "נגזרת כמו 1 פחות x", "do": [
+      { "act": "solve", "id": "f", "tex": "(1 - x)\\,e^{-x} > 0", "role": "data" },
+      { "word": "חיובי תמיד", "act": "solve", "id": "f", "tex": "e^{-x} > 0", "role": "accent" },
+      { "word": "רק לפי 1 פחות x", "act": "solve", "id": "f", "tex": "1 - x > 0" },
+      { "word": "x קטן מ-1", "act": "solve", "id": "f", "tex": "x < 1", "role": "result" },
+      { "word": "ואזהרה", "act": "clear" },
+      { "word": "ואזהרה", "act": "scene", "id": "h", "scene": "expPlot", "props": { "x": [-1.2, 5.2], "y": [-0.25, 2.3], "xt": [1, 2, 4, 5], "yt": [[0.125, "\\tfrac18"], [1, "1"], [2, "2"]], "yo": 24 } },
+      { "word": "ואזהרה", "act": "step", "id": "h", "step": "curve", "args": { "fn": "half", "label": "\\left(\\tfrac12\\right)^x", "at": 1.5, "dx": 34, "dy": -34 } },
+      { "word": "חצי בחזקת x גדול משמינית", "act": "solve", "id": "g", "tex": "\\left(\\tfrac12\\right)^x > \\tfrac18", "role": "data" },
+      { "word": "חצי בחזקת x גדול משמינית", "act": "step", "id": "h", "step": "hline", "args": { "v": 0.125, "role": "data" } },
+      { "word": "שמינית היא חצי בחזקת 3", "act": "solve", "id": "g", "tex": "\\left(\\tfrac12\\right)^x > \\left(\\tfrac12\\right)^3" },
+      { "word": "שמינית היא חצי בחזקת 3", "act": "step", "id": "h", "step": "drop", "args": { "fn": "half", "x": 3, "label": "3" } },
+      { "word": "יורדת", "act": "text", "id": "dn", "text": "$\\left(\\tfrac12\\right)^x$ יורדת: הכיוון מתהפך", "role": "error" },
+      { "word": "x קטן מ-3", "act": "solve", "id": "g", "tex": "x < 3", "role": "result" },
+      { "word": "x קטן מ-3", "act": "step", "id": "h", "step": "band", "args": { "from": -1.2, "to": 3, "role": "accent" } }
+    ]},
+
+    { "line": "סעיף פתיחה אופייני", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "דוגמה בסגנון בגרות: שאלה 4", "role": "muted" },
+      { "word": "נתונה הפונקציה", "act": "tex", "id": "f", "tex": "f(x) = e^{2x} - 3e^x + 2", "role": "data", "big": true },
+      { "word": "סעיף א", "act": "text", "id": "qa", "text": "א. נקודות החיתוך עם הצירים" },
+      { "end": true, "act": "try", "hint": "ציר $y$: מציבים $x = 0$. ציר $x$: הצבה $t = e^x$" }
+    ]},
+    { "line": "עם ציר y מציבים", "do": [
+      { "word": "1 פחות 3", "act": "solve", "id": "s", "tex": "f(0) = 1 - 3 + 2 = 0" },
+      { "word": "עובר דרך הראשית", "act": "solve", "id": "s", "tex": "(0,\\,0)", "role": "result" }
+    ]},
+    { "line": "נכון. ועם ציר x", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [-3, 1.35], "y": [-0.8, 3.2], "xt": [-2, -1], "yt": [1, 2, 3] } },
+      { "act": "tex", "id": "f", "tex": "f(x) = e^{2x} - 3e^x + 2", "role": "data" },
+      { "word": "מציבים t", "act": "step", "id": "g", "step": "curve", "args": { "fn": "f10a", "label": "f(x)", "at": -2.6, "dy": -28 } },
+      { "word": "מקבלים t בריבוע", "act": "solve", "id": "s", "tex": "t = e^x:\\quad t^2 - 3t + 2 = 0" },
+      { "word": "t שווה 1 או", "act": "solve", "id": "s", "tex": "t = 1,\\qquad t = 2" },
+      { "word": "e בחזקת x שווה 1", "act": "solve", "id": "s", "tex": "e^x = 1 \\;\\Rightarrow\\; x = 0", "role": "result" },
+      { "word": "e בחזקת x שווה 1", "act": "step", "id": "g", "step": "point", "args": { "x": 0, "y": 0, "label": "0", "dx": -14, "dy": 28 } },
+      { "word": "ו-e בחזקת x שווה 2", "act": "solve", "id": "s", "tex": "e^x = 2 \\;\\Rightarrow\\; x = \\ln 2", "role": "result" },
+      { "word": "ו-e בחזקת x שווה 2", "act": "step", "id": "g", "step": "point", "args": { "x": 0.693, "y": 0, "label": "\\ln 2", "dx": 10, "dy": 30 } }
+    ]},
+    { "line": "סעיף ב: לאילו ערכי x", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [-3, 1.35], "y": [-0.8, 3.2], "xt": [-2, -1], "yt": [1, 2, 3] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "fn": "f10a", "label": "f(x)", "at": -2.6, "dy": -28 } },
+      { "act": "step", "id": "g", "step": "point", "args": { "x": 0, "y": 0, "label": "0", "dx": -14, "dy": 28 } },
+      { "act": "step", "id": "g", "step": "point", "args": { "x": 0.693, "y": 0, "label": "\\ln 2", "dx": 10, "dy": 30 } },
+      { "act": "text", "id": "qb", "text": "ב. מתי $f(x) > 0$?" },
+      { "word": "t פחות 1 כפול", "act": "solve", "id": "p", "tex": "(t - 1)(t - 2) > 0" },
+      { "word": "t קטן מ-1 או", "act": "solve", "id": "p", "tex": "t < 1,\\qquad t > 2" },
+      { "word": "e בחזקת x קטן מ-1", "act": "step", "id": "g", "step": "fill", "args": { "fn": "f10a", "from": -3, "to": 0, "role": "accent" } },
+      { "word": "e בחזקת x קטן מ-1", "act": "step", "id": "g", "step": "band", "args": { "from": -3, "to": 0, "role": "accent" } },
+      { "word": "ו-e בחזקת x גדול מ-2", "act": "step", "id": "g", "step": "fill", "args": { "fn": "f10a", "from": 0.693, "to": 1.35, "role": "accent" } },
+      { "word": "ו-e בחזקת x גדול מ-2", "act": "step", "id": "g", "step": "band", "args": { "from": 0.693, "to": 1.35, "role": "accent" } },
+      { "word": "x גדול מ-ln 2", "act": "solve", "id": "p", "tex": "x < 0,\\qquad x > \\ln 2", "role": "result" }
+    ]},
+    { "line": "וזה מתאים לציור", "do": [
+      { "word": "ושלילי ביניהם", "act": "step", "id": "g", "step": "fill", "args": { "fn": "f10a", "from": 0, "to": 0.693, "role": "error" } },
+      { "word": "ושלילי ביניהם", "act": "text", "id": "neg", "text": "בין $0$ ל-$\\ln 2$: שלילית", "role": "error" }
+    ]},
+    { "line": "בדיוק. סעיף ג מחליף", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "d", "scene": "lnDomain", "props": { "from": -3, "to": 3, "ticks": [-2, -1, 0, 1, 2] } },
+      { "word": "g של x", "act": "text", "id": "qc", "text": "ג. $g(x) = \\ln(x^2 - 4)$", "role": "data" },
+      { "word": "תחום הגדרה", "act": "solve", "id": "q", "tex": "x^2 - 4 > 0" },
+      { "word": "כלומר x קטן", "act": "solve", "id": "q", "tex": "x < -2,\\qquad x > 2", "role": "accent" },
+      { "word": "כלומר x קטן", "act": "step", "id": "d", "step": "domain", "args": { "parts": [[null, -2], [2, null]] } },
+      { "word": "ln של משהו", "act": "solve", "id": "q", "tex": "\\ln(x^2 - 4) = 0 \\;\\Rightarrow\\; x^2 - 4 = 1" },
+      { "word": "x שווה פלוס או מינוס", "act": "solve", "id": "q", "tex": "x = \\pm\\sqrt5", "role": "result" },
+      { "word": "x שווה פלוס או מינוס", "act": "step", "id": "d", "step": "candidate", "args": { "values": [-2.236, 2.236], "labels": ["-\\sqrt5", "\\sqrt5"] } }
+    ]},
+    { "line": "ושניהם בתחום", "do": [
+      { "act": "step", "id": "d", "step": "judge" },
+      { "word": "בערך 2.24", "act": "solve", "id": "q", "tex": "\\sqrt5 \\approx 2.24 > 2", "role": "accent" }
+    ]},
+
+    { "line": "אחת: ln של סכום", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "\\ln(a + b) = \\ln a + \\ln b" },
+      { "word": "הוא לא סכום", "act": "cross", "id": "e1" },
+      { "word": "סכום הלוגים", "act": "fix", "id": "e1", "tex": "\\ln(ab) = \\ln a + \\ln b" },
+      { "word": "ו-e בחזקת a ועוד b", "act": "mistake", "id": "e2", "tex": "e^{a+b} = e^a + e^b" },
+      { "word": "הוא לא e", "act": "cross", "id": "e2" },
+      { "word": "ועוד e בחזקת b", "act": "fix", "id": "e2", "tex": "e^{a+b} = e^a \\cdot e^b" },
+      { "word": "שתיים", "act": "mistake", "id": "e3", "tex": "x = 3,\\;\\; x = -1" },
+      { "word": "ולהגיש גם", "act": "cross", "id": "e3" },
+      { "word": "x שווה מינוס 1", "act": "fix", "id": "e3", "tex": "x > 2 \\;\\Rightarrow\\; x = 3" },
+      { "word": "שלוש", "act": "mistake", "id": "e4", "tex": "e^x = -2 \\;\\Rightarrow\\; x = \\ln(-2)" },
+      { "word": "אין פתרון", "act": "cross", "id": "e4" },
+      { "word": "חיובי תמיד", "act": "fix", "id": "e4", "tex": "e^x > 0 \\;\\Rightarrow\\; \\varnothing" }
+    ]},
+    { "line": "ארבע: לבלבל בין", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "ארבע", "act": "mistake", "id": "e5", "tex": "\\ln(x^2) = (\\ln x)^2" },
+      { "word": "לבין", "act": "cross", "id": "e5" },
+      { "word": "שהוא ריבוע", "act": "fix", "id": "e5", "tex": "\\ln(x^2) = 2\\ln x" },
+      { "word": "וחמש", "act": "mistake", "id": "e6", "tex": "\\left(\\tfrac12\\right)^x > \\tfrac18 \\;\\Rightarrow\\; x > 3" },
+      { "word": "לשכוח להפוך", "act": "cross", "id": "e6" },
+      { "word": "כשהבסיס קטן", "act": "fix", "id": "e6", "tex": "x < 3" }
+    ]},
+
+    { "line": "אז מה לוקחים מכאן?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "מעריך שבר הוא שורש, ולפני", "do": [
+      { "act": "tex", "id": "b1", "tex": "a^{\\frac{m}{n}} = \\sqrt[n]{a^m}", "role": "data" },
+      { "word": "הלוגריתם הוא", "act": "text", "id": "b2", "text": "$\\ln$: ההפוכה של $e^x$, רק ל-$x > 0$" },
+      { "word": "ומעבר בסיס", "act": "tex", "id": "b3", "tex": "\\log_a x = \\dfrac{\\ln x}{\\ln a}", "role": "data" },
+      { "word": "משוואה מעריכית", "act": "text", "id": "b4", "text": "משוואה מעריכית: בסיסים, $\\ln$, או הצבה $t > 0$" },
+      { "word": "משוואה לוגריתמית", "act": "text", "id": "b5", "text": "משוואה לוגריתמית: תחום הגדרה קודם", "role": "accent" },
+      { "word": "ואי-שוויון", "act": "text", "id": "b6", "text": "אי-שוויון: $e^x$ ו-$\\ln x$ עולות, הכיוון נשמר" }
+    ]},
+    { "line": "ובתת-פרק הבא: גדילה ודעיכה", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

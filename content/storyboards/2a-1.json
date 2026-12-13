@@ -1,0 +1,112 @@
+{
+  "id": "2a-1",
+  "subchapter": "2א",
+  "title": "מושגי יסוד, משלים, איחוד ועץ הסתברות",
+  "sections": ["פתיחה", "מושגי יסוד", "משלים ואיחוד", "עץ הסתברות"],
+  "beats": [
+    { "line": "פרק חדש, הסתברות", "do": [
+      { "word": "הסתברות", "act": "title", "text": "הסתברות", "sub": "פרק 2" }
+    ]},
+    { "line": "זה נורמלי", "do": [
+      { "word": "לתרגם את הסיפור", "act": "text", "id": "hard", "text": "הקושי: לתרגם את הסיפור לשפה מתמטית", "role": "muted" },
+      { "word": "היום נבנה את הכלים", "act": "title", "text": "יסודות ההסתברות ועץ הסתברות", "sub": "תת-פרק 2א" },
+      { "word": "ובעיקר את העץ", "act": "text", "id": "tree", "text": "הכלים, ובעיקר: העץ", "role": "accent" }
+    ]},
+
+    { "line": "מהם המושגים הבסיסיים?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "d", "scene": "dieEvents" }
+    ]},
+    { "line": "ניסוי הוא משהו", "do": [
+      { "word": "ניסוי הוא", "act": "text", "id": "t1", "text": "ניסוי: התוצאה לא ידועה מראש" },
+      { "word": "מרחב המדגם", "act": "text", "id": "t2", "text": "מרחב המדגם: כל התוצאות האפשריות" },
+      { "word": "1 עד 6", "act": "step", "id": "d", "step": "faces" },
+      { "word": "מאורע הוא", "act": "text", "id": "t3", "text": "מאורע: קבוצה של תוצאות" },
+      { "word": "יצא מספר זוגי", "act": "step", "id": "d", "step": "event", "args": { "name": "A", "set": [2, 4, 6] } }
+    ]},
+    { "line": "כשכל התוצאות שוות סיכוי", "do": [
+      { "word": "ההסתברות של מאורע", "act": "text", "id": "f", "text": "$P(A)$ = מספר המתאימות ÷ מספר כל התוצאות", "role": "data" },
+      { "word": "3 מתוך 6", "act": "step", "id": "d", "step": "caption", "args": { "text": "$P(A) = \\dfrac36$" } },
+      { "word": "כלומר חצי", "act": "step", "id": "d", "step": "caption", "args": { "text": "$P(A) = \\dfrac36 = \\dfrac12$" } }
+    ]},
+    { "line": "והסתברות תמיד בין 0 ל-1", "do": [
+      { "word": "בין 0 ל-1", "act": "step", "id": "d", "step": "scale" },
+      { "word": "בין 0 ל-1", "act": "tex", "id": "r", "tex": "0 \\le P(A) \\le 1", "role": "accent" },
+      { "word": "ל-1", "act": "step", "id": "d", "step": "mark", "args": { "value": 0.5, "label": "$\\dfrac12$", "role": "result" } }
+    ]},
+    { "line": "0 זה בלתי אפשרי", "do": [
+      { "word": "0 זה בלתי אפשרי", "act": "step", "id": "d", "step": "mark", "args": { "value": 0, "label": "בלתי אפשרי", "role": "muted", "below": true } },
+      { "word": "1 זה ודאי", "act": "step", "id": "d", "step": "mark", "args": { "value": 1, "label": "ודאי", "role": "muted", "below": true } },
+      { "word": "1.2", "act": "step", "id": "d", "step": "mark", "args": { "value": 1.2, "label": "$1.2$", "role": "error" } },
+      { "word": "עצור ותבדוק", "act": "text", "id": "e", "text": "יצא $1.2$? עצור ובדוק", "role": "error" }
+    ]},
+
+    { "line": "מה זה מאורע משלים?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vennSets", "props": { "two": false } },
+      { "act": "step", "id": "v", "step": "space" },
+      { "act": "step", "id": "v", "step": "a" }
+    ]},
+    { "line": "ההסתברות שלו היא 1 פחות", "do": [
+      { "word": "לא A", "act": "step", "id": "v", "step": "notA" },
+      { "word": "לא A", "act": "text", "id": "na", "text": "$\\bar A$: לא $A$", "role": "accent" },
+      { "word": "ההסתברות שלו", "act": "tex", "id": "c", "tex": "[[P(\\bar A)]] = [[1]] [[- P(A)]]", "role": "data", "big": true },
+      { "word": "ההסתברות שלו", "act": "part", "id": "c", "n": 1 },
+      { "word": "1 פחות", "act": "part", "id": "c", "n": 2 },
+      { "word": "ההסתברות של A", "act": "part", "id": "c", "n": 3 },
+      { "word": "קל יותר לחשב", "act": "text", "id": "easy", "text": "לפעמים קל יותר לחשב את מה שלא רוצים", "role": "muted" },
+      { "word": "1 פחות ההסתברות ש", "act": "text", "id": "al", "text": "לפחות פעם אחת: $P(\\ge 1) = 1 - P(0)$", "role": "result" }
+    ]},
+
+    { "line": "ואיחוד?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vennSets", "props": { "two": true } },
+      { "act": "step", "id": "v", "step": "space" },
+      { "act": "step", "id": "v", "step": "a" },
+      { "act": "step", "id": "v", "step": "b" }
+    ]},
+    { "line": "ההסתברות ל-A או B", "do": [
+      { "act": "tex", "id": "u", "tex": "\\begin{aligned} [[P(A \\cup B)]] &= [[P(A)]] [[+ P(B)]] \\\\ & [[- P(A \\cap B)]] \\end{aligned}", "role": "data" },
+      { "act": "part", "id": "u", "n": 1 },
+      { "word": "להסתברות של A", "act": "part", "id": "u", "n": 2 },
+      { "word": "להסתברות של A", "act": "step", "id": "v", "step": "shadeA" },
+      { "word": "ועוד ההסתברות של B", "act": "part", "id": "u", "n": 3 },
+      { "word": "ועוד ההסתברות של B", "act": "step", "id": "v", "step": "shadeB" },
+      { "word": "פחות ההסתברות של שניהם", "act": "part", "id": "u", "n": 4 },
+      { "word": "פחות ההסתברות של שניהם", "act": "step", "id": "v", "step": "twice" },
+      { "word": "ספרנו אותו פעמיים", "act": "step", "id": "v", "step": "minus" },
+      { "word": "ספרנו אותו פעמיים", "act": "text", "id": "tw", "text": "החיתוך נספר פעמיים: מחסירים אותו פעם אחת", "role": "muted" },
+      { "word": "זרים", "act": "step", "id": "v", "step": "apart" },
+      { "word": "זרים", "act": "text", "id": "dj", "text": "זרים: $P(A \\cap B) = 0$", "role": "accent" },
+      { "word": "פשוט מחברים", "act": "tex", "id": "u2", "tex": "P(A \\cup B) = P(A) + P(B)", "role": "result" }
+    ]},
+
+    { "line": "ועכשיו העץ.", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "probTree", "props": { "branches": [
+        { "id": "A", "label": "$A$", "p": "0.6", "kids": [{ "id": "nB", "label": "$\\bar B$", "p": "0.7" }, { "id": "B", "label": "$B$", "p": "0.3" }] },
+        { "id": "nA", "label": "$\\bar A$", "p": "0.4", "kids": [{ "id": "B", "label": "$B$", "p": "0.5" }, { "id": "nB", "label": "$\\bar B$", "p": "0.5" }] }
+      ] } }
+    ]},
+    { "line": "העץ מתאים לניסוי שקורה בשלבים", "do": [
+      { "word": "בשלבים", "act": "text", "id": "s", "text": "ניסוי בשלבים: כל שלב הוא קומה בעץ" },
+      { "word": "כל שלב הוא קומה", "act": "step", "id": "t", "step": "grow", "args": { "level": 1 } },
+      { "word": "ומכל צומת יוצאים ענפים", "act": "step", "id": "t", "step": "grow", "args": { "level": 2 } }
+    ]},
+    { "line": "שני כללים. לאורך מסלול כופלים", "do": [
+      { "word": "לאורך מסלול כופלים", "act": "text", "id": "r1", "text": "לאורך מסלול: כופלים", "role": "accent" },
+      { "word": "לאורך מסלול כופלים", "act": "step", "id": "t", "step": "path", "args": { "path": "A.B", "value": "0.18" } },
+      { "word": "מכפלת ההסתברויות", "act": "solve", "id": "s1", "tex": "P(A \\cap B) = 0.6 \\cdot 0.3 = 0.18" },
+      { "word": "ובין מסלולים מחברים", "act": "text", "id": "r2", "text": "בין מסלולים: מחברים", "role": "accent" },
+      { "word": "כמה מסלולים מובילים", "act": "step", "id": "t", "step": "path", "args": { "path": "nA.B", "value": "0.2" } },
+      { "word": "מחברים את ההסתברויות שלהם", "act": "step", "id": "t", "step": "sum", "args": { "paths": ["A.B", "nA.B"] } },
+      { "word": "מחברים את ההסתברויות שלהם", "act": "solve", "id": "s2", "tex": "P(B) = 0.18 + 0.2 = 0.38", "role": "result" }
+    ]},
+    { "line": "ובדיקה עצמית", "do": [
+      { "word": "סכום ההסתברויות", "act": "step", "id": "t", "step": "check", "args": { "node": "" } },
+      { "word": "מאותו צומת", "act": "step", "id": "t", "step": "check", "args": { "node": "A" } },
+      { "word": "מאותו צומת", "act": "step", "id": "t", "step": "check", "args": { "node": "nA" } },
+      { "word": "תמיד 1", "act": "text", "id": "c1", "text": "מכל צומת: סכום הענפים הוא $1$", "role": "accent" }
+    ]}
+  ]
+}

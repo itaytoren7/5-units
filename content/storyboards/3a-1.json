@@ -1,0 +1,145 @@
+{
+  "id": "3a-1",
+  "subchapter": "3א",
+  "title": "עובדות בסיס, חפיפה, קטע אמצעים וחוצה זווית",
+  "sections": ["פתיחה", "עובדות בסיס", "משפטי חפיפה", "קטע אמצעים ומשפט תאלס", "משפט חוצה הזווית"],
+  "beats": [
+    { "line": "גאומטריה. פה אני", "do": [
+      { "act": "title", "text": "גאומטריה", "sub": "פרק 3" }
+    ]},
+    { "line": "זו התחושה הנפוצה ביותר", "do": [
+      { "word": "ארגז הכלים", "act": "text", "id": "tools", "text": "ארגז הכלים: לדעת אילו משפטים קיימים", "role": "muted" },
+      { "word": "היום: משולשים", "act": "title", "text": "משולשים, חפיפה ודמיון", "sub": "תת-פרק 3א" }
+    ]},
+
+    { "line": "סכום הזוויות במשולש הוא 180", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "f", "scene": "triAngleSum" },
+      { "word": "סכום הזוויות", "act": "step", "id": "f", "step": "show", "args": { "items": "par" } },
+      { "word": "במשולש", "act": "step", "id": "f", "step": "show", "args": { "items": "cB cC", "gap": 0.5 } },
+      { "word": "180 מעלות", "act": "step", "id": "f", "step": "show", "args": { "items": "sum" } },
+      { "word": "180 מעלות", "act": "tex", "id": "sum", "tex": "\\alpha + \\beta + \\gamma = 180^\\circ", "role": "data", "big": true },
+      { "word": "זווית חיצונית", "act": "step", "id": "f", "step": "show", "args": { "items": "ext aExt" } },
+      { "word": "זווית חיצונית", "act": "text", "id": "ext", "text": "זווית חיצונית: $\\alpha + \\beta$", "role": "accent" },
+      { "word": "שתי הזוויות הפנימיות", "act": "step", "id": "f", "step": "hi", "args": { "items": "aA", "role": "data" } },
+      { "word": "שתי הזוויות הפנימיות", "act": "step", "id": "f", "step": "hi", "args": { "items": "aB", "role": "omer" } },
+      { "word": "מול צלע גדולה", "act": "step", "id": "f", "step": "dim", "args": { "items": "par cB cC sum ext aExt aB aC" } },
+      { "word": "מול צלע גדולה", "act": "step", "id": "f", "step": "hi", "args": { "items": "BC aA", "role": "result" } },
+      { "word": "זווית גדולה יותר", "act": "text", "id": "big", "text": "מול הצלע הגדולה: הזווית הגדולה", "role": "result" }
+    ]},
+    { "line": "ומשולש שווה שוקיים?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "iso", "scene": "isoscelesTri" },
+      { "act": "text", "id": "q", "text": "משולש שווה שוקיים: $AB = AC$", "role": "muted" }
+    ]},
+    { "line": "זוויות הבסיס שוות. והכי חשוב", "do": [
+      { "act": "step", "id": "iso", "step": "show", "args": { "items": "aB aC" } },
+      { "act": "text", "id": "base", "text": "זוויות הבסיס שוות" },
+      { "word": "הגובה לבסיס", "act": "step", "id": "iso", "step": "show", "args": { "items": "AD D rD" } },
+      { "word": "הגובה לבסיס", "act": "text", "id": "t1", "text": "הגובה לבסיס", "role": "result" },
+      { "word": "התיכון לבסיס", "act": "step", "id": "iso", "step": "show", "args": { "items": "tBD tDC" } },
+      { "word": "התיכון לבסיס", "act": "text", "id": "t2", "text": "= התיכון לבסיס", "role": "result" },
+      { "word": "וחוצה זווית הראש", "act": "step", "id": "iso", "step": "show", "args": { "items": "aA1 aA2" } },
+      { "word": "וחוצה זווית הראש", "act": "text", "id": "t3", "text": "= חוצה זווית הראש", "role": "result" },
+      { "word": "הם אותו קטע", "act": "step", "id": "iso", "step": "hi", "args": { "items": "AD", "role": "result" } },
+      { "word": "אם הוכחת", "act": "step", "id": "iso", "step": "hi", "args": { "items": "rD tBD tDC", "role": "accent" } },
+      { "word": "אם הוכחת", "act": "text", "id": "conv", "text": "קטע שהוא גובה וגם תיכון: המשולש שווה שוקיים", "role": "accent" },
+      { "word": "המשולש שווה שוקיים", "act": "step", "id": "iso", "step": "hi", "args": { "items": "tAB tAC AB CA", "role": "accent" } }
+    ]},
+
+    { "line": "נתחיל מחפיפה.", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "משפטי חפיפה" }
+    ]},
+    { "line": "שני משולשים חופפים אם", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c", "scene": "congruentPair" },
+      { "word": "להניח אחד על השני", "act": "step", "id": "c", "step": "show", "args": { "items": "cong" } },
+      { "word": "צלע-זווית-צלע", "act": "text", "id": "k1", "text": "צ.ז.צ: שתי צלעות והזווית שביניהן" },
+      { "word": "צלע-זווית-צלע", "act": "step", "id": "c", "step": "show", "args": { "items": "tAB* tAC* aA*", "gap": 0.2 } },
+      { "word": "זווית-צלע-זווית", "act": "mark", "id": "k1", "role": "muted" },
+      { "word": "זווית-צלע-זווית", "act": "text", "id": "k2", "text": "ז.צ.ז: צלע ושתי הזוויות שלידה" },
+      { "word": "זווית-צלע-זווית", "act": "step", "id": "c", "step": "hide", "args": { "items": "tAC*" } },
+      { "word": "זווית-צלע-זווית", "act": "step", "id": "c", "step": "show", "args": { "items": "aB1 aB2", "gap": 0.2 } },
+      { "word": "צלע-צלע-צלע", "act": "mark", "id": "k2", "role": "muted" },
+      { "word": "צלע-צלע-צלע", "act": "text", "id": "k3", "text": "צ.צ.צ: שלוש צלעות" },
+      { "word": "צלע-צלע-צלע", "act": "step", "id": "c", "step": "hide", "args": { "items": "aA* aB*" } },
+      { "word": "צלע-צלע-צלע", "act": "step", "id": "c", "step": "show", "args": { "items": "tAC* tBC*", "gap": 0.2 } },
+      { "word": "וצלע-צלע-זווית", "act": "mark", "id": "k3", "role": "muted" },
+      { "word": "וצלע-צלע-זווית", "act": "text", "id": "k4", "text": "צ.צ.ז: הזווית מול הצלע הגדולה" },
+      { "word": "וצלע-צלע-זווית", "act": "step", "id": "c", "step": "hide", "args": { "items": "tAC*" } },
+      { "word": "וצלע-צלע-זווית", "act": "step", "id": "c", "step": "show", "args": { "items": "aA1 aA2", "gap": 0.2 } },
+      { "word": "מול הצלע הגדולה", "act": "step", "id": "c", "step": "hi", "args": { "items": "BC1 BC2 tBC* aA*", "role": "result" } }
+    ]},
+    { "line": "כי במשולשים חופפים", "do": [
+      { "word": "כל האיברים המתאימים", "act": "mark", "id": "k4", "role": "muted" },
+      { "word": "כל האיברים המתאימים", "act": "step", "id": "c", "step": "plain", "args": { "items": "*" } },
+      { "word": "כל האיברים המתאימים", "act": "step", "id": "c", "step": "show", "args": { "items": "tAB* tAC* tBC* aA* aB* aC*", "gap": 0.12 } },
+      { "word": "מוכיחים חפיפה", "act": "text", "id": "why", "text": "נימוק: „צלעות מתאימות במשולשים חופפים”", "role": "accent" }
+    ]},
+
+    { "line": "מה זה קטע אמצעים?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "m", "scene": "midsegment" },
+      { "act": "text", "id": "q", "text": "קטע אמצעים", "role": "muted" }
+    ]},
+    { "line": "קטע שמחבר את אמצעי", "do": [
+      { "word": "אמצעי שתי צלעות", "act": "step", "id": "m", "step": "show", "args": { "items": "D tAD tDB E tAE tEC", "gap": 0.2 } },
+      { "word": "במשולש", "act": "step", "id": "m", "step": "show", "args": { "items": "DE" } },
+      { "word": "מקביל לצלע השלישית", "act": "step", "id": "m", "step": "show", "args": { "items": "pDE pBC" } },
+      { "word": "מקביל לצלע השלישית", "act": "tex", "id": "p", "tex": "DE \\parallel BC", "role": "data" },
+      { "word": "ושווה לחצי", "act": "step", "id": "m", "step": "show", "args": { "items": "lBC lDE", "gap": 0.5 } },
+      { "word": "ושווה לחצי", "act": "tex", "id": "h", "tex": "DE = \\tfrac12\\,BC", "role": "result" },
+      { "word": "ובטרפז", "act": "step", "id": "m", "step": "hide", "args": { "items": "AB BC CA A B C D E tAD tDB tAE tEC DE pDE pBC lBC lDE" } },
+      { "word": "ובטרפז", "act": "step", "id": "m", "step": "show", "args": { "items": "zTop zBot zL zR zt1 zt2 zt3 zt4", "gap": 0.1 } },
+      { "word": "מקביל לבסיסים", "act": "step", "id": "m", "step": "show", "args": { "items": "zMid zp1 zp2 zp3", "gap": 0.2 } },
+      { "word": "לממוצע שלהם", "act": "step", "id": "m", "step": "show", "args": { "items": "zA zB zM", "gap": 0.3 } },
+      { "word": "לממוצע שלהם", "act": "text", "id": "z", "text": "בטרפז: $\\dfrac{a+b}{2}$", "role": "result" }
+    ]},
+    { "line": "משפט תאלס הוא ההכללה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "thalesLines" },
+      { "act": "text", "id": "q", "text": "משפט תאלס", "role": "muted" },
+      { "word": "כשישרים מקבילים", "act": "step", "id": "t", "step": "show", "args": { "items": "DE pDE D E BC pBC B C", "gap": 0.15 } },
+      { "word": "הקטע DE מקביל", "act": "tex", "id": "g", "tex": "DE \\parallel BC", "role": "data" },
+      { "word": "הקטע DE מקביל", "act": "tex", "id": "th", "tex": "\\dfrac{[[AD]]}{[[DB]]} = \\dfrac{[[AE]]}{[[EC]]}", "big": true },
+      { "word": "AD חלקי", "act": "part", "id": "th", "n": 1 },
+      { "word": "AD חלקי", "act": "step", "id": "t", "step": "show", "args": { "items": "AD" } },
+      { "word": "DB שווה", "act": "part", "id": "th", "n": 2 },
+      { "word": "DB שווה", "act": "step", "id": "t", "step": "show", "args": { "items": "DB" } },
+      { "word": "AE חלקי", "act": "part", "id": "th", "n": 3 },
+      { "word": "AE חלקי", "act": "step", "id": "t", "step": "show", "args": { "items": "AE" } },
+      { "word": "EC.", "act": "part", "id": "th", "n": 4 },
+      { "word": "EC.", "act": "step", "id": "t", "step": "show", "args": { "items": "EC" } },
+      { "word": "הכיוון ההפוך", "act": "text", "id": "inv", "text": "גם ההפך: יחסים שווים, אז הקטעים מקבילים", "role": "accent" }
+    ]},
+
+    { "line": "חוצה זווית במשולש מחלק", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "bisectorSplit" },
+      { "act": "text", "id": "q", "text": "משפט חוצה הזווית", "role": "muted" },
+      { "word": "חוצה זווית", "act": "step", "id": "b", "step": "show", "args": { "items": "AD D a1 a2", "gap": 0.2 } },
+      { "word": "את הצלע שמולו", "act": "step", "id": "b", "step": "show", "args": { "items": "BD DC", "gap": 0.4 } },
+      { "word": "שתי הצלעות הצמודות", "act": "step", "id": "b", "step": "hi", "args": { "items": "AB CA", "role": "data" } },
+      { "word": "שתי הצלעות הצמודות", "act": "tex", "id": "bs", "tex": "\\dfrac{BD}{DC} = \\dfrac{AB}{AC}", "role": "data", "big": true },
+      { "word": "AB שווה 6", "act": "step", "id": "b", "step": "show", "args": { "items": "l6" } },
+      { "word": "AB שווה 6", "act": "solve", "id": "g", "tex": "AB = 6,\\;\\; AC = 9,\\;\\; BC = 10", "role": "data" },
+      { "word": "AC שווה 9", "act": "step", "id": "b", "step": "show", "args": { "items": "l9" } },
+      { "word": "BC שווה 10", "act": "step", "id": "b", "step": "show", "args": { "items": "l10" } },
+      { "word": "AD חוצה", "act": "step", "id": "b", "step": "plain", "args": { "items": "AB CA" } },
+      { "word": "AD חוצה", "act": "text", "id": "ask", "text": "מצא את $BD$ ואת $DC$" },
+      { "end": true, "act": "try", "hint": "$\\tfrac{BD}{DC} = \\tfrac{6}{9}$, ו-$BD + DC = 10$" }
+    ]},
+    { "line": "אז BD חלקי DC שווה 6 חלקי 9", "do": [
+      { "act": "solve", "id": "s", "tex": "\\dfrac{BD}{DC} = \\dfrac{6}{9} = \\dfrac{2}{3}" },
+      { "word": "מחלקים 10", "act": "solve", "id": "s", "tex": "BD = \\tfrac25 \\cdot 10,\\;\\; DC = \\tfrac35 \\cdot 10" },
+      { "word": "BD שווה 4", "act": "step", "id": "b", "step": "show", "args": { "items": "lBD" } },
+      { "word": "BD שווה 4", "act": "solve", "id": "s", "tex": "BD = 4,\\;\\; DC = 6", "role": "result" },
+      { "word": "DC שווה 6", "act": "step", "id": "b", "step": "show", "args": { "items": "lDC" } }
+    ]},
+    { "line": "מדויק. ושים לב", "do": [
+      { "word": "הצלע הקצרה", "act": "step", "id": "b", "step": "hi", "args": { "items": "AB l6 BD lBD", "role": "accent" } },
+      { "word": "הצלע הקצרה", "act": "text", "id": "note", "text": "הצלע הקצרה צמודה לקטע הקצר", "role": "accent" }
+    ]}
+  ]
+}

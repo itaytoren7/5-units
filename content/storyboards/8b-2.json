@@ -1,0 +1,128 @@
+{
+  "id": "8b-2",
+  "subchapter": "8ב",
+  "title": "אליפסה מנתונים, וישר מול אליפסה",
+  "sections": ["מציאת אליפסה מנתונים", "ישר ואליפסה: סימן הדיסקרימיננטה"],
+  "beats": [
+    { "line": "שאלה טיפוסית: המוקדים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "שאלה טיפוסית", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6, 6], "y": [-4.6, 4.6], "ticks": 0 } },
+      { "word": "המוקדים ב-3 פסיק 0", "act": "tex", "id": "g", "tex": "F_{1,2} = (\\pm 3,\\, 0)", "role": "data" },
+      { "word": "המוקדים ב-3 פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "F2", "x": 3, "y": 0, "label": "F_2", "pos": "s", "role": "accent" } },
+      { "word": "ומינוס 3 פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "F1", "x": -3, "y": 0, "label": "F_1", "pos": "s", "role": "accent" } },
+      { "word": "דרך הנקודה", "act": "tex", "id": "g2", "tex": "P(3,\\, 3.2)", "role": "data" },
+      { "word": "דרך הנקודה", "act": "step", "id": "pl", "step": "point", "args": { "id": "P", "x": 3, "y": 3.2, "label": "P(3, 3.2)", "pos": "ne", "role": "result" } },
+      { "word": "מה המשוואה", "act": "text", "id": "ask", "text": "מה משוואת האליפסה?" },
+      { "end": true, "act": "try", "hint": "סכום המרחקים מ-$P$ לשני המוקדים הוא $2a$" }
+    ]},
+    { "line": "יש שתי דרכים, ושתיהן טובות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6, 6], "y": [-4.6, 4.6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "F2", "x": 3, "y": 0, "label": "F_2", "pos": "s", "role": "accent" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "F1", "x": -3, "y": 0, "label": "F_1", "pos": "s", "role": "accent" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "P", "x": 3, "y": 3.2, "label": "P", "pos": "ne", "role": "result" } },
+      { "word": "הדרך הראשונה", "act": "text", "id": "h", "text": "דרך 1: ההגדרה", "role": "muted" },
+      { "word": "פשוט 3.2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "PF2", "from": "P", "to": [3, 0], "label": "3.2", "pos": "e", "role": "accent" } },
+      { "word": "פשוט 3.2", "act": "solve", "id": "s", "tex": "PF_2 = 3.2" },
+      { "word": "הפרש x הוא 6", "act": "step", "id": "pl", "step": "segment", "args": { "id": "dx", "from": [-3, 0], "to": [3, 0], "label": "6", "pos": "s", "along": 0.3, "dashed": true, "role": "muted" } },
+      { "word": "והשורש הוא 6.8", "act": "step", "id": "pl", "step": "segment", "args": { "id": "PF1", "from": "P", "to": [-3, 0], "label": "6.8", "pos": "nw", "role": "accent" } },
+      { "word": "והשורש הוא 6.8", "act": "solve", "id": "s", "tex": "PF_1 = \\sqrt{36 + 10.24} = 6.8" },
+      { "word": "סכום המרחקים", "act": "solve", "id": "s", "tex": "2a = 3.2 + 6.8 = 10 \\;\\Rightarrow\\; a = 5", "role": "result" }
+    ]},
+    { "line": "ו-b בריבוע שווה 25 פחות 9", "do": [
+      { "act": "solve", "id": "s", "tex": "b^2 = 25 - 9 = 16" },
+      { "word": "אז x בריבוע", "act": "solve", "id": "s", "tex": "\\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1", "role": "result" },
+      { "word": "אז x בריבוע", "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 5, "b": 4, "role": "result" } }
+    ]},
+    { "line": "הדרך השנייה היא אלגברית", "do": [
+      { "word": "הדרך השנייה", "act": "clear" },
+      { "word": "הדרך השנייה", "act": "text", "id": "h", "text": "דרך 2: הצבה", "role": "muted" },
+      { "word": "הדרך השנייה", "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6, 6], "y": [-4.6, 4.6], "ticks": 0 } },
+      { "word": "הדרך השנייה", "act": "step", "id": "pl", "step": "point", "args": { "id": "F2", "x": 3, "y": 0, "label": "F_2", "pos": "s", "role": "accent" } },
+      { "word": "הדרך השנייה", "act": "step", "id": "pl", "step": "point", "args": { "id": "F1", "x": -3, "y": 0, "label": "F_1", "pos": "s", "role": "accent" } },
+      { "word": "הדרך השנייה", "act": "step", "id": "pl", "step": "point", "args": { "id": "P", "x": 3, "y": 3.2, "label": "P(3, 3.2)", "pos": "ne", "role": "result" } },
+      { "word": "המכנה השני", "act": "tex", "id": "f", "tex": "\\dfrac{x^2}{a^2} + \\dfrac{y^2}{a^2 - 9} = 1", "role": "data" },
+      { "word": "מציבים את הנקודה", "act": "solve", "id": "s", "tex": "\\dfrac{9}{a^2} + \\dfrac{10.24}{a^2 - 9} = 1" },
+      { "word": "ארוך יותר", "act": "text", "id": "long", "text": "ארוך יותר, אבל עובד תמיד", "role": "muted" },
+      { "word": "ובדיקה", "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 5, "b": 4, "role": "result" } },
+      { "word": "ובדיקה", "act": "solve", "id": "s", "tex": "\\tfrac{9}{25} + \\tfrac{10.24}{16} = 0.36 + 0.64 = 1 \\;\\checkmark", "role": "accent" }
+    ]},
+
+    { "line": "ועכשיו החלק שתמיד בבגרות", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "ישר ואליפסה", "sub": "אליפסה" }
+    ]},
+    { "line": "במעגל השווינו מרחק לרדיוס", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6, 6], "y": [-4.6, 4.6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 4, "b": 3, "role": "text" } },
+      { "word": "באליפסה אין רדיוס", "act": "text", "id": "how", "text": "מציבים ובודקים את $\\Delta$", "role": "muted" },
+      { "word": "חיובית", "act": "text", "id": "r1", "text": "$\\Delta > 0$: שתי נקודות חיתוך", "role": "data" },
+      { "word": "חיובית", "act": "step", "id": "pl", "step": "line", "args": { "id": "l1", "m": 1, "q": 2, "role": "data" } },
+      { "word": "שתי נקודות חיתוך", "act": "step", "id": "pl", "step": "point", "args": { "id": "i1", "x": 0.9196, "y": 2.9196, "role": "data" } },
+      { "word": "שתי נקודות חיתוך", "act": "step", "id": "pl", "step": "point", "args": { "id": "i2", "x": -3.4796, "y": -1.4796, "role": "data", "delay": 0.2 } },
+      { "word": "אפס: משיק", "act": "text", "id": "r2", "text": "$\\Delta = 0$: משיק", "role": "accent" },
+      { "word": "אפס: משיק", "act": "step", "id": "pl", "step": "line", "args": { "id": "l2", "m": 1, "q": 5, "role": "accent" } },
+      { "word": "אפס: משיק", "act": "step", "id": "pl", "step": "point", "args": { "id": "T", "x": -3.2, "y": 1.8, "role": "accent", "delay": 0.5 } },
+      { "word": "שלילית", "act": "text", "id": "r3", "text": "$\\Delta < 0$: אין נקודות משותפות", "role": "muted" },
+      { "word": "שלילית", "act": "step", "id": "pl", "step": "line", "args": { "id": "l3", "m": 1, "q": 7, "role": "muted" } }
+    ]},
+    { "line": "ניקח את האליפסה x בריבוע חלקי 16", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "g", "tex": "\\dfrac{x^2}{16} + \\dfrac{y^2}{9} = 1,\\quad y = x + k", "role": "data" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6, 6], "y": [-4.6, 4.6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 4, "b": 3, "role": "text" } },
+      { "word": "לאילו k הוא משיק", "act": "text", "id": "ask", "text": "לאילו $k$ הישר משיק?" },
+      { "word": "לאילו k הוא משיק", "act": "step", "id": "pl", "step": "sweep", "args": { "a": 1, "b": -1, "from": -9, "to": 9, "dur": 4.5, "ellipse": [4, 3] } },
+      { "word": "לכפול את האליפסה ב-144", "act": "solve", "id": "s", "tex": "9x^2 + 16y^2 = 144" },
+      { "word": "מציבים", "act": "solve", "id": "s", "tex": "9x^2 + 16\\,(x + k)^2 = 144" },
+      { "end": true, "act": "try", "hint": "פתחו את $(x+k)^2$, סדרו משוואה ריבועית, ודרשו $\\Delta = 0$" }
+    ]},
+    { "line": "פותחים: 9x בריבוע", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "g", "tex": "9x^2 + 16\\,(x + k)^2 = 144", "role": "data" },
+      { "act": "solve", "id": "s", "tex": "9x^2 + 16x^2 + 32kx + 16k^2 - 144 = 0" },
+      { "word": "כלומר 25x", "act": "solve", "id": "s", "tex": "25x^2 + 32kx + 16k^2 - 144 = 0", "role": "accent" }
+    ]},
+    { "line": "דיסקרימיננטה: 32k בריבוע", "do": [
+      { "act": "solve", "id": "s", "tex": "\\Delta = (32k)^2 - 4 \\cdot 25\\,(16k^2 - 144)" },
+      { "word": "זה 1024k", "act": "solve", "id": "s", "tex": "\\Delta = 1024k^2 - 1600k^2 + 14400" },
+      { "word": "כלומר 14400", "act": "solve", "id": "s", "tex": "\\Delta = 14400 - 576k^2" },
+      { "word": "מוציאים 576", "act": "solve", "id": "s", "tex": "\\Delta = 576\\,(25 - k^2)", "role": "result" }
+    ]},
+    { "line": "אז משיק כש-k בריבוע שווה 25", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "d", "tex": "\\Delta = 576\\,(25 - k^2)", "role": "data" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6, 6], "y": [-4.6, 4.6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 4, "b": 3, "role": "text" } },
+      { "word": "k שווה 5 או מינוס 5", "act": "text", "id": "r0", "text": "$k = \\pm 5$: משיק", "role": "accent" },
+      { "word": "k שווה 5 או מינוס 5", "act": "step", "id": "pl", "step": "line", "args": { "id": "t1", "m": 1, "q": 5, "role": "accent", "label": "k = 5", "labelX": -5.8, "pos": "se" } },
+      { "word": "או מינוס 5", "act": "step", "id": "pl", "step": "line", "args": { "id": "t2", "m": 1, "q": -5, "role": "accent", "label": "k = -5", "labelX": 5.8, "pos": "nw" } },
+      { "word": "חותך כש-k בין", "act": "text", "id": "r1", "text": "$-5 < k < 5$: חותך", "role": "data" },
+      { "word": "חותך כש-k בין", "act": "step", "id": "pl", "step": "sweep", "args": { "a": 1, "b": -1, "from": -4.6, "to": 4.6, "dur": 2.2, "ellipse": [4, 3] } },
+      { "word": "ולא נפגש", "act": "text", "id": "r2", "text": "$|k| > 5$: לא נפגשים", "role": "muted" },
+      { "word": "ולא נפגש", "act": "step", "id": "pl", "step": "line", "args": { "id": "o1", "m": 1, "q": 7, "role": "muted" } },
+      { "word": "ולא נפגש", "act": "step", "id": "pl", "step": "line", "args": { "id": "o2", "m": 1, "q": -7, "role": "muted", "delay": 0.3 } }
+    ]},
+    { "line": "ונקודת ההשקה עבור k שווה 5", "do": [
+      { "word": "ונקודת ההשקה", "act": "clear" },
+      { "word": "ונקודת ההשקה", "act": "text", "id": "h", "text": "נקודת ההשקה, $k = 5$", "role": "muted" },
+      { "word": "ונקודת ההשקה", "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-6, 6], "y": [-4.6, 4.6], "ticks": 0 } },
+      { "word": "ונקודת ההשקה", "act": "step", "id": "pl", "step": "ellipse", "args": { "id": "e", "a": 4, "b": 3, "role": "text" } },
+      { "word": "ונקודת ההשקה", "act": "step", "id": "pl", "step": "line", "args": { "id": "t1", "m": 1, "q": 5, "role": "accent" } },
+      { "word": "x שווה מינוס 32", "act": "solve", "id": "s", "tex": "x = -\\dfrac{32 \\cdot 5}{50} = -3.2" },
+      { "word": "ו-y שווה 1.8", "act": "solve", "id": "s", "tex": "y = -3.2 + 5 = 1.8" },
+      { "word": "ו-y שווה 1.8", "act": "step", "id": "pl", "step": "point", "args": { "id": "T", "x": -3.2, "y": 1.8, "label": "(-3.2, 1.8)", "pos": "nw", "role": "result" } },
+      { "word": "בדיקה", "act": "solve", "id": "s", "tex": "\\tfrac{10.24}{16} + \\tfrac{3.24}{9} = 0.64 + 0.36 = 1 \\;\\checkmark", "role": "accent" }
+    ]},
+    { "line": "וזה בעצם גם", "do": [
+      { "word": "המשיקים בשיפוע 1", "act": "text", "id": "two", "text": "משיקים בשיפוע $1$: $y = x \\pm 5$", "role": "result" },
+      { "word": "ו-y שווה x פחות 5", "act": "step", "id": "pl", "step": "line", "args": { "id": "t2", "m": 1, "q": -5, "role": "accent" } },
+      { "word": "ו-y שווה x פחות 5", "act": "step", "id": "pl", "step": "point", "args": { "id": "T2", "x": 3.2, "y": -1.8, "label": "(3.2, -1.8)", "pos": "se", "role": "result", "delay": 0.5 } }
+    ]},
+    { "line": "תמיד שניים, אחד מכל צד", "do": [
+      { "act": "text", "id": "side", "text": "תמיד שניים, אחד מכל צד", "role": "accent" }
+    ]}
+  ]
+}

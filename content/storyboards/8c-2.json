@@ -1,0 +1,146 @@
+{
+  "id": "8c-2",
+  "subchapter": "8ג",
+  "title": "משיק, ישר מול פרבולה, ומקום גאומטרי",
+  "sections": ["משיק לפרבולה בנקודה", "ישר ופרבולה: דיסקרימיננטה, וחיתוך דרך המוקד", "מקומות גאומטריים שהם פרבולה"],
+  "beats": [
+    { "line": "משיק. במעגל השתמשנו", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "משיק לפרבולה בנקודה", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 10], "y": [-4, 9.5], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "role": "data" } }
+    ]},
+    { "line": "פה יש נוסחה, ובדף הנוסחאות", "do": [
+      { "word": "y כפול y0", "act": "tex", "id": "t", "tex": "[[y\\,y_0]] = [[p\\,(x + x_0)]]", "role": "data", "big": true },
+      { "word": "y כפול y0", "act": "part", "id": "t", "n": 1 },
+      { "word": "p כפול x ועוד x0", "act": "part", "id": "t", "n": 2 },
+      { "word": "בנקודה 2 פסיק 4", "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 2, "y": 4, "label": "(2,4)", "pos": "nw", "role": "result" } },
+      { "word": "בנקודה 2 פסיק 4", "act": "solve", "id": "s", "tex": "p = 4,\\;\\; (x_0, y_0) = (2, 4)", "role": "data" },
+      { "word": "4y שווה 4 כפול", "act": "solve", "id": "s", "tex": "4y = 4\\,(x + 2)" },
+      { "word": "y שווה x ועוד 2", "act": "solve", "id": "s", "tex": "y = x + 2", "role": "result" },
+      { "word": "y שווה x ועוד 2", "act": "step", "id": "pl", "step": "line", "args": { "id": "tan", "m": 1, "q": 2, "role": "accent" } }
+    ]},
+    { "line": "איך אני יודע שזה באמת משיק", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "באמת משיק? בודקים עם $\\Delta$", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 10], "y": [-4, 9.5], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "role": "data" } },
+      { "act": "step", "id": "pl", "step": "line", "args": { "id": "tan", "m": 1, "q": 2, "role": "accent" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 2, "y": 4, "label": "(2,4)", "pos": "nw", "role": "result" } }
+    ]},
+    { "line": "שאלה מצוינת, ואפשר לוודא", "do": [
+      { "word": "x ועוד 2 בריבוע שווה 8x", "act": "solve", "id": "s", "tex": "(x + 2)^2 = 8x" },
+      { "word": "כלומר x בריבוע פחות 4x", "act": "solve", "id": "s", "tex": "x^2 - 4x + 4 = 0" },
+      { "word": "זה x פחות 2 בריבוע", "act": "solve", "id": "s", "tex": "(x - 2)^2 = 0,\\;\\; \\Delta = 0", "role": "accent" },
+      { "word": "נקודה משותפת אחת", "act": "text", "id": "one", "text": "נקודה משותפת אחת: משיק", "role": "result" },
+      { "word": "נקודה משותפת אחת", "act": "step", "id": "pl", "step": "hi", "args": { "ids": ["A"], "role": "accent" } }
+    ]},
+    { "line": "ושימו לב, שיפוע המשיק יצא 1", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "שיפוע המשיק", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 10], "y": [-4, 9.5], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "role": "data" } },
+      { "act": "step", "id": "pl", "step": "line", "args": { "id": "tan", "m": 1, "q": 2, "role": "accent" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 2, "y": 4, "label": "(2,4)", "pos": "se", "role": "result" } }
+    ]},
+    { "line": "מהנוסחה: השיפוע הוא p חלקי y0", "do": [
+      { "act": "tex", "id": "m", "tex": "m = \\dfrac{p}{y_0}", "role": "data", "big": true },
+      { "word": "פה 4 חלקי 4", "act": "solve", "id": "s", "tex": "(2, 4):\\;\\; m = \\tfrac44 = 1" },
+      { "word": "בנקודה 8 פסיק 8", "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 8, "y": 8, "label": "(8,8)", "pos": "se", "role": "result" } },
+      { "word": "בנקודה 8 פסיק 8", "act": "step", "id": "pl", "step": "line", "args": { "id": "tanB", "a": 1, "b": -2, "c": 8, "role": "accent", "delay": 0.3 } },
+      { "word": "בנקודה 8 פסיק 8", "act": "solve", "id": "s", "tex": "(8, 8):\\;\\; m = \\tfrac48 = \\tfrac12" },
+      { "word": "ככל שעולים", "act": "step", "id": "pl", "step": "dim", "args": { "ids": ["tan", "tanB"] } },
+      { "word": "ככל שעולים", "act": "step", "id": "pl", "step": "tangents", "args": { "p": 4, "from": 0.8, "to": 8.8, "dur": 3.5, "keep": true } },
+      { "word": "ככל שעולים", "act": "text", "id": "flat", "text": "עולים על הפרבולה: המשיק נהיה שטוח יותר", "role": "accent" }
+    ]},
+
+    { "line": "ומצב הדדי כללי, כמו באליפסה?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "ישר מול פרבולה", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 9], "y": [-6, 9], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "role": "text" } }
+    ]},
+    { "line": "אותו רעיון. ניקח y בריבוע", "do": [
+      { "word": "ניקח y בריבוע שווה 8x", "act": "tex", "id": "g", "tex": "y^2 = 8x,\\quad y = x + k", "role": "data" },
+      { "word": "והישר y שווה x ועוד k", "act": "step", "id": "pl", "step": "sweep", "args": { "a": 1, "b": -1, "from": -7, "to": 6, "dur": 4, "parabola": 4 } },
+      { "word": "מציבים", "act": "solve", "id": "s", "tex": "(x + k)^2 = 8x" },
+      { "word": "כלומר x בריבוע ועוד 2k", "act": "solve", "id": "s", "tex": "x^2 + (2k - 8)\\,x + k^2 = 0" }
+    ]},
+    { "line": "דיסקרימיננטה: 2k פחות 8 בריבוע", "do": [
+      { "act": "solve", "id": "s", "tex": "\\Delta = (2k - 8)^2 - 4k^2" },
+      { "word": "כלומר 64 פחות 32k", "act": "solve", "id": "s", "tex": "\\Delta = 64 - 32k", "role": "result" }
+    ]},
+    { "line": "אז משיק כש-k שווה 2, בדיוק", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "d", "tex": "\\Delta = 64 - 32k", "role": "data" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 9], "y": [-6, 9], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "role": "text" } },
+      { "act": "text", "id": "r1", "text": "$k = 2$: משיק", "role": "accent" },
+      { "act": "step", "id": "pl", "step": "line", "args": { "id": "l1", "m": 1, "q": 2, "role": "accent", "label": "k = 2", "labelX": -3, "pos": "w" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "T", "x": 2, "y": 4, "role": "accent", "delay": 0.5 } },
+      { "word": "חותך בשתי נקודות", "act": "text", "id": "r2", "text": "$k < 2$: חותך", "role": "data" },
+      { "word": "חותך בשתי נקודות", "act": "step", "id": "pl", "step": "line", "args": { "id": "l2", "m": 1, "q": 0, "role": "data", "label": "k = 0", "labelX": 5.5, "pos": "se" } },
+      { "word": "חותך בשתי נקודות", "act": "step", "id": "pl", "step": "point", "args": { "id": "i1", "x": 0, "y": 0, "role": "data", "delay": 0.5 } },
+      { "word": "חותך בשתי נקודות", "act": "step", "id": "pl", "step": "point", "args": { "id": "i2", "x": 8, "y": 8, "role": "data", "delay": 0.7 } },
+      { "word": "ולא נפגש", "act": "text", "id": "r3", "text": "$k > 2$: לא נפגש", "role": "muted" },
+      { "word": "ולא נפגש", "act": "step", "id": "pl", "step": "line", "args": { "id": "l3", "m": 1, "q": 4.5, "role": "muted" } },
+      { "word": "ישר אופקי", "act": "step", "id": "pl", "step": "dim", "args": { "ids": ["l1", "l2", "l3", "T", "i1", "i2"] } },
+      { "word": "y שווה 3 למשל", "act": "step", "id": "pl", "step": "line", "args": { "id": "h", "a": 0, "b": 1, "c": -3, "role": "error", "label": "y = 3", "labelX": 7, "pos": "ne" } },
+      { "word": "בנקודה אחת", "act": "step", "id": "pl", "step": "point", "args": { "id": "h1", "x": 1.125, "y": 3, "role": "error" } },
+      { "word": "אבל הוא לא משיק", "act": "text", "id": "r4", "text": "$y = 3$: נקודה אחת, ולא משיק", "role": "error" },
+      { "word": "באמת ריבועית", "act": "text", "id": "r5", "text": "$\\Delta$ עובדת רק כשהמשוואה ריבועית", "role": "muted" }
+    ]},
+    { "line": "ומה עם מיתר דרך המוקד?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 12.5], "y": [-4, 10.5], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "focus": true, "directrix": true, "role": "text" } }
+    ]},
+    { "line": "יש. ישר דרך המוקד", "do": [
+      { "word": "y שווה x פחות 2", "act": "solve", "id": "s", "tex": "y = x - 2" },
+      { "word": "y שווה x פחות 2", "act": "step", "id": "pl", "step": "line", "args": { "id": "ch", "m": 1, "q": -2, "role": "muted" } },
+      { "word": "כלומר x בריבוע פחות 12x", "act": "solve", "id": "s", "tex": "x^2 - 12x + 4 = 0" },
+      { "word": "6 פלוס מינוס שורש 32", "act": "text", "id": "ugly", "text": "$x = 6 \\pm \\sqrt{32}$: לא יפה", "role": "muted" },
+      { "word": "6 פלוס מינוס שורש 32", "act": "step", "id": "pl", "step": "point", "args": { "id": "P1", "x": 0.3431, "y": -1.6569, "label": "P_1", "pos": "se", "role": "result" } },
+      { "word": "6 פלוס מינוס שורש 32", "act": "step", "id": "pl", "step": "point", "args": { "id": "P2", "x": 11.6569, "y": 9.6569, "label": "P_2", "pos": "se", "role": "result", "delay": 0.3 } },
+      { "word": "סכום המרחקים", "act": "step", "id": "pl", "step": "segment", "args": { "id": "s1", "from": "P1", "to": [2, 0], "role": "accent" } },
+      { "word": "סכום המרחקים", "act": "step", "id": "pl", "step": "segment", "args": { "id": "s2", "from": [2, 0], "to": "P2", "role": "result", "delay": 0.4 } },
+      { "word": "x ועוד 2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "d1", "from": "P1", "to": [-2, -1.6569], "label": "x_1 + 2", "pos": "w", "along": 1, "dashed": true, "role": "accent" } },
+      { "word": "x ועוד 2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "d2", "from": "P2", "to": [-2, 9.6569], "label": "x_2 + 2", "pos": "s", "dashed": true, "role": "result", "delay": 0.3 } },
+      { "word": "x1 ועוד x2 ועוד 4", "act": "tex", "id": "len", "tex": "P_1P_2 = x_1 + x_2 + 4", "role": "data" },
+      { "word": "לפי וייטה הוא 12", "act": "solve", "id": "s2", "tex": "x_1 + x_2 = 12" },
+      { "word": "אורך המיתר 16", "act": "solve", "id": "s2", "tex": "P_1P_2 = 12 + 4 = 16", "role": "result" }
+    ]},
+
+    { "line": "ומקום גאומטרי. איך מזהים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "מקום גאומטרי: איך מזהים פרבולה?", "role": "muted" }
+    ]},
+    { "line": "כשהתנאי הוא", "do": [
+      { "act": "text", "id": "rule", "text": "מרחק מנקודה שווה למרחק מישר: פרבולה", "role": "accent" },
+      { "word": "דוגמה", "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 9], "y": [-6, 8], "ticks": 0 } },
+      { "word": "דוגמה", "act": "text", "id": "ex", "text": "מרכז מעגל שעובר דרך $(2,0)$ ומשיק לישר $x = -2$" },
+      { "word": "הנקודה 2 פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "F", "x": 2, "y": 0, "label": "(2,0)", "pos": "se", "role": "accent" } },
+      { "word": "ומשיק לישר", "act": "step", "id": "pl", "step": "line", "args": { "id": "d", "x": -2, "dashed": true, "role": "data", "label": "x = -2", "labelY": -5, "pos": "w" } },
+      { "word": "מה המקום הגאומטרי", "act": "text", "id": "ask", "text": "מה המקום הגאומטרי של המרכז?" },
+      { "end": true, "act": "try", "hint": "הרדיוס הוא גם המרחק ל-$(2,0)$ וגם המרחק לישר" }
+    ]},
+    { "line": "המרחק מהמרכז לנקודה 2 פסיק 0", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "ex", "text": "מרכז $O$, דרך $(2,0)$ ומשיק ל-$x = -2$", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 9], "y": [-6, 8], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "F", "x": 2, "y": 0, "label": "(2,0)", "pos": "se", "role": "accent" } },
+      { "act": "step", "id": "pl", "step": "line", "args": { "id": "d", "x": -2, "dashed": true, "role": "data", "label": "x = -2", "labelY": -5, "pos": "w" } },
+      { "act": "step", "id": "pl", "step": "circles", "args": { "id": "cs", "p": 4, "from": -4.5, "to": 4, "dur": 7, "delay": 0.4 } },
+      { "word": "הוא הרדיוס", "act": "solve", "id": "s", "tex": "OF = R" },
+      { "word": "הוא גם הרדיוס", "act": "solve", "id": "s", "tex": "OD = R" },
+      { "word": "הוא גם הרדיוס", "act": "step", "id": "pl", "step": "label", "args": { "id": "lO", "x": 2, "y": 4, "text": "O", "pos": "ne", "role": "result" } },
+      { "word": "הוא גם הרדיוס", "act": "step", "id": "pl", "step": "label", "args": { "id": "lD", "x": -2, "y": 4, "text": "D", "pos": "w", "role": "accent" } }
+    ]},
+    { "line": "אז המרכז שווה מרחק", "do": [
+      { "word": "זאת בדיוק פרבולה", "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "role": "result" } },
+      { "word": "כלומר p שווה 4", "act": "solve", "id": "s", "tex": "OF = OD \\;\\Rightarrow\\; y^2 = 8x", "role": "result" },
+      { "word": "שורש של x פחות 2", "act": "solve", "id": "s", "tex": "\\sqrt{(x - 2)^2 + y^2} = x + 2" },
+      { "word": "לאותה משוואה", "act": "solve", "id": "s", "tex": "(x - 2)^2 + y^2 = (x + 2)^2 \\;\\checkmark", "role": "accent" }
+    ]}
+  ]
+}

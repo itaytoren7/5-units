@@ -1,0 +1,90 @@
+{
+  "id": "2a-3",
+  "subchapter": "2א",
+  "title": "דוגמאות בסגנון בגרות, טעויות וסיכום",
+  "sections": ["דוגמה בסגנון בגרות: מציאת הסתברות לא ידועה", "דוגמה מתקדמת: מי ינצח ראשון", "טעויות נפוצות", "סיכום", "דף נוסחאות – 2א"],
+  "beats": [
+    { "line": "קלע קולע לסל בהסתברות p", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "probTree", "props": { "branches": [
+        { "id": "h", "label": "קליעה", "p": "p", "role": "accent", "kids": [{ "id": "h", "label": "קליעה", "p": "p", "role": "accent" }, { "id": "m", "label": "החטאה", "p": "1-p", "role": "error" }] },
+        { "id": "m", "label": "החטאה", "p": "1-p", "role": "error", "kids": [{ "id": "h", "label": "קליעה", "p": "p", "role": "accent" }, { "id": "m", "label": "החטאה", "p": "1-p", "role": "error" }] }
+      ] } },
+      { "word": "בהסתברות p", "act": "step", "id": "t", "step": "grow", "args": { "level": 1 } },
+      { "word": "בלתי תלויה בקודמות", "act": "step", "id": "t", "step": "grow", "args": { "level": 2 } },
+      { "word": "בשתי זריקות רצופות", "act": "step", "id": "t", "step": "path", "args": { "path": "h.h", "value": "0.36", "role": "result" } },
+      { "word": "היא 0.36", "act": "text", "id": "g", "text": "שתי קליעות רצופות: $0.36$", "role": "data" },
+      { "word": "מה p", "act": "text", "id": "ask", "text": "מצא את $p$, ואת הסיכוי לקליעה אחת לפחות" },
+      { "end": true, "act": "try", "hint": "שתי קליעות: $p \\cdot p$. לפחות אחת: דרך המשלים" }
+    ]},
+    { "line": "p בריבוע שווה 0.36", "do": [
+      { "act": "solve", "id": "s", "tex": "p^2 = 0.36" },
+      { "word": "אז p שווה 0.6", "act": "solve", "id": "s", "tex": "p = 0.6", "role": "result" }
+    ]},
+    { "line": "דרך המשלים. ההסתברות להחטיא", "do": [
+      { "word": "להחטיא פעמיים", "act": "step", "id": "t", "step": "path", "args": { "path": "m.m", "value": "0.16", "role": "error" } },
+      { "word": "0.4 בריבוע", "act": "solve", "id": "s", "tex": "P(0) = 0.4^2 = 0.16" },
+      { "word": "אז לפחות קליעה אחת", "act": "step", "id": "t", "step": "sum", "args": { "paths": ["h.h", "h.m", "m.h"], "text": "$1 - 0.16$", "role": "accent" } },
+      { "word": "0.84", "act": "solve", "id": "s", "tex": "P(\\ge 1) = 1 - 0.16 = 0.84", "role": "result" }
+    ]},
+
+    { "line": "ועכשיו שאלה שמחברת", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "w", "scene": "alternateWins" },
+      { "word": "לסירוגין", "act": "text", "id": "g1", "text": "זורקים לסירוגין, דני ראשון", "role": "data" },
+      { "word": "דני קולע בהסתברות 0.4", "act": "text", "id": "g2", "text": "דני קולע: $0.4$, רוני קולע: $0.5$", "role": "data" },
+      { "word": "מה ההסתברות שדני ינצח", "act": "text", "id": "g1", "text": "לסירוגין, דני ראשון: מה הסיכוי שדני ינצח?" },
+      { "end": true, "act": "try", "hint": "דני מנצח בסיבוב הראשון, או בשני, או בשלישי... מה משותף לכולם?" }
+    ]},
+    { "line": "דני יכול לנצח בזריקה הראשונה", "do": [
+      { "word": "בזריקה הראשונה", "act": "step", "id": "w", "step": "round", "args": { "n": 1 } }
+    ]},
+    { "line": "או ששניהם מחטיאים ודני קולע", "do": [
+      { "word": "ודני קולע בסיבוב השני", "act": "step", "id": "w", "step": "round", "args": { "n": 2 } },
+      { "word": "מחטיאים פעמיים", "act": "step", "id": "w", "step": "round", "args": { "n": 3 } },
+      { "word": "כל סיבוב שבו", "act": "text", "id": "k", "text": "שתי החטאות: $0.6 \\cdot 0.5 = 0.3$", "role": "accent" },
+      { "word": "כלומר 0.3", "act": "step", "id": "w", "step": "factor" }
+    ]},
+    { "line": "אז זו סדרה הנדסית אינסופית", "do": [
+      { "word": "איבר ראשון 0.4", "act": "text", "id": "geo", "text": "סדרה הנדסית: $a_1 = 0.4,\\; q = 0.3$", "role": "result" }
+    ]},
+    { "line": "בדיוק. הסכום: 0.4 חלקי", "do": [
+      { "word": "הסכום", "act": "solve", "id": "s", "tex": "S = \\dfrac{0.4}{1 - 0.3}" },
+      { "word": "ארבע שביעיות", "act": "solve", "id": "s", "tex": "= \\dfrac{0.4}{0.7} = \\dfrac47", "role": "result" },
+      { "word": "ארבע שביעיות", "act": "step", "id": "w", "step": "series", "args": { "text": "$S = \\dfrac47$" } }
+    ]},
+
+    { "line": "אחת: לשכוח שבלי החזרה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "\\dfrac58 \\cdot \\dfrac58" },
+      { "word": "לשכוח", "act": "cross", "id": "e1" },
+      { "word": "משתנים בשלב השני", "act": "fix", "id": "e1", "tex": "\\dfrac58 \\cdot \\dfrac47" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\dfrac58 \\cdot \\dfrac37" },
+      { "word": "רק מסלול אחד", "act": "cross", "id": "e2" },
+      { "word": "כדור אחד מכל צבע", "act": "fix", "id": "e2", "tex": "\\dfrac58 \\cdot \\dfrac37 + \\dfrac38 \\cdot \\dfrac57" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "P(A \\cap B) = P(A) \\cdot P(B)" },
+      { "word": "בלי שזה כתוב", "act": "cross", "id": "e3" },
+      { "word": "בלי שזה כתוב", "act": "fix", "id": "e3", "tex": "P(A \\cap B) \\overset{?}{=} P(A) \\cdot P(B)" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "P(A \\cap B) = 0 = P(A) \\cdot P(B)" },
+      { "word": "לבלבל", "act": "cross", "id": "e4" },
+      { "word": "לבלתי תלויים", "act": "fix", "id": "e4", "tex": "0 \\neq P(A) \\cdot P(B)" }
+    ]},
+
+    { "line": "אז מה לוקחים מכאן?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "משלים לשאלות של", "do": [
+      { "word": "משלים", "act": "text", "id": "b1", "text": "\"לפחות\": דרך המשלים, $1 - P(0)$" },
+      { "word": "עץ לניסוי בשלבים", "act": "text", "id": "b2", "text": "עץ לניסוי בשלבים:" },
+      { "word": "לאורך מכפילים", "act": "text", "id": "b3", "text": "לאורך מסלול מכפילים, בין מסלולים מחברים", "role": "accent" },
+      { "word": "ובלתי תלויים", "act": "tex", "id": "b4", "tex": "P(A \\cap B) = P(A) \\cdot P(B)", "role": "data" },
+      { "word": "ובלתי תלויים", "act": "text", "id": "b5", "text": "רק כשהמאורעות בלתי תלויים", "role": "muted" }
+    ]},
+    { "line": "ובתת-פרק הבא: הסתברות מותנית", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

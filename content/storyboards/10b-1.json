@@ -1,0 +1,96 @@
+{
+  "id": "10b-1",
+  "subchapter": "10ב",
+  "title": "המודל של גדילה ודעיכה",
+  "sections": ["פתיחה", "המודל: M שווה M0 כפול q בחזקת t", "מציאת M0 ו-q מנתונים"],
+  "beats": [
+    { "line": "גדילה ודעיכה. זה הנושא עם הסיפורים", "do": [
+      { "act": "title", "text": "גדילה ודעיכה", "sub": "תת-פרק 10ב" },
+      { "word": "חיידקים", "act": "text", "id": "st", "text": "חיידקים, ריבית, חומר רדיואקטיבי", "role": "muted" }
+    ]},
+    { "line": "נכון, וזה גם נושא שחזר לבחינה", "do": [
+      { "word": "במיקוד של 2027", "act": "text", "id": "f", "text": "מיקוד 2027: חזר לשאלון 572" },
+      { "word": "גם כשאין שאלה נפרדת", "act": "text", "id": "in", "text": "וגם בתוך שאלות חדו״א על פונקציות מעריכיות", "role": "muted" }
+    ]},
+    { "line": "נוסחה אחת. כל השאר", "do": [
+      { "act": "text", "id": "one", "text": "נוסחה אחת, והשאר לוגריתמים", "role": "accent" }
+    ]},
+
+    { "line": "גודל שמשתנה באותו אחוז", "do": [
+      { "act": "clear" },
+      { "word": "באותו אחוז", "act": "text", "id": "h", "text": "אותו אחוז בכל יחידת זמן", "role": "muted" },
+      { "word": "M של t שווה", "act": "tex", "id": "m", "tex": "M(t) = [[M_0]] \\cdot [[q^{\\,t}]]", "role": "data", "big": true },
+      { "word": "M0 כפול", "act": "part", "id": "m", "n": 1 },
+      { "word": "q בחזקת t", "act": "part", "id": "m", "n": 2 },
+      { "word": "M0 היא", "act": "text", "id": "m0", "text": "$M_0$: הכמות ההתחלתית, בזמן $0$" },
+      { "word": "M0 היא", "act": "mark", "id": "m", "n": 1, "role": "accent" },
+      { "word": "q הוא מקדם", "act": "text", "id": "q", "text": "$q$: המקדם ליחידת זמן" },
+      { "word": "q הוא מקדם", "act": "mark", "id": "m", "n": 2, "role": "accent" },
+      { "word": "ו-t הוא הזמן", "act": "text", "id": "t", "text": "$t$: הזמן, באותן יחידות" }
+    ]},
+    { "line": "ואיך מוצאים את q מהאחוז?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [0, 10], "y": [0, 2.4], "xn": "t", "yn": "M", "xt": [2, 4, 6, 8], "yt": [[1, "M_0"], [2, "2M_0"]], "left": 76, "yo": 34 } },
+      { "act": "step", "id": "g", "step": "point", "args": { "x": 0, "y": 1, "role": "text" } }
+    ]},
+    { "line": "גדילה של p אחוז נותנת", "do": [
+      { "act": "text", "id": "up", "text": "גדילה: $q = 1 + \\tfrac{p}{100}$", "role": "data" },
+      { "word": "דעיכה של p אחוז", "act": "text", "id": "dn", "text": "דעיכה: $q = 1 - \\tfrac{p}{100}$", "role": "data" },
+      { "word": "גדילה של 8 אחוז", "act": "solve", "id": "e", "tex": "+8\\% \\;\\Rightarrow\\; q = 1.08" },
+      { "word": "גדילה של 8 אחוז", "act": "step", "id": "g", "step": "curve", "args": { "fn": "g108", "role": "accent", "label": "q = 1.08", "at": 8.6, "dx": -10, "dy": -30 } },
+      { "word": "ירידה של 20 אחוז", "act": "solve", "id": "e", "tex": "-20\\% \\;\\Rightarrow\\; q = 0.8" },
+      { "word": "ירידה של 20 אחוז", "act": "step", "id": "g", "step": "curve", "args": { "fn": "d08", "role": "result", "label": "q = 0.8", "at": 4, "dx": 20, "dy": -28 } },
+      { "word": "q גדול מ-1 זה גדילה", "act": "text", "id": "c", "text": "$q > 1$ גדילה, $0 < q < 1$ דעיכה", "role": "accent" }
+    ]},
+    { "line": "דוגמה: 10,000 שקל בפיקדון", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "compoundBars", "props": { "max": 12500 } },
+      { "word": "10,000 שקל", "act": "solve", "id": "d", "tex": "M_0 = 10{,}000,\\qquad q = 1.08", "role": "data" },
+      { "word": "אחרי שנתיים", "act": "step", "id": "b", "step": "bars", "args": { "values": [10000, 10800, 11664], "factor": "\\times 1.08", "ticks": ["0", "1", "2"] } },
+      { "word": "אחרי שנתיים", "act": "solve", "id": "d", "tex": "M(2) = 10{,}000 \\cdot 1.08^2" },
+      { "word": "שזה 10,000 כפול 1.1664", "act": "solve", "id": "d", "tex": "= 10{,}000 \\cdot 1.1664" },
+      { "word": "כלומר 11,664", "act": "solve", "id": "d", "tex": "= 11{,}664", "role": "result" }
+    ]},
+    { "line": "רגע, למה לא 11,600?", "do": [
+      { "word": "8 אחוז פעמיים", "act": "mistake", "id": "m", "tex": "+16\\% \\;\\Rightarrow\\; 11{,}600" }
+    ]},
+    { "line": "כי בשנה השנייה", "do": [
+      { "act": "cross", "id": "m" },
+      { "word": "מחושבים על 10,800", "act": "step", "id": "b", "step": "gains" },
+      { "word": "בכל שנה כופלים", "act": "fix", "id": "m", "tex": "\\times 1.08 \\times 1.08" },
+      { "word": "ודעיכה אותו דבר", "act": "clear" },
+      { "word": "ודעיכה אותו דבר", "act": "scene", "id": "b2", "scene": "compoundBars", "props": { "max": 900 } },
+      { "word": "800 גרם", "act": "solve", "id": "d2", "tex": "M_0 = 800,\\qquad q = 0.75", "role": "data" },
+      { "word": "אחרי שעתיים", "act": "step", "id": "b2", "step": "bars", "args": { "values": [800, 600, 450], "factor": "\\times 0.75", "ticks": ["0", "1", "2"] } },
+      { "word": "אחרי שעתיים", "act": "solve", "id": "d2", "tex": "M(2) = 800 \\cdot 0.75^2" },
+      { "word": "800 כפול 0.5625", "act": "solve", "id": "d2", "tex": "= 800 \\cdot 0.5625 = 450", "role": "result" },
+      { "word": "שזה 450 גרם", "act": "step", "id": "b2", "step": "gains" }
+    ]},
+
+    { "line": "ואם לא נותנים את האחוז", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "compoundBars", "props": { "max": 2700 } }
+    ]},
+    { "line": "מציבים במודל ומוצאים את החסר", "do": [
+      { "word": "2,000 פרטים", "act": "step", "id": "b", "step": "bars", "args": { "values": [2000], "ticks": ["0"] } },
+      { "word": "מנתה 2,420", "act": "step", "id": "b", "step": "bars", "args": { "append": true, "values": [2200, 2420], "labels": ["?", "2{,}420"], "factors": ["\\times q", "\\times q"], "ticks": ["1", "2"] } },
+      { "word": "אז 2,000 כפול q", "act": "solve", "id": "s", "tex": "2{,}000 \\cdot q^2 = 2{,}420" },
+      { "word": "q בריבוע שווה 1.21", "act": "solve", "id": "s", "tex": "q^2 = 1.21" },
+      { "word": "ו-q שווה 1.1", "act": "solve", "id": "s", "tex": "q = 1.1", "role": "result" },
+      { "word": "ו-q שווה 1.1", "act": "step", "id": "b", "step": "labels", "args": { "labels": ["", "2{,}200"], "factors": ["\\times 1.1", "\\times 1.1"] } },
+      { "word": "כי q חיובי", "act": "text", "id": "pos", "text": "$q > 0$, אז רק השורש החיובי", "role": "muted" },
+      { "word": "גדילה של 10 אחוז", "act": "text", "id": "r", "text": "גדילה של 10% בשנה", "role": "accent" }
+    ]},
+    { "line": "ואם חסרה הכמות ההתחלתית?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "compoundBars", "props": { "max": 1500 } },
+      { "act": "step", "id": "b", "step": "bars", "args": { "values": [1000, 1100, 1210, 1331], "labels": ["?", "", "", "1{,}331"], "factor": "\\times 1.1", "ticks": ["0", "1", "2", "3"] } }
+    ]},
+    { "line": "אותו רעיון. אם q שווה 1.1", "do": [
+      { "word": "אז M0 כפול 1.1", "act": "solve", "id": "s", "tex": "M_0 \\cdot 1.1^3 = 1{,}331" },
+      { "word": "1.1 בחזקת 3 הוא", "act": "solve", "id": "s", "tex": "1.1^3 = 1.331" },
+      { "word": "ולכן M0 שווה", "act": "solve", "id": "s", "tex": "M_0 = \\dfrac{1{,}331}{1.331} = 1{,}000", "role": "result" },
+      { "word": "ולכן M0 שווה", "act": "step", "id": "b", "step": "labels", "args": { "labels": ["1{,}000"] } }
+    ]}
+  ]
+}

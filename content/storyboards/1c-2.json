@@ -1,0 +1,111 @@
+{
+  "id": "1c-2",
+  "subchapter": "1ג",
+  "title": "סדרות חדשות וסדרות שזורות",
+  "sections": ["סוג 2: סדרה חדשה מתוך סדרה נתונה", "סוג 3: סדרות שזורות"],
+  "beats": [
+    { "line": "אילו עוד", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סוג 2: סדרה חדשה מתוך סדרה נתונה" }
+    ]},
+    { "line": "כמה קלאסיות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "m", "scene": "seqMap" },
+      { "word": "אם a-n הנדסית", "act": "step", "id": "m", "step": "top", "args": { "values": ["1", "10", "100", "1000"], "step": "\\times 10" } },
+      { "word": "אם a-n הנדסית", "act": "text", "id": "l1", "text": "הנדסית חיובית: $\\log a_n$ חשבונית" },
+      { "word": "הלוגריתם של האיברים", "act": "step", "id": "m", "step": "map", "args": { "label": "\\log", "values": ["0", "1", "2", "3"], "step": "+\\log 10" } },
+      { "word": "כי לוג של", "act": "tex", "id": "lg", "tex": "[[\\log a_{n+1} - \\log a_n]] [[= \\log q]]", "role": "data" },
+      { "word": "כי לוג של", "act": "part", "id": "lg", "n": 1 },
+      { "word": "שווה לוג של המנה", "act": "part", "id": "lg", "n": 2 },
+      { "word": "וזה קבוע", "act": "mark", "id": "lg", "n": 2, "role": "accent" }
+    ]},
+    { "line": "ובכיוון ההפוך", "do": [
+      { "word": "אם a-n חשבונית", "act": "step", "id": "m", "step": "top", "args": { "values": ["1", "3", "5", "7"], "step": "+2" } },
+      { "word": "אם a-n חשבונית", "act": "text", "id": "l2", "text": "חשבונית: $2^{a_n}$ הנדסית" },
+      { "word": "אז 2 בחזקת a-n", "act": "step", "id": "m", "step": "map", "args": { "label": "2^{\\square}", "values": ["2", "8", "32", "128"], "step": "\\times 2^2" } },
+      { "word": "עם מנה 2 בחזקת d", "act": "tex", "id": "pw", "tex": "\\dfrac{2^{a_{n+1}}}{2^{a_n}} = 2^{\\,d}", "role": "data" }
+    ]},
+    { "line": "עוד סוג נפוץ: סדרת ההפרשים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "ch", "scene": "recurChain", "props": { "values": [5, 7, 11, 19, 35], "rule": "\\times 2 - 3" } },
+      { "act": "text", "id": "h", "text": "סדרת ההפרשים", "role": "muted" },
+      { "word": "בדוגמה שלנו", "act": "step", "id": "ch", "step": "next", "args": { "upto": 5 } },
+      { "word": "יצאו 2, 4, 8", "act": "step", "id": "ch", "step": "diffs" },
+      { "word": "מגדירים c-n", "act": "tex", "id": "c", "tex": "c_n = a_{n+1} - a_n", "role": "data", "big": true },
+      { "word": "מציבים את כלל הנסיגה", "act": "solve", "id": "p", "tex": "c_{n+1} = (2a_{n+1} - 3) - (2a_n - 3)" },
+      { "word": "ומקבלים", "act": "solve", "id": "p", "tex": "c_{n+1} = 2\\,c_n", "role": "result" },
+      { "word": "פי 2 מהקודם", "act": "step", "id": "ch", "step": "diffRatio", "args": { "label": "\\times 2" } }
+    ]},
+
+    { "line": "ועכשיו הסוג שהכי מפחיד אותי", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סוג 3: סדרות שזורות" },
+      { "word": "שני איברים עם n", "act": "text", "id": "q", "text": "כלל שמקשר שני איברים, ו-$n$ בצד השני", "role": "muted" }
+    ]},
+    { "line": "ניקח דוגמה: a-1 שווה 2", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sk", "scene": "skipRule", "props": { "first": "a_n + a_{n+1} = 4n+3", "second": "a_{n+1} + a_{n+2} = 4n+7", "jump": "+4" } },
+      { "word": "a-1 שווה 2", "act": "tex", "id": "g", "tex": "a_1 = 2,\\qquad a_{n+1} + a_n = 4n + 3", "role": "data" },
+      { "word": "ו-a-n-ועוד-1 ועוד a-n", "act": "step", "id": "sk", "step": "first" },
+      { "word": "עבור המקום הבא", "act": "text", "id": "t", "text": "אותו כלל, עבור המקום הבא: $n \\to n+1$", "role": "accent" },
+      { "word": "a-n-ועוד-2 ועוד a-n-ועוד-1", "act": "step", "id": "sk", "step": "second" },
+      { "word": "a-n-ועוד-2 ועוד a-n-ועוד-1", "act": "solve", "id": "s", "tex": "a_{n+2} + a_{n+1} = 4(n+1) + 3" },
+      { "word": "כלומר 4n ועוד 7", "act": "solve", "id": "s", "tex": "a_{n+2} + a_{n+1} = 4n + 7" }
+    ]},
+    { "line": "מחסירים את המשוואה הראשונה", "do": [
+      { "word": "a-n-ועוד-1 מתקזז", "act": "step", "id": "sk", "step": "cancel" },
+      { "word": "ונשאר", "act": "solve", "id": "s", "tex": "a_{n+2} - a_n = 4", "role": "result" }
+    ]},
+    { "line": "שכשקופצים שני מקומות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "bd", "scene": "beads", "props": { "count": 6 } },
+      { "act": "text", "id": "j", "text": "קופצים שני מקומות קדימה: $+4$", "role": "result" },
+      { "word": "a-1, a-3, a-5", "act": "step", "id": "bd", "step": "odd", "args": { "label": "+4" } },
+      { "word": "a-1, a-3, a-5", "act": "text", "id": "o", "text": "אי-זוגיים: חשבונית, $d = 4$", "role": "data" },
+      { "word": "וגם האיברים במקומות הזוגיים", "act": "step", "id": "bd", "step": "even", "args": { "label": "+4" } },
+      { "word": "וגם האיברים במקומות הזוגיים", "act": "text", "id": "e", "text": "זוגיים: חשבונית, $d = 4$", "role": "accent" }
+    ]},
+    { "line": "מציבים n שווה 1", "do": [
+      { "word": "מציבים n שווה 1", "act": "solve", "id": "s", "tex": "n = 1:\\quad a_2 + a_1 = 7" },
+      { "word": "אז a-2 שווה 5", "act": "solve", "id": "s", "tex": "a_2 = 5", "role": "result" },
+      { "word": "2, 6, 10", "act": "step", "id": "bd", "step": "values", "args": { "parity": "odd", "values": [2, 6, 10] } },
+      { "word": "5, 9, 13", "act": "step", "id": "bd", "step": "values", "args": { "parity": "even", "values": [5, 9, 13] } }
+    ]},
+    { "line": "ועכשיו שאלה טיפוסית", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "g", "tex": "a_1 = 2,\\qquad a_2 = 5,\\qquad a_{n+2} - a_n = 4", "role": "data" },
+      { "word": "מה סכום 20", "act": "text", "id": "ask", "text": "מה סכום 20 האיברים הראשונים?" },
+      { "word": "ב-20 איברים", "act": "try", "hint": "10 במקומות האי-זוגיים ו-10 בזוגיים: כל קבוצה חשבונית עם $d = 4$" },
+      { "word": "10 אי-זוגיים", "act": "text", "id": "cnt", "text": "10 אי-זוגיים, 10 זוגיים", "role": "muted" },
+      { "word": "סכום האי-זוגיים", "act": "solve", "id": "s", "text": "אי-זוגיים: $\\tfrac{10}{2}\\,(4 + 36) = 200$" },
+      { "word": "סכום הזוגיים", "act": "solve", "id": "s", "text": "זוגיים: $\\tfrac{10}{2}\\,(10 + 36) = 230$" },
+      { "word": "ביחד", "act": "solve", "id": "s", "tex": "S_{20} = 200 + 230 = 430", "role": "result" }
+    ]},
+    { "line": "כן, וזו דרך יפה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "bd", "scene": "beads", "props": { "count": 6 } },
+      { "act": "step", "id": "bd", "step": "values", "args": { "parity": "odd", "values": [2, 6, 10] } },
+      { "act": "step", "id": "bd", "step": "values", "args": { "parity": "even", "values": [5, 9, 13] } },
+      { "act": "text", "id": "h", "text": "בדיקה: מצמדים זוגות", "role": "muted" },
+      { "word": "זה 7", "act": "step", "id": "bd", "step": "pairs", "args": { "upto": 1, "sums": [7, 15, 23] } },
+      { "word": "זה 15", "act": "step", "id": "bd", "step": "pairs", "args": { "upto": 2, "sums": [7, 15, 23] } },
+      { "word": "זה 23", "act": "step", "id": "bd", "step": "pairs", "args": { "upto": 3, "sums": [7, 15, 23] } },
+      { "word": "סדרה חשבונית של 10 זוגות", "act": "step", "id": "bd", "step": "pairGap", "args": { "label": "+8" } },
+      { "word": "סדרה חשבונית של 10 זוגות", "act": "solve", "id": "s", "text": "10 זוגות: $7,\\; 15,\\; 23, \\ldots$, $d = 8$" },
+      { "word": "הסכום", "act": "solve", "id": "s", "tex": "S = \\tfrac{10}{2}\\,(14 + 72) = 430", "role": "result" },
+      { "word": "אותה תשובה", "act": "solve", "id": "s", "text": "אותה תשובה ✓", "role": "accent" }
+    ]},
+    { "line": "וגרסה כפלית", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sk", "scene": "skipRule", "props": { "first": "a_n \\cdot a_{n+1} = 2^n", "second": "a_{n+1} \\cdot a_{n+2} = 2^{n+1}", "jump": "\\times 2" } },
+      { "act": "text", "id": "h", "text": "גרסה כפלית", "role": "muted" },
+      { "word": "אם a-n-ועוד-1 כפול", "act": "tex", "id": "g", "tex": "a_{n+1} \\cdot a_n = 2^n", "role": "data" },
+      { "word": "אם a-n-ועוד-1 כפול", "act": "step", "id": "sk", "step": "first" },
+      { "word": "עבור n ועוד 1", "act": "step", "id": "sk", "step": "second" },
+      { "word": "ומחלקים", "act": "text", "id": "div", "text": "מחלקים במקום להחסיר", "role": "accent" },
+      { "word": "מקבלים", "act": "step", "id": "sk", "step": "cancel" },
+      { "word": "מקבלים", "act": "tex", "id": "r", "tex": "\\dfrac{a_{n+2}}{a_n} = 2", "role": "result", "big": true },
+      { "word": "סדרות הנדסיות", "act": "text", "id": "end", "text": "אי-זוגיים וזוגיים: הנדסיות, $q = 2$", "role": "result" }
+    ]}
+  ]
+}

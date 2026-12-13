@@ -23,6 +23,8 @@ const LessonPage = lazy(() => import('./pages/LessonPage').then((module) => ({ d
 const SetsHub = lazy(() => import('./pages/SetsHub').then((module) => ({ default: module.SetsHub })));
 const SetPlayer = lazy(() => import('./pages/SetPlayer').then((module) => ({ default: module.SetPlayer })));
 const FormulaSheetPage = lazy(() => import('./pages/FormulaSheetPage').then((module) => ({ default: module.FormulaSheetPage })));
+const VideosPage = lazy(() => import('./pages/VideosPage').then((module) => ({ default: module.VideosPage })));
+const VideoPage = lazy(() => import('./pages/VideoPage').then((module) => ({ default: module.VideoPage })));
 const PodcastPage = lazy(() => import('./pages/PodcastPage').then((module) => ({ default: module.PodcastPage })));
 
 function Loading() {
@@ -56,6 +58,8 @@ export default function App() {
           <Route path="/past-exams" element={<PastExamsPage />} />
           <Route path="/formulas" element={<FormulaSheetPage />} />
           <Route path="/podcast" element={<PodcastPage />} />
+          <Route path="/videos" element={<VideosPage />} />
+          <Route path="/videos/:id" element={<VideoPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/more" element={<MorePage />} />
           <Route path="/design-preview" element={<DesignPreview />} />

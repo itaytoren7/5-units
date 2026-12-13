@@ -1,0 +1,44 @@
+/* Chapter 7 scenes: motion that lasts as long as the story says (a drive, a run, a tank filling).
+   Every animation here gets its delay and duration inline, from the video clock (see useMotion). */
+
+.vb-ch7-go { animation-name: vb-ch7-go; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes vb-ch7-go {
+  from { transform: translate(var(--x0), 0px); }
+  to { transform: translate(var(--x1), 0px); }
+}
+
+.vb-ch7-turn { animation-name: vb-ch7-turn; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes vb-ch7-turn {
+  from { transform: rotate(var(--a0)); }
+  to { transform: rotate(var(--a1)); }
+}
+
+/* a path traced as it is travelled */
+.vb-ch7-trace { stroke-dasharray: 1; animation-name: vb-ch7-trace; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes vb-ch7-trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* a level rising from its bottom, a bar filling from its left */
+.vb-ch7-rise { animation-name: vb-ch7-rise; animation-timing-function: linear; animation-fill-mode: both; transform-box: fill-box; transform-origin: center bottom; }
+@keyframes vb-ch7-rise { from { transform: scaleY(0); } }
+.vb-ch7-widen { animation-name: vb-ch7-widen; animation-timing-function: cubic-bezier(0.3, 0.6, 0.3, 1); animation-fill-mode: both; transform-box: fill-box; transform-origin: left center; }
+@keyframes vb-ch7-widen { from { transform: scaleX(0); } }
+
+/* the river's current */
+.vb-ch7-flow { stroke-dasharray: 26 22; animation: vb-ch7-flow 1.2s linear infinite; }
+@keyframes vb-ch7-flow { to { stroke-dashoffset: -48; } }
+
+.vb-ch7-fill { fill: currentColor; stroke: none; }
+.vb-ch7-trail { fill: none; stroke: currentColor; stroke-width: 9; stroke-opacity: 0.45; stroke-linecap: butt; }
+.vb-ch7-glass { fill: rgb(255 255 255 / 0.03); stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }
+.vb-ch7-glow { filter: drop-shadow(0 0 7px color-mix(in srgb, currentColor 70%, transparent)); }
+
+/* reduced motion: the movers and levels go straight to where the story leaves them */
+@media (prefers-reduced-motion: reduce) {
+  .vb-ch7-go, .vb-ch7-turn, .vb-ch7-trace, .vb-ch7-rise, .vb-ch7-widen { animation-duration: 0.01s !important; }
+  .vb-ch7-flow { animation: none; }
+}
+:root[data-motion='reduced'] :is(.vb-ch7-go, .vb-ch7-turn, .vb-ch7-trace, .vb-ch7-rise, .vb-ch7-widen) { animation-duration: 0.01s !important; }
+:root[data-motion='reduced'] .vb-ch7-flow { animation: none; }

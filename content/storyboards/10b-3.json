@@ -1,0 +1,134 @@
+{
+  "id": "10b-3",
+  "subchapter": "10ב",
+  "title": "תהליך דו-שלבי, דוגמה בסגנון בגרות וטעויות",
+  "sections": ["תהליך דו-שלבי ושינוי יחידות זמן", "דוגמה בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 10ב"],
+  "beats": [
+    { "line": "עוד שתי תבניות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "compoundBars", "props": { "max": 1500 } },
+      { "word": "תהליך בשני שלבים", "act": "text", "id": "h", "text": "תהליך בשני שלבים", "role": "muted" },
+      { "word": "1,000 פרטים גדלים", "act": "step", "id": "b", "step": "bars", "args": { "values": [1000, 1100, 1210, 1331], "labels": ["1{,}000", "", "", "1{,}331"], "factor": "\\times 1.1", "ticks": ["0", "1", "2", "3"] } },
+      { "word": "ואז קטנים ב-20", "act": "step", "id": "b", "step": "bars", "args": { "append": true, "values": [1064.8, 851.84], "labels": ["", "852"], "factors": ["\\times 0.8", "\\times 0.8"], "roles": ["result", "result"], "ticks": ["4", "5"] } },
+      { "word": "הכמות בסוף השלב הראשון", "act": "text", "id": "j", "text": "סוף שלב 1 = $M_0$ של שלב 2", "role": "accent" },
+      { "word": "אחרי 3 שנים", "act": "solve", "id": "s", "tex": "1{,}000 \\cdot 1.1^3 = 1{,}331" },
+      { "word": "ואז כפול 0.8 בריבוע", "act": "solve", "id": "s", "tex": "1{,}331 \\cdot 0.8^2 = 1{,}331 \\cdot 0.64" },
+      { "word": "בערך 852", "act": "solve", "id": "s", "tex": "\\approx 852", "role": "result" }
+    ]},
+    { "line": "ושינוי יחידות זמן?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "compoundBars", "props": { "max": 1.6 } }
+    ]},
+    { "line": "כאן הטעות הכי נפוצה", "do": [
+      { "word": "אם q לשנה הוא 1.44", "act": "step", "id": "b", "step": "bars", "args": { "values": [1, 1.2, 1.44], "labels": ["1", "", "1.44"], "ticks": ["0", "\\tfrac12", "1"] } },
+      { "word": "אם q לשנה הוא 1.44", "act": "step", "id": "b", "step": "span", "args": { "from": 0, "to": 2, "label": "\\times 1.44" } },
+      { "word": "אם q לשנה הוא 1.44", "act": "text", "id": "g", "text": "$q$ לשנה: $1.44$. לחצי שנה?", "role": "data" },
+      { "word": "מה q לחצי שנה", "act": "mistake", "id": "m", "tex": "q_{\\frac12} = 1.22" },
+      { "word": "זה לא 1.22", "act": "cross", "id": "m" },
+      { "word": "כופלים פעמיים", "act": "step", "id": "b", "step": "labels", "args": { "factors": ["\\times q_{\\frac12}", "\\times q_{\\frac12}"] } },
+      { "word": "בריבוע שווה 1.44", "act": "solve", "id": "s", "tex": "q_{\\frac12}^{\\,2} = 1.44" },
+      { "word": "הוא 1.2", "act": "fix", "id": "m", "tex": "\\sqrt{1.44} = 1.2" },
+      { "word": "הוא 1.2", "act": "step", "id": "b", "step": "labels", "args": { "labels": ["", "1.2"], "factors": ["\\times 1.2", "\\times 1.2"] } },
+      { "word": "כלומר 20 אחוז", "act": "text", "id": "r", "text": "20% בחצי שנה, לא 22%", "role": "accent" },
+      { "word": "ובכיוון השני", "act": "clear" },
+      { "word": "ובכיוון השני", "act": "scene", "id": "m12", "scene": "compoundBars", "props": { "max": 1.9 } },
+      { "word": "5 אחוז בחודש", "act": "text", "id": "h", "text": "5% בחודש: כמה בשנה?", "role": "muted" },
+      { "word": "5 אחוז בחודש", "act": "step", "id": "m12", "step": "bars", "args": { "values": [1, 1.05, 1.103, 1.158, 1.216, 1.276, 1.34, 1.407, 1.477, 1.551, 1.629, 1.71, 1.796], "labels": ["1", "", "", "", "", "", "", "", "", "", "", "", "1.796"], "ticks": ["0", "", "", "", "", "", "6", "", "", "", "", "", "12"] } },
+      { "word": "1.05 בחזקת 12", "act": "solve", "id": "s2", "tex": "1.05^{12} \\approx 1.796", "role": "result" },
+      { "word": "1.05 בחזקת 12", "act": "step", "id": "m12", "step": "span", "args": { "from": 0, "to": 12, "label": "\\times 1.796" } },
+      { "word": "ולא 60", "act": "mistake", "id": "m2", "tex": "12 \\cdot 5\\% = 60\\%" },
+      { "word": "ולא 60", "act": "cross", "id": "m2" },
+      { "word": "כדי לעבור", "act": "fix", "id": "m2", "tex": "1.05^{12} - 1 \\approx 80\\%" },
+      { "word": "מעלים את q בחזקה", "act": "text", "id": "rule", "text": "מעלים את $q$ בחזקה, לא כופלים", "role": "accent" }
+    ]},
+
+    { "line": "שאלת סיפור מלאה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [0, 13], "y": [0, 280], "xn": "t", "yn": "M", "xt": [2, 4, 6, 8, 10, 12], "yt": [[100, "100"], [200, "200"]], "left": 66, "yo": 28 } },
+      { "act": "text", "id": "h", "text": "שאלת סיפור: תרופה בדם", "role": "muted" },
+      { "word": "200 מיליגרם", "act": "text", "id": "d", "text": "$200$ מ״ג, יורד 20% בכל שעה", "role": "data" },
+      { "word": "200 מיליגרם", "act": "step", "id": "g", "step": "point", "args": { "x": 0, "y": 200, "role": "data" } },
+      { "word": "סעיף א", "act": "text", "id": "a", "text": "א. $M(t)$, וכמה אחרי 3 שעות?" },
+      { "end": true, "act": "try", "hint": "ירידה של 20%: $q = 1 - \\tfrac{20}{100}$" }
+    ]},
+    { "line": "q שווה 0.8. אז M של t", "do": [
+      { "word": "אז M של t", "act": "solve", "id": "s", "tex": "q = 0.8:\\qquad M(t) = 200 \\cdot 0.8^t" },
+      { "word": "אז M של t", "act": "step", "id": "g", "step": "curve", "args": { "fn": "drug", "label": "200\\cdot 0.8^t", "at": 9, "dx": 10, "dy": -30 } },
+      { "word": "200 כפול 0.512", "act": "solve", "id": "s", "tex": "M(3) = 200 \\cdot 0.512 = 102.4", "role": "result" },
+      { "word": "200 כפול 0.512", "act": "step", "id": "g", "step": "drop", "args": { "fn": "drug", "x": 3, "label": "3", "ylabel": "102.4" } }
+    ]},
+    { "line": "סעיף ב: מהו זמן מחצית החיים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [0, 13], "y": [0, 280], "xn": "t", "yn": "M", "xt": [2, 4, 8, 10, 12], "yt": [[50, "50"], [100, "100"], [200, "200"]], "left": 66, "yo": 28 } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "fn": "drug", "label": "200\\cdot 0.8^t", "at": 9, "dx": 10, "dy": -30 } },
+      { "act": "text", "id": "b", "text": "ב. זמן מחצית החיים" },
+      { "word": "0.8 בחזקת T", "act": "solve", "id": "s", "tex": "0.8^T = \\tfrac12" },
+      { "word": "בערך מינוס 0.693", "act": "solve", "id": "s", "tex": "T = \\dfrac{\\ln\\frac12}{\\ln 0.8} \\approx \\dfrac{-0.693}{-0.223} \\approx 3.1", "role": "result" },
+      { "word": "בערך 3.1 שעות", "act": "step", "id": "g", "step": "periods", "args": { "T": 3.106, "n": 1, "y0": 200, "factor": 0.5, "xlabels": ["3.1", ""] } }
+    ]},
+    { "line": "סעיף ג: התרופה יעילה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [0, 13], "y": [0, 280], "xn": "t", "yn": "M", "xt": [2, 4, 8, 10, 12], "yt": [[50, "50"], [100, "100"], [200, "200"]], "left": 66, "yo": 28 } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "fn": "drug" } },
+      { "act": "text", "id": "c", "text": "ג. מתי יורד מתחת ל-$50$ מ״ג?" },
+      { "word": "לפחות 50 מיליגרם", "act": "step", "id": "g", "step": "hline", "args": { "v": 50, "role": "error" } },
+      { "word": "200 כפול 0.8 בחזקת t שווה 50", "act": "solve", "id": "c2", "tex": "200 \\cdot 0.8^t = 50" },
+      { "word": "שווה רבע", "act": "solve", "id": "c2", "tex": "0.8^t = \\tfrac14" },
+      { "word": "בערך 6.2", "act": "solve", "id": "c2", "tex": "t = \\dfrac{\\ln\\frac14}{\\ln 0.8} \\approx 6.2", "role": "result" },
+      { "word": "בערך 6.2", "act": "step", "id": "g", "step": "drop", "args": { "fn": "drug", "x": 6.212, "label": "6.2" } }
+    ]},
+    { "line": "רגע, רבע זה חצי בריבוע", "do": [
+      { "word": "שתי מחציות חיים", "act": "step", "id": "g", "step": "periods", "args": { "T": 3.106, "n": 2, "y0": 200, "factor": 0.5, "xlabels": ["3.1", ""] } },
+      { "word": "2 כפול 3.1", "act": "solve", "id": "c2", "tex": "\\tfrac14 = \\left(\\tfrac12\\right)^2 \\;\\Rightarrow\\; t = 2T", "role": "accent" }
+    ]},
+    { "line": "בדיקה מצוינת", "do": [
+      { "word": "סעיף ד", "act": "clear" },
+      { "word": "סעיף ד", "act": "scene", "id": "g2", "scene": "expPlot", "props": { "x": [0, 13], "y": [0, 280], "xn": "t", "yn": "M", "xt": [2, 4, 6, 8, 10, 12], "yt": [[100, "100"], [200, "200"]], "left": 66, "yo": 28 } },
+      { "word": "סעיף ד", "act": "step", "id": "g2", "step": "curve", "args": { "fn": "drug", "to": 6 } },
+      { "word": "סעיף ד", "act": "text", "id": "d", "text": "ד. עוד $200$ מ״ג אחרי 6 שעות" },
+      { "word": "200 כפול 0.8 בחזקת 6", "act": "solve", "id": "s", "tex": "200 \\cdot 0.8^6 \\approx 200 \\cdot 0.262 \\approx 52.4" },
+      { "word": "בערך 52.4", "act": "step", "id": "g2", "step": "point", "args": { "x": 6, "y": 52.4, "label": "52.4", "dx": -40, "dy": 4 } },
+      { "word": "ועוד 200 מהמנה", "act": "step", "id": "g2", "step": "segment", "args": { "x1": 6, "y1": 52.4, "x2": 6, "y2": 252.4, "role": "accent", "label": "+200", "dx": -38 } },
+      { "word": "בערך 252.4", "act": "solve", "id": "s", "tex": "52.4 + 200 = 252.4", "role": "result" },
+      { "word": "בערך 252.4", "act": "step", "id": "g2", "step": "point", "args": { "x": 6, "y": 252.4, "label": "252.4", "dx": 50, "dy": -4 } },
+      { "word": "ומכאן והלאה", "act": "step", "id": "g2", "step": "curve", "args": { "fn": "drug2", "from": 6, "role": "result" } },
+      { "word": "ומכאן והלאה", "act": "text", "id": "two", "text": "מכאן דו-שלבי: $M_0 = 252.4$", "role": "accent" }
+    ]},
+
+    { "line": "אחת: לתרגם ירידה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "לחיסור", "act": "mistake", "id": "e1", "tex": "M(t) = 200 - 40t" },
+      { "word": "זה כפל", "act": "cross", "id": "e1" },
+      { "word": "ב-0.8", "act": "fix", "id": "e1", "tex": "M(t) = 200 \\cdot 0.8^t" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "M_0 \\cdot 1.08^{18}" },
+      { "word": "t חייב להיות בשנים", "act": "cross", "id": "e2" },
+      { "word": "מעלים את q בחזקת 1", "act": "fix", "id": "e2", "tex": "M_0 \\cdot \\big(1.08^{\\frac{1}{12}}\\big)^{18}" }
+    ]},
+    { "line": "שלוש: להפעיל ln", "do": [
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "\\ln(200 \\cdot 0.8^t) = t\\ln 160" },
+      { "word": "לפני שחילקו", "act": "cross", "id": "e3" },
+      { "word": "קודם מבודדים", "act": "fix", "id": "e3", "tex": "0.8^t = \\tfrac{50}{200} \\;\\Rightarrow\\; t = \\dfrac{\\ln\\frac14}{\\ln 0.8}" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "T = -3.1" },
+      { "word": "הוא חיובי", "act": "cross", "id": "e4" },
+      { "word": "כי שניהם שליליים", "act": "fix", "id": "e4", "tex": "\\dfrac{-0.693}{-0.223} \\approx 3.1" }
+    ]},
+
+    { "line": "אז מה לוקחים מכאן?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "נוסחה אחת: M של t", "do": [
+      { "act": "tex", "id": "b1", "tex": "M(t) = M_0 \\cdot q^t", "role": "data" },
+      { "word": "עם q שווה 1", "act": "tex", "id": "b2", "tex": "q = 1 \\pm \\dfrac{p}{100}", "role": "data" },
+      { "word": "את M0 ו-q", "act": "text", "id": "b3", "text": "$M_0$ ו-$q$: מהצבת נתונים. $t$: עם $\\ln$" },
+      { "word": "זמן מחצית חיים", "act": "tex", "id": "b4", "tex": "q^T = \\tfrac12,\\qquad M_0\\left(\\tfrac12\\right)^{t/T}", "role": "data" },
+      { "word": "הצורה עם e", "act": "tex", "id": "b5", "tex": "q = e^k", "role": "data" },
+      { "word": "ולעבור יחידות זמן", "act": "text", "id": "b6", "text": "מעבר יחידות זמן: מעלים את $q$ בחזקה", "role": "accent" }
+    ]},
+    { "line": "ובזה סיימנו את פרק 10", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

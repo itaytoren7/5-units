@@ -1,0 +1,139 @@
+{
+  "id": "4a-2",
+  "subchapter": "4א",
+  "title": "זווית בין מישורים ומשפט שלושת האנכים",
+  "sections": ["זווית בין שני מישורים", "משפט שלושת האנכים", "השיטה הכללית", "טעויות נפוצות", "סיכום", "דף נוסחאות – 4א"],
+  "beats": [
+    { "line": "וזווית בין שני מישורים?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "זווית בין שני מישורים" }
+    ]},
+    { "line": "בוא נבנה אותו על דלת", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "d", "scene": "doorPlanes" },
+      { "word": "שני מישורים", "act": "text", "id": "two", "text": "דלת וקיר: שני מישורים" },
+      { "word": "הציר של הדלת", "act": "step", "id": "d", "step": "axis" },
+      { "word": "הציר של הדלת", "act": "text", "id": "axis", "text": "הציר: ישר החיתוך", "role": "result" },
+      { "word": "בוחרים נקודה על הציר", "act": "step", "id": "d", "step": "point" },
+      { "word": "קו מאונך לציר על הדלת", "act": "step", "id": "d", "step": "door" },
+      { "word": "וקו מאונך לציר על הקיר", "act": "step", "id": "d", "step": "wall" },
+      { "word": "הזווית בין שני הקווים", "act": "step", "id": "d", "step": "angle", "args": { "at": "M", "a": "MD", "b": "MW", "tex": "\\alpha", "r": 40 } },
+      { "word": "הזווית בין שני הקווים", "act": "text", "id": "def", "text": "הזווית בין המישורים: בין שני האנכים לציר", "role": "accent" }
+    ]},
+    { "line": "והמילה החשובה", "do": [
+      { "word": "מאונך לציר", "act": "text", "id": "word", "text": "המילה החשובה: מאונך לציר", "role": "result" }
+    ]},
+    { "line": "זו הטעות הכי נפוצה בפרק", "do": [
+      { "word": "לקחת קווים שלא מאונכים", "act": "step", "id": "d", "step": "wrong" },
+      { "word": "לקחת קווים שלא מאונכים", "act": "text", "id": "bad", "text": "קו שלא מאונך לציר: טעות", "role": "error" },
+      { "word": "מאותה נקודה", "act": "text", "id": "same", "text": "שני הקווים: מאותה נקודה, ושניהם מאונכים לציר", "role": "accent" }
+    ]},
+
+    { "line": "ואיך מוצאים את הנקודה הנכונה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "משפט שלושת האנכים" }
+    ]},
+    { "line": "כאן נכנס משפט שלושת האנכים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "threePerps" },
+      { "act": "tex", "id": "three", "tex": "[[PF \\perp \\pi]],\\; [[FM \\perp \\ell]] \\;\\; [[\\Rightarrow PM \\perp \\ell]]", "role": "data" },
+      { "word": "נקודה P מעל מישור", "act": "step", "id": "t", "step": "point", "args": { "name": "P", "pos": "n" } },
+      { "word": "ועקב האנך שלה", "act": "step", "id": "t", "step": "seg", "args": { "from": "P", "to": "F", "role": "data" } },
+      { "word": "ועקב האנך שלה", "act": "step", "id": "t", "step": "point", "args": { "name": "F", "pos": "e", "delay": 0.5 } },
+      { "word": "ועקב האנך שלה", "act": "step", "id": "t", "step": "right", "args": { "at": "F", "a": "P", "b": "M", "delay": 0.7 } },
+      { "word": "ועקב האנך שלה", "act": "part", "id": "three", "n": 1 },
+      { "word": "במישור יש ישר", "act": "step", "id": "t", "step": "line" },
+      { "word": "מ-F מורידים אנך לישר", "act": "step", "id": "t", "step": "fm" },
+      { "word": "מ-F מורידים אנך לישר", "act": "part", "id": "three", "n": 2 },
+      { "word": "גם PM מאונך לישר", "act": "step", "id": "t", "step": "pm" },
+      { "word": "גם PM מאונך לישר", "act": "part", "id": "three", "n": 3 },
+      { "word": "גם PM מאונך לישר", "act": "mark", "id": "three", "n": 3, "role": "result" }
+    ]},
+    { "line": "שלושה אנכים: PF למישור", "do": [
+      { "word": "PF למישור", "act": "mark", "id": "three", "n": 1, "role": "accent" },
+      { "word": "FM לישר", "act": "mark", "id": "three", "n": 2, "role": "accent" },
+      { "word": "ו-PM לישר", "act": "mark", "id": "three", "n": 3, "role": "accent" }
+    ]},
+    { "line": "וזה בדיוק מה שצריך לזווית בין מישורים", "do": [
+      { "word": "קיבלנו שני קווים", "act": "step", "id": "t", "step": "upper" },
+      { "word": "FM במישור התחתון", "act": "text", "id": "two", "text": "$FM$ במישור התחתון, $PM$ במישור העליון" },
+      { "word": "הזווית PMF", "act": "step", "id": "t", "step": "angle", "args": { "at": "M", "a": "P", "b": "F", "tex": "\\alpha" } },
+      { "word": "הזווית PMF", "act": "text", "id": "ang", "text": "הזווית בין המישורים: $\\angle PMF$", "role": "result" },
+      { "word": "והמשולש PFM", "act": "step", "id": "t", "step": "poly", "args": { "pts": ["P", "F", "M"] } },
+      { "word": "והמשולש PFM", "act": "text", "id": "tri", "text": "המשולש $PFM$: ישר-זווית ב-$F$", "role": "accent" }
+    ]},
+    { "line": "דוגמה מספרית: P בגובה 6", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "threePerps", "props": { "side": true } },
+      { "act": "step", "id": "t", "step": "all" },
+      { "word": "P בגובה 6", "act": "step", "id": "t", "step": "label", "args": { "seg": ["P", "F"], "tex": "6", "role": "data", "pos": "e" } },
+      { "word": "P בגובה 6", "act": "solve", "id": "g", "tex": "PF = 6,\\quad FM = 8", "role": "data" },
+      { "word": "והמרחק מ-F לישר", "act": "step", "id": "t", "step": "label", "args": { "seg": ["F", "M"], "tex": "8", "role": "data", "pos": "se" } },
+      { "word": "והמרחק מ-F לישר", "act": "text", "id": "ask", "text": "מה הזווית בין המישורים?" },
+      { "word": "הטנגנס של הזווית", "act": "try", "hint": "במשולש $PFM$ הזווית הישרה ב-$F$: $\\tan\\alpha = \\dfrac{PF}{FM}$" },
+      { "word": "הטנגנס של הזווית", "act": "step", "id": "t", "step": "angle", "args": { "at": "M", "a": "P", "b": "F", "tex": "\\alpha" } },
+      { "word": "הטנגנס של הזווית", "act": "step", "id": "t", "step": "flat", "args": { "pts": ["P", "F", "M"], "right": "F", "sides": { "PF": "6", "FM": "8" }, "angle": { "at": "M", "tex": "\\alpha" } } },
+      { "word": "6 חלקי 8", "act": "solve", "id": "g", "tex": "\\tan\\alpha = \\dfrac{6}{8}" },
+      { "word": "בערך 36.9", "act": "solve", "id": "g", "tex": "\\alpha \\approx 36.9^\\circ", "role": "result" },
+      { "word": "ו-PM שווה 10", "act": "solve", "id": "g", "tex": "PM = \\sqrt{6^2 + 8^2} = 10", "role": "accent" }
+    ]},
+
+    { "line": "אז מה המתכון הכללי", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "השיטה הכללית" }
+    ]},
+    { "line": "חמישה שלבים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "box3d", "props": { "side": true } },
+      { "word": "אחד: מזהים את הזווית", "act": "text", "id": "s1", "text": "1. מזהים את הזווית לפי ההגדרה" },
+      { "word": "אחד: מזהים את הזווית", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C'", "role": "result" } },
+      { "word": "אחד: מזהים את הזווית", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C", "role": "accent", "delay": 0.3 } },
+      { "word": "בין ישר להיטל שלו", "act": "step", "id": "b", "step": "angle", "args": { "at": "A", "a": "C'", "b": "C", "tex": "\\alpha", "r": 44 } },
+      { "word": "שתיים: מסמנים את המשולש", "act": "text", "id": "s2", "text": "2. מסמנים את המשולש שמכיל אותה" },
+      { "word": "שתיים: מסמנים את המשולש", "act": "step", "id": "b", "step": "poly", "args": { "pts": ["A", "C", "C'"] } },
+      { "word": "שלוש: מנמקים", "act": "text", "id": "s3", "text": "3. מנמקים: למה יש בו זווית ישרה" },
+      { "word": "שלוש: מנמקים", "act": "step", "id": "b", "step": "seg", "args": { "from": "C", "to": "C'", "role": "accent" } },
+      { "word": "למה יש בו זווית ישרה", "act": "step", "id": "b", "step": "right", "args": { "at": "C", "a": "A", "b": "C'" } },
+      { "word": "ארבע: משרטטים אותו בנפרד", "act": "text", "id": "s4", "text": "4. משרטטים אותו בנפרד, שטוח" },
+      { "word": "ארבע: משרטטים אותו בנפרד", "act": "step", "id": "b", "step": "flat", "args": { "pts": ["C'", "C", "A"], "right": "C", "angle": { "at": "A", "tex": "\\alpha" } } },
+      { "word": "חמש: מוצאים את הצלעות", "act": "text", "id": "s5", "text": "5. צלעות חסרות ממשולשים אחרים, ופותרים" },
+      { "word": "ממשולשים אחרים בגוף", "act": "step", "id": "b", "step": "poly", "args": { "pts": ["A", "B", "C"], "role": "data" } },
+      { "word": "ממשולשים אחרים בגוף", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "B", "role": "data", "delay": 0.2 } },
+      { "word": "ממשולשים אחרים בגוף", "act": "step", "id": "b", "step": "seg", "args": { "from": "B", "to": "C", "role": "data", "delay": 0.4 } }
+    ]},
+    { "line": "כי בשרטוט המרחבי", "do": [
+      { "word": "חדה או קהה", "act": "step", "id": "b", "step": "angle", "args": { "at": "C", "a": "A", "b": "C'", "tex": "?", "role": "error", "r": 26 } },
+      { "word": "שרטוט שטוח", "act": "text", "id": "why", "text": "בשרטוט השטוח, ישרה נראית ישרה", "role": "accent" }
+    ]},
+
+    { "line": "אחת: להסיק שזווית ישרה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "\\angle PFA = 90^\\circ" },
+      { "word": "מהשרטוט", "act": "cross", "id": "e1" },
+      { "word": "לנמק", "act": "fix", "id": "e1", "tex": "PF \\perp \\pi \\;\\Rightarrow\\; \\angle PFA = 90^\\circ" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\alpha = \\angle PNF" },
+      { "word": "שלא מאונכים", "act": "cross", "id": "e2" },
+      { "word": "לישר החיתוך", "act": "fix", "id": "e2", "tex": "FM \\perp \\ell:\\;\\; \\alpha = \\angle PMF" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "\\angle(PA, \\pi) = \\angle PMF" },
+      { "word": "לבלבל", "act": "cross", "id": "e3" },
+      { "word": "שני מישורים", "act": "fix", "id": "e3", "tex": "\\angle(PA, \\pi) = \\angle PAF" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "F = O" },
+      { "word": "בלי שזה נתון", "act": "cross", "id": "e4" },
+      { "word": "או מוכח", "act": "fix", "id": "e4", "tex": "SO \\perp \\pi \\;\\Rightarrow\\; F = O" }
+    ]},
+
+    { "line": "זווית בין ישר למישור: בין הישר", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "text", "id": "b1", "text": "ישר ומישור: בין הישר להיטל שלו" },
+      { "word": "זווית בין מישורים", "act": "text", "id": "b2", "text": "שני מישורים: בין שני אנכים לישר החיתוך, מאותה נקודה" },
+      { "word": "משפט שלושת האנכים", "act": "text", "id": "b3", "text": "שלושת האנכים מוצא את הנקודה" },
+      { "word": "ותמיד", "act": "text", "id": "b4", "text": "תמיד: משולש ישר-זווית, נימוק, שרטוט שטוח", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא: תיבה", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}
