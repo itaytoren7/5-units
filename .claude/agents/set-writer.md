@@ -27,7 +27,7 @@ The set id, an exercise-id prefix, and which sets other writers are writing at t
 - **Stay inside the exam.** `topicId` is the entry's topic. `subtopicIds` use only the `in` ids you were given. Respect the topic note (for example, if the note says equations come only inside a problem, the level-3 exercises embed them in a problem).
 - **Original.** Don't copy past exams or books. Write fresh numbers and situations.
 - **Hebrew, bagrut terms.** Use the terms of the Israeli bagrut (for example "הוכיחו", "מצאו", "חשבו", "בתחום", "פתרון כללי", "דייקו ל-2 ספרות אחרי הנקודה"). Math in KaTeX `$…$`; it must render with KaTeX (no `\text` with Hebrew inside math, no unbalanced `$`).
-- **Exercise ids** are unique across the site: prefix them with a short code of the set id (for example `tid-1` … `tid-12` for `trig-identities`).
+- **Exercise ids** are unique across the site: prefix them with a short code of the set id (for example `tid-1` … `tid-12` for `trig-identities`). Before writing, check the prefix is free: `grep -l "id: '<prefix>-1'" src/data/sets/*.ts` must print nothing; if it is taken, choose another and say so in your report.
 
 ## Every section
 - `hints`: 1–3, from gentle to strong; the last one may name the method but not the answer.
