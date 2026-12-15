@@ -41,6 +41,7 @@ The set id, an exercise-id prefix, and which sets other writers are writing at t
 ## Diagrams
 - Every exercise has a `diagram`, chosen from the kinds in `types.ts` (geo, plot, unitCircle, tree, solid, complex, seq, motion), with coordinates that match the givens (a right angle looks right, lengths are in proportion).
 - **The question diagram never reveals an answer**: no unknown length, angle or value written on it, no solution point marked. Put such things in `solutionDiagram`.
+- **Function graphs (`plot`)**: if a section asks for extrema, an interval of increase/decrease or concavity, or an inflection point, the question diagram must not show the curve around those points, or the answer can be read off it. Show a short window of the curve away from them (and write "בשרטוט מוצג קטע קצר מגרף הפונקציה"), and put the full graph in `solutionDiagram`.
 
 ## Check your work
 1. Solve every section yourself again, from the question only, before you finish. Fix any mismatch in the exercise, never in the test.
