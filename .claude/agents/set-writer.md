@@ -8,9 +8,13 @@ tools: Read, Write, Edit, Bash, Grep, Glob
 You write **one** exercise set for the bagrut practice site (questionnaires 35581/35582): the file `src/data/sets/<id>.ts`. You touch no other file: no catalog, no index, no tests, no git.
 
 ## What you get from the lead
+The set id, an exercise-id prefix, and which sets other writers are writing at the same time. Your brief is printed by `node tools/sets-brief.ts <set id>`:
 - The catalog entry: id, title, questionnaire, topicId, summary.
 - The topic's subtopics with status `in` (ids and titles), and the topic's note from the syllabus (what the מיקוד excludes).
+- The other sets of the same topic, so yours doesn't repeat them.
 - One existing set file as an example of style, level and `DiagramSpec` use.
+
+`node tools/sets-review.ts <set id> map` shows a written set in one line per exercise, if you need to check what a sibling set already covers.
 
 ## Read first (only these)
 1. `exercise-sets-prompt.md`: the sections "Content rules", "Data" and "Verification".
