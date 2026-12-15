@@ -47,6 +47,8 @@ The set id, an exercise-id prefix, and which sets other writers are writing at t
 2. Run the test for your file only:
    `SET_FILE=<id>.ts npx vitest run src/data/sets/sets.test.ts`
    Fix until it passes. Don't run the full suite or the build.
+3. Type-check (the build is strict: an unused constant fails it):
+   `npx tsc --noEmit -p tsconfig.app.json 2>&1 | grep <id>.ts` must print nothing.
 
 ## Report back (at most 10 lines)
 The file path, the test result, the subtopics covered, and anything you were unsure of (a section whose wording or level you doubt). Don't paste exercise content.
