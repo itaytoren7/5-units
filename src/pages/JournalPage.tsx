@@ -3,6 +3,7 @@ import { BookOpenCheck, NotebookPen } from 'lucide-react';
 import { Button, Card, EmptyState, PageHeader } from '../components/ui';
 import { EntryDialog, type EntryDialogMode } from '../journal/EntryDialog';
 import { EntryList } from '../journal/EntryList';
+import { completeModeFor } from '../journal/JournalSetBridge';
 import { PendingList } from '../journal/PendingList';
 import { pendingEntries, sortEntries, useJournal } from '../journal/storage';
 
@@ -45,7 +46,7 @@ export function JournalPage() {
         </Card>
       ) : (
         <div className="flex flex-col gap-5">
-          <PendingList entries={pending} onComplete={(entry) => setMode({ kind: 'complete', entryId: entry.id })} />
+          <PendingList entries={pending} onComplete={(entry) => void completeModeFor(entry).then(setMode)} />
           <EntryList entries={all} onEdit={(entry) => setMode({ kind: 'edit', entryId: entry.id })} />
         </div>
       )}

@@ -3,6 +3,7 @@ import { CircleCheck, ListChecks, NotebookPen } from 'lucide-react';
 import { Button } from '../components/ui';
 import { useStore } from '../state/store';
 import { EntryDialog, type EntryDialogMode } from './EntryDialog';
+import { completeModeFor } from './JournalSetBridge';
 import { pendingEntries, useJournal } from './storage';
 
 /** "Starting to practice" on the home page: opens the "before" part. The entry links itself to the next set that is opened. */
@@ -21,7 +22,7 @@ export function StartPracticeButton() {
         // Last in the row and on a line of its own, under the buttons.
         <p className="order-last basis-full text-sm text-muted">
           יש רשומה ממתינה מ-{pending.before.startTime} ·{' '}
-          <button type="button" className="font-semibold text-primary underline" onClick={() => setMode({ kind: 'complete', entryId: pending.id })}>
+          <button type="button" className="font-semibold text-primary underline" onClick={() => void completeModeFor(pending).then(setMode)}>
             השלם
           </button>
         </p>
