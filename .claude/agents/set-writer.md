@@ -33,7 +33,7 @@ The set id, an exercise-id prefix, and which sets other writers are writing at t
 - `hints`: 1–3, from gentle to strong; the last one may name the method but not the answer.
 - `check`:
   - `numeric`: `answer` is the exact value as a decimal (at least 9 significant digits), and `verify` is a mathjs expression that **recomputes** the answer from the givens of the question (helpers in scope: `integrate(expr, a, b)`, `deriv`, `root(expr, a, b)`, `nCr`). Never restate the number. When a section has several answers (two angles, two solutions), ask for one well-defined value (the smaller, the sum, the one in a given range) so a single number checks it.
-  - `choice`: 3–4 options, plausible distractors from real mistakes; `correct` is the index.
+  - `choice`: 3–4 options, plausible distractors from real mistakes; `correct` is the index. The site does not shuffle options, so vary the position of the correct one across the set (never the same index in most choice sections).
   - `self`: proofs, sketches and open answers.
 - `short`: one line, the key idea and the final answer.
 - `full`: numbered steps a student can follow, every step correct and complete.
