@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { AlertTriangle, BookOpen, CalendarDays, GraduationCap, Headphones, History, Home, ListChecks, Monitor, Moon, MoreHorizontal, PencilLine, Settings, Sigma, Sun, Timer, X } from 'lucide-react';
+import { AlertTriangle, BookOpen, CalendarDays, GraduationCap, Headphones, History, Home, ListChecks, Monitor, Moon, MoreHorizontal, NotebookPen, PencilLine, Settings, Sigma, Sun, Timer, X } from 'lucide-react';
 import { usePageMotion } from '../motion/motion';
 import { useStore } from '../state/store';
 import type { Theme } from '../state/types';
@@ -28,6 +28,7 @@ export const secondaryNav: NavEntry[] = [
   { to: '/sets', label: 'סטים לתרגול', description: 'סטים מדורגים מהקל לבגרות, עם בדיקה והקראה', icon: ListChecks },
   { to: '/planner', label: 'מתכנן למידה', description: 'תוכנית שבועית לפי הזמן שיש לך', icon: CalendarDays },
   { to: '/mistakes', label: 'יומן טעויות', description: 'מה השתבש, איך נכון, ומתי לחזור', icon: AlertTriangle },
+  { to: '/journal', label: 'יומן תרגול', description: 'מה משפיע על הביצועים שלך, והמתכון ליום הבגרות', icon: NotebookPen },
   { to: '/past-exams', label: 'בחינות עבר', description: 'מעקב אחרי בגרויות אמיתיות שפתרת', icon: History },
   { to: '/formulas', label: 'דף נוסחאות', description: 'סיכום אישי להדפסה', icon: Sigma },
   { to: '/settings', label: 'הגדרות', description: 'תאריכי בחינה, מיקוד, גיבוי', icon: Settings },
@@ -36,8 +37,8 @@ export const secondaryNav: NavEntry[] = [
 const sidebarGroups: Array<{ label?: string; items: NavEntry[] }> = [
   { items: [primaryNav[0]] },
   { label: 'למידה', items: [...primaryNav.slice(1), podcastNav] },
-  { label: 'כלים', items: secondaryNav.slice(1, 6) },
-  { items: [secondaryNav[6]] },
+  { label: 'כלים', items: secondaryNav.slice(1, 7) },
+  { items: [secondaryNav[7]] },
 ];
 
 const themeOptions: Array<{ value: Theme; icon: typeof Sun; label: string }> = [

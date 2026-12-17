@@ -1,0 +1,68 @@
+/* Practice journal: dialog, fields, chips, counters. Static styles only (motion lives in src/motion/motion.css).
+   Only the app's tokens are used, so light and dark mode come for free. */
+
+/* ---- Dialog (native <dialog>, opened with showModal) ---- */
+.journal-dialog {
+  width: min(640px, calc(100vw - 2rem)); max-width: none; max-height: min(88dvh, 920px); padding: 0; margin: auto;
+  border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.journal-dialog::backdrop { background: rgb(10 12 20 / 0.45); }
+.journal-dialog-panel { display: flex; flex-direction: column; max-height: min(88dvh, 920px); }
+.journal-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding: 1.1rem 1.25rem 0.9rem; border-bottom: 1px solid var(--border); }
+.journal-dialog-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 1.1rem 1.25rem 1.25rem; overscroll-behavior: contain; }
+.journal-dialog-foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.85rem 1.25rem; border-top: 1px solid var(--border); background: var(--surface); }
+@media (max-width: 639px) {
+  .journal-dialog { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .journal-dialog-panel { max-height: 100dvh; height: 100%; }
+}
+
+/* ---- Field groups ---- */
+.journal-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.journal-group-label { font-size: 15px; font-weight: 600; }
+.journal-section-title { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+.journal-sub { display: flex; flex-direction: column; gap: 0.9rem; padding: 0.9rem 1rem; border-radius: 14px; background: var(--surface-2); }
+
+input[type='time'] {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem 0.85rem; color: var(--text);
+  min-height: 44px; direction: ltr; text-align: end; font-variant-numeric: tabular-nums;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.journal-sub input[type='time'], .journal-sub input[type='number'], .journal-sub input[type='text'], .journal-sub select { background: var(--surface); }
+
+/* ---- 1–5 scale ---- */
+.journal-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; max-width: 22rem; }
+.journal-scale > button {
+  min-height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.journal-scale > button:hover { border-color: var(--border-strong); }
+.journal-scale > button[aria-checked='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.journal-scale-hints { display: flex; justify-content: space-between; max-width: 22rem; font-size: 13px; color: var(--muted); }
+
+/* ---- Chips (single or multiple choice) ---- */
+.journal-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.journal-chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0.35rem 0.9rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.journal-chip:hover { border-color: var(--border-strong); }
+.journal-chip[aria-checked='true'], .journal-chip[aria-pressed='true'] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+/* ---- Counter (+/−) ---- */
+.journal-counter { display: inline-flex; align-items: center; gap: 0.25rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 2px; }
+.journal-counter > button { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 10px; background: transparent; color: var(--text); }
+.journal-counter > button:hover:not(:disabled) { background: var(--surface-2); }
+.journal-counter > button:disabled { opacity: 0.4; cursor: not-allowed; }
+.journal-counter > output { min-width: 2ch; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.journal-counter-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; }
+
+/* ---- Entry list ---- */
+.journal-row { display: flex; width: 100%; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.8rem 1rem; border: 0; background: transparent; text-align: start; border-radius: 14px; }
+.journal-row:hover { background: var(--surface-2); }
+.journal-details { display: grid; gap: 0.35rem 1.5rem; padding: 0.25rem 1rem 1rem; font-size: 15px; }
+@media (min-width: 640px) { .journal-details { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.journal-details dt { color: var(--muted); font-size: 13px; }
+.journal-details dd { margin: 0; }

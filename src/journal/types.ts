@@ -43,6 +43,8 @@ export interface AfterPart {
   mistakes: MistakeCounts;
   examConditions: boolean;
   foodDuring: null | { categories: FoodCategory[]; what?: string };
+  /** Added at the user's request. Missing (older entries) = not filled in, left out of the comparison. */
+  headphones?: { used: boolean; what?: string };
   minutes: number;
 }
 

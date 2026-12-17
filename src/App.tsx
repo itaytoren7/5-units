@@ -24,6 +24,7 @@ const SetsHub = lazy(() => import('./pages/SetsHub').then((module) => ({ default
 const SetPlayer = lazy(() => import('./pages/SetPlayer').then((module) => ({ default: module.SetPlayer })));
 const FormulaSheetPage = lazy(() => import('./pages/FormulaSheetPage').then((module) => ({ default: module.FormulaSheetPage })));
 const PodcastPage = lazy(() => import('./pages/PodcastPage').then((module) => ({ default: module.PodcastPage })));
+const JournalPage = lazy(() => import('./pages/JournalPage').then((module) => ({ default: module.JournalPage })));
 
 function Loading() {
   return (
@@ -59,6 +60,7 @@ export default function App() {
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/more" element={<MorePage />} />
           <Route path="/design-preview" element={<DesignPreview />} />
+          <Route path="/journal" element={<JournalPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

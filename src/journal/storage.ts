@@ -109,7 +109,14 @@ function parseAfter(value: unknown): AfterPart | null {
   }
   if (foodDuring === INVALID) return null;
 
-  return { topic: { questionnaire, topicId: questionnaire === 'mixed' ? '' : topicId }, correct, total, mistakes: { calculation, focus, knowledge, time }, examConditions, foodDuring, minutes };
+  const after: AfterPart = { topic: { questionnaire, topicId: questionnaire === 'mixed' ? '' : topicId }, correct, total, mistakes: { calculation, focus, knowledge, time }, examConditions, foodDuring, minutes };
+  // Optional: an invalid value is dropped on its own (= not filled in), never the entry.
+  if (isRecord(value.headphones) && typeof value.headphones.used === 'boolean') {
+    after.headphones = { used: value.headphones.used };
+    const what = optionalText(value.headphones.what);
+    if (what && value.headphones.used) after.headphones.what = what;
+  }
+  return after;
 }
 
 /** Optional details: an invalid field is dropped on its own, never the entry. */

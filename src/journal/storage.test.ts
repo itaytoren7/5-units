@@ -43,6 +43,16 @@ describe('sanitizeJournal', () => {
     expect(result.entries.map((item) => item.id)).toEqual(['d']);
     expect(result.entries[0].before.food?.categories).toEqual(['caffeine']);
   });
+  it('keeps the optional headphones field, and treats a missing or invalid one as not filled in', () => {
+    const withMusic = entry('h', { after: { ...entry('h').after!, headphones: { used: true, what: 'לו-פיי' } } });
+    const invalid = entry('i', { after: { ...entry('i').after!, headphones: { used: 'maybe' } as never } });
+    const result = sanitizeJournal(state([withMusic, invalid, entry('old')]));
+    expect(result.entries.map((item) => item.id)).toEqual(['h', 'i', 'old']);
+    expect(result.entries[0].after?.headphones).toEqual({ used: true, what: 'לו-פיי' });
+    expect(result.entries[1].after?.headphones).toBeUndefined();
+    expect(result.entries[2].after?.headphones).toBeUndefined();
+    expect(journalFromBackup(exportJournal(state([withMusic])))?.entries[0].after?.headphones).toEqual({ used: true, what: 'לו-פיי' });
+  });
   it('keeps only valid planned wake-up times', () => {
     const result = sanitizeJournal({ entries: [], prefs: { examWake: { '35582': '07:00', '35581': '7am', '99999': '06:00' } } });
     expect(result.prefs.examWake).toEqual({ '35582': '07:00' });

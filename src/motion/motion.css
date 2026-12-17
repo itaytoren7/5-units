@@ -140,3 +140,12 @@
 .confetti-layer { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
 .confetti-layer > i { position: absolute; display: block; will-change: transform, opacity; }
 @media print { .confetti-layer { display: none; } }
+
+/* ---------- Practice journal ---------- */
+/* The dialog rises in; its backdrop fades. Reduced motion is neutralised globally in styles.css. */
+@keyframes journal-dialog-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+@keyframes journal-fade-in { from { opacity: 0; } }
+.journal-dialog[open] { animation: journal-dialog-in 240ms var(--ease-out); }
+.journal-dialog[open]::backdrop { animation: journal-fade-in 200ms var(--ease-out); }
+/* The offer card at the top of a set, and the small cards around it. */
+.journal-offer { animation: enter-rise 320ms var(--ease-out) backwards; }
