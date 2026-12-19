@@ -1,0 +1,115 @@
+{
+  "id": "6d-2",
+  "subchapter": "6ד",
+  "title": "חקירה עם e ו-ln: שלוש דוגמאות",
+  "sections": ["דוגמה 1: x כפול e בחזקת x", "דוגמה 2: ln x חלקי x", "דוגמה 3: פונקציית הפעמון", "טעויות נפוצות", "סיכום", "דף נוסחאות – 6ד"],
+  "beats": [
+    { "line": "תחום: כל x. הנגזרת", "do": [
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-5, 1.3], "y": [-0.7, 1.5], "table": true, "xTicks": [[-2, "-2"]] } },
+      { "act": "solve", "id": "s", "tex": "f(x) = x\\,e^x,\\quad x \\in \\mathbb{R}", "role": "data" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x e^x", "label": "x e^x", "at": [-0.9, 1.0] } },
+      { "word": "כלומר e בחזקת x כפול", "act": "solve", "id": "s", "tex": "f'(x) = e^x + x\\,e^x = e^x(1 + x)" }
+    ]},
+    { "line": "וזה מתאפס רק כש-x שווה מינוס 1", "do": [
+      { "act": "solve", "id": "s", "tex": "e^x \\neq 0 \\;\\Rightarrow\\; x = -1" },
+      { "act": "step", "id": "g", "step": "table", "args": { "at": [-1] } }
+    ]},
+    { "line": "נכון. שמאלה ממינוס 1", "do": [
+      { "word": "הנגזרת שלילית", "act": "step", "id": "g", "step": "sign", "args": { "i": 0, "s": "-", "on": "f" } },
+      { "word": "ימינה חיובית", "act": "step", "id": "g", "step": "sign", "args": { "i": 1, "s": "+", "on": "f" } },
+      { "word": "מינימום במינוס 1", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": -1, "label": "(-1,\\, -\\tfrac1e)", "dy": 30 } },
+      { "word": "בערך מינוס 0.37", "act": "text", "id": "min", "text": "מינימום: $(-1,\\; -\\tfrac1e)$", "role": "result" },
+      { "word": "מהר יותר", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": -5, "to": -3, "role": "result" } },
+      { "word": "אז y שווה אפס", "act": "text", "id": "as", "text": "$y = 0$: אסימפטוטה שמאלה", "role": "result" }
+    ]},
+    { "line": "ונקודת פיתול: הנגזרת השנייה היא e", "do": [
+      { "word": "הנגזרת השנייה", "act": "solve", "id": "s", "tex": "f''(x) = e^x(x + 2)" },
+      { "word": "מתאפסת במינוס 2", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": -2, "role": "accent", "label": "(-2,\\, -0.27)", "dx": -44, "dy": 30 } }
+    ]},
+
+    { "line": "תחום: x גדול מאפס", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.6, 12], "y": [-1.4, 0.75], "table": true, "xTicks": [1] } },
+      { "act": "solve", "id": "s", "tex": "f(x) = \\dfrac{\\ln x}{x},\\quad x > 0", "role": "data" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "ln(x)/x", "from": 0.2, "label": "\\dfrac{\\ln x}{x}", "at": [9.5, 0.5] } },
+      { "word": "הנגזרת לפי כלל המנה", "act": "try", "hint": "כלל המנה: $u = \\ln x$, $v = x$" },
+      { "word": "1 חלקי x כפול x", "act": "solve", "id": "s", "tex": "f'(x) = \\dfrac{\\tfrac1x\\cdot x - \\ln x}{x^2}" },
+      { "word": "כלומר 1 פחות ln x", "act": "solve", "id": "s", "tex": "= \\dfrac{1 - \\ln x}{x^2}" }
+    ]},
+    { "line": "מתאפסת כש-ln x שווה 1", "do": [
+      { "act": "solve", "id": "s", "tex": "\\ln x = 1 \\;\\Rightarrow\\; x = e" },
+      { "act": "step", "id": "g", "step": "table", "args": { "at": ["e"], "labels": ["e"] } }
+    ]},
+    { "line": "לפני e הנגזרת חיובית", "do": [
+      { "act": "step", "id": "g", "step": "sign", "args": { "i": 0, "s": "+", "on": "f" } },
+      { "word": "אחרי e שלילית", "act": "step", "id": "g", "step": "sign", "args": { "i": 1, "s": "-", "on": "f" } },
+      { "word": "מקסימום ב-e", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "e", "label": "(e,\\, \\tfrac1e)", "dy": -30 } },
+      { "word": "מקסימום ב-e", "act": "text", "id": "max", "text": "מקסימום: $(e,\\; \\tfrac1e)$", "role": "result" },
+      { "word": "חיתוך עם ציר x ב-1", "act": "step", "id": "g", "step": "point", "args": { "x": 1, "y": 0, "role": "data" } },
+      { "word": "שתי אסימפטוטות", "act": "text", "id": "as", "text": "אסימפטוטות: $x = 0$, $y = 0$", "role": "accent" },
+      { "word": "שואפת למינוס אינסוף", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": 0.2, "to": 0.6, "role": "accent" } },
+      { "word": "וכש-x שואף לאינסוף", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": 7, "to": 12, "role": "accent" } }
+    ]},
+    { "line": "יש כלל כללי למי מנצח?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.3, 4.4], "y": [-1.2, 17] } },
+      { "act": "text", "id": "q", "text": "מי מנצח באינסוף?", "role": "muted" }
+    ]},
+    { "line": "כן: המעריכית מנצחת", "do": [
+      { "act": "tex", "id": "o", "tex": "[[\\ln x]] \\;\\ll\\; [[x^n]] \\;\\ll\\; [[e^x]]", "role": "data", "big": true },
+      { "word": "המעריכית", "act": "part", "id": "o", "n": 3 },
+      { "word": "המעריכית", "act": "step", "id": "g", "step": "curve", "args": { "f": "e^x", "role": "accent", "label": "e^x", "at": [2.45, 14.5] } },
+      { "word": "כל פולינום", "act": "part", "id": "o", "n": 2 },
+      { "word": "כל פולינום", "act": "step", "id": "g", "step": "curve", "args": { "f": "x^2", "role": "data", "label": "x^2", "at": [3.95, 12.6] } },
+      { "word": "את הלוגריתם", "act": "part", "id": "o", "n": 1 },
+      { "word": "את הלוגריתם", "act": "step", "id": "g", "step": "curve", "args": { "f": "ln(x)", "from": 0.05, "role": "muted", "label": "\\ln x", "at": [4, 2.6] } },
+      { "word": "לנחש אסימפטוטות", "act": "text", "id": "use", "text": "עוזר לנחש אסימפטוטות מהר", "role": "accent" }
+    ]},
+
+    { "line": "e בחזקת מינוס x בריבוע", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-3, 3], "y": [-0.3, 1.35], "yTicks": [1] } },
+      { "act": "solve", "id": "s", "tex": "f(x) = e^{-x^2}", "role": "data" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "e^(-x^2)" } },
+      { "word": "מינוס 2x כפול", "act": "solve", "id": "s", "tex": "f'(x) = -2x\\,e^{-x^2}" },
+      { "word": "מקסימום ב-0, 1", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": 0, "label": "(0,\\, 1)", "dx": 40, "dy": -20 } },
+      { "word": "מקסימום ב-0, 1", "act": "text", "id": "max", "text": "מקסימום: $(0,\\; 1)$", "role": "result" },
+      { "word": "שואף לאפס בשני הצדדים", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": -3, "to": -1.8, "role": "result" } },
+      { "word": "שואף לאפס בשני הצדדים", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": 1.8, "to": 3, "role": "result" } },
+      { "word": "שתי נקודות פיתול", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "-1/sqrt(2)", "role": "accent" } },
+      { "word": "שתי נקודות פיתול", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "1/sqrt(2)", "role": "accent" } },
+      { "word": "פלוס-מינוס 1 חלקי שורש 2", "act": "text", "id": "inf", "text": "פיתול: $x = \\pm\\tfrac{1}{\\sqrt2}$", "role": "accent" },
+      { "word": "פעמון", "act": "step", "id": "g", "step": "area", "args": { "on": "f", "from": -3, "to": 3, "role": "data" } }
+    ]},
+
+    { "line": "אחת: לשכוח את תחום ההגדרה של ln", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "x = 3,\\;\\; x = -1" },
+      { "word": "ולא לפסול", "act": "cross", "id": "e1" },
+      { "word": "ולא לפסול", "act": "fix", "id": "e1", "tex": "x = 3" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\ln(a + b) = \\ln a + \\ln b" },
+      { "word": "ש-ln של סכום", "act": "cross", "id": "e2" },
+      { "word": "סכום של lnים", "act": "fix", "id": "e2", "tex": "\\ln(ab) = \\ln a + \\ln b" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "(e^{3x})' = e^{3x}" },
+      { "word": "נגזרת המעריך", "act": "cross", "id": "e3" },
+      { "word": "כמו ה-3", "act": "fix", "id": "e3", "tex": "3e^{3x}" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "e^x = 0 \\;\\Rightarrow\\; x = \\;?" },
+      { "word": "לנסות לפתור", "act": "cross", "id": "e4" },
+      { "word": "אין פתרון", "act": "fix", "id": "e4", "tex": "e^x > 0" }
+    ]},
+
+    { "line": "e בחזקת x: תמיד חיובית", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "word": "תמיד חיובית", "act": "text", "id": "r1", "text": "$e^x > 0$, ו-$(e^x)' = e^x$", "role": "data" },
+      { "word": "ln: רק", "act": "text", "id": "r2", "text": "$\\ln x$: רק $x > 0$, ו-$(\\ln x)' = \\tfrac1x$", "role": "data" },
+      { "word": "במשוואות", "act": "text", "id": "r3", "text": "משוואות: מציבים $t$, ובודקים תחום", "role": "result" },
+      { "word": "המעריכית מנצחת", "act": "text", "id": "r4", "text": "באינסוף: המעריכית מנצחת", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא: בעיות קיצון", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

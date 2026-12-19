@@ -1,0 +1,151 @@
+{
+  "id": "8a-3",
+  "subchapter": "8א",
+  "title": "דוגמה בסגנון בגרות, טעויות וסיכום",
+  "sections": ["דוגמה בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 8א"],
+  "beats": [
+    { "line": "שאלה מלאה. נתונות הנקודות", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "שאלה בסגנון בגרות", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-1, 16], "y": [-5, 11], "ticks": 0 } },
+      { "word": "נתונות הנקודות", "act": "tex", "id": "g", "tex": "A(1, 2),\\;\\; B(7, 10),\\;\\; C(9, -4)", "role": "data" },
+      { "word": "A, 1 פסיק 2", "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 1, "y": 2, "label": "A", "pos": "w" } },
+      { "word": "B, 7 פסיק 10", "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 7, "y": 10, "label": "B", "pos": "n" } },
+      { "word": "C, 9 פסיק מינוס 4", "act": "step", "id": "pl", "step": "point", "args": { "id": "C", "x": 9, "y": -4, "label": "C", "pos": "e" } },
+      { "word": "סעיף א", "act": "text", "id": "a", "text": "א. הראו שהמשולש $ABC$ ישר-זווית" },
+      { "word": "המשולש ABC", "act": "step", "id": "pl", "step": "segment", "args": { "id": "sAB", "from": "A", "to": "B" } },
+      { "word": "המשולש ABC", "act": "step", "id": "pl", "step": "segment", "args": { "id": "sBC", "from": "B", "to": "C", "delay": 0.3 } },
+      { "word": "המשולש ABC", "act": "step", "id": "pl", "step": "segment", "args": { "id": "sCA", "from": "C", "to": "A", "delay": 0.6 } },
+      { "word": "סעיף ב", "act": "text", "id": "b", "text": "ב. שטח המשולש" },
+      { "word": "סעיף ג", "act": "text", "id": "c", "text": "ג. המעגל החוסם, והמשיק לו ב-$A$" },
+      { "end": true, "act": "try", "hint": "בדקו את מכפלת השיפועים $m_{AB} \\cdot m_{AC}$" }
+    ]},
+    { "line": "סעיף א. ישר-זווית", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "א. ישר-זווית?", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-1, 16], "y": [-5, 11], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 1, "y": 2, "label": "A", "pos": "w" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 7, "y": 10, "label": "B", "pos": "n" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "C", "x": 9, "y": -4, "label": "C", "pos": "e" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sAB", "from": "A", "to": "B" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sBC", "from": "B", "to": "C" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sCA", "from": "C", "to": "A" } },
+      { "word": "שיפוע AB", "act": "step", "id": "pl", "step": "hi", "args": { "ids": ["sAB"], "role": "data" } },
+      { "word": "שיפוע AB", "act": "solve", "id": "s", "tex": "m_{AB} = \\tfrac43", "role": "data" },
+      { "word": "שיפוע AC", "act": "step", "id": "pl", "step": "hi", "args": { "ids": ["sCA"], "role": "data" } },
+      { "word": "שיפוע AC", "act": "solve", "id": "s", "tex": "m_{AC} = \\dfrac{-4 - 2}{9 - 1} = -\\tfrac34" }
+    ]},
+    { "line": "ו-4 שלישים כפול מינוס 3 רבעים", "do": [
+      { "word": "זה מינוס 1", "act": "solve", "id": "s", "tex": "\\tfrac43 \\cdot \\left(-\\tfrac34\\right) = -1", "role": "result" },
+      { "word": "הזווית הישרה", "act": "step", "id": "pl", "step": "angle", "args": { "id": "rA", "at": "A", "u": "B", "v": "C", "role": "accent" } },
+      { "word": "הזווית הישרה", "act": "text", "id": "perp", "text": "$AB \\perp AC$: הזווית הישרה ב-$A$", "role": "accent" }
+    ]},
+    { "line": "סעיף ב. שטח", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ב. שטח המשולש", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-1, 16], "y": [-5, 11], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 1, "y": 2, "label": "A", "pos": "w" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 7, "y": 10, "label": "B", "pos": "n" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "C", "x": 9, "y": -4, "label": "C", "pos": "e" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sAB", "from": "A", "to": "B", "role": "data" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sBC", "from": "B", "to": "C" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sCA", "from": "C", "to": "A", "role": "data" } },
+      { "act": "step", "id": "pl", "step": "angle", "args": { "id": "rA", "at": "A", "u": "B", "v": "C", "role": "accent" } },
+      { "word": "חצי כפול AB כפול AC", "act": "tex", "id": "S", "tex": "S = \\tfrac12 \\cdot AB \\cdot AC", "role": "data" }
+    ]},
+    { "line": "אפשר, ואפילו רצוי", "do": [
+      { "word": "AB שווה 10", "act": "solve", "id": "s", "tex": "AB = 10" },
+      { "word": "AB שווה 10", "act": "step", "id": "pl", "step": "label", "args": { "id": "lAB", "x": 4, "y": 6, "text": "10", "pos": "nw", "role": "data" } },
+      { "word": "הפרשים 8 ו-6", "act": "step", "id": "pl", "step": "segment", "args": { "id": "hx", "from": "A", "to": [9, 2], "dashed": true, "label": "8", "pos": "n", "role": "muted" } },
+      { "word": "הפרשים 8 ו-6", "act": "step", "id": "pl", "step": "segment", "args": { "id": "hy", "from": [9, 2], "to": "C", "dashed": true, "label": "6", "pos": "w", "role": "muted", "delay": 0.3 } },
+      { "word": "שוב 10", "act": "solve", "id": "s", "tex": "AC = \\sqrt{64 + 36} = 10" },
+      { "word": "שוב 10", "act": "step", "id": "pl", "step": "label", "args": { "id": "lAC", "x": 5, "y": -1, "text": "10", "pos": "sw", "role": "data" } },
+      { "word": "השטח הוא", "act": "step", "id": "pl", "step": "poly", "args": { "id": "area", "pts": ["A", "B", "C"], "role": "result" } },
+      { "word": "50", "act": "solve", "id": "s", "tex": "S = \\tfrac12 \\cdot 10 \\cdot 10 = 50", "role": "result" },
+      { "word": "ובלי זווית ישרה", "act": "text", "id": "alt", "text": "בלי זווית ישרה: הגובה הוא המרחק של $C$ מהישר $AB$", "role": "muted" }
+    ]},
+    { "line": "סעיף ג. מעגל חוסם", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ג. המעגל החוסם", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-1, 16], "y": [-5, 11], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 1, "y": 2, "label": "A", "pos": "w" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 7, "y": 10, "label": "B", "pos": "n" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "C", "x": 9, "y": -4, "label": "C", "pos": "e" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sAB", "from": "A", "to": "B" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sBC", "from": "B", "to": "C" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sCA", "from": "C", "to": "A" } },
+      { "act": "step", "id": "pl", "step": "angle", "args": { "id": "rA", "at": "A", "u": "B", "v": "C", "role": "accent" } },
+      { "end": true, "act": "try", "hint": "במשולש ישר-זווית: איפה מרכז המעגל החוסם?" }
+    ]},
+    { "line": "יש משפט מהגאומטריה", "do": [
+      { "word": "היתר הוא קוטר", "act": "text", "id": "thm", "text": "במשולש ישר-זווית, היתר הוא קוטר", "role": "accent" },
+      { "word": "היתר הוא קוטר", "act": "step", "id": "pl", "step": "hi", "args": { "ids": ["sBC"], "role": "accent" } },
+      { "word": "אמצע BC", "act": "step", "id": "pl", "step": "point", "args": { "id": "O", "x": 8, "y": 3, "label": "O(8,3)", "pos": "e", "role": "result" } },
+      { "word": "אמצע BC", "act": "solve", "id": "s", "tex": "O = \\left(\\tfrac{7 + 9}{2},\\; \\tfrac{10 - 4}{2}\\right) = (8, 3)" },
+      { "word": "הרדיוס הוא המרחק", "act": "step", "id": "pl", "step": "segment", "args": { "id": "OA", "from": "O", "to": "A", "role": "data" } },
+      { "word": "שורש 50", "act": "solve", "id": "s", "tex": "R = \\sqrt{7^2 + 1^2} = \\sqrt{50}" },
+      { "word": "המעגל: x פחות 8", "act": "step", "id": "pl", "step": "circle", "args": { "id": "circ", "cx": 8, "cy": 3, "r": 7.0710678, "role": "result" } },
+      { "word": "המעגל: x פחות 8", "act": "solve", "id": "s", "tex": "(x - 8)^2 + (y - 3)^2 = 50", "role": "result" }
+    ]},
+    { "line": "ובדיקה עם B", "do": [
+      { "word": "1 ועוד 49", "act": "solve", "id": "s", "tex": "B:\\;\\; 1 + 49 = 50 \\;\\checkmark", "role": "accent" },
+      { "word": "1 ועוד 49", "act": "step", "id": "pl", "step": "hi", "args": { "ids": ["B"], "role": "accent" } }
+    ]},
+    { "line": "ועכשיו המשיק ב-A", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "המשיק למעגל ב-$A$", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-1, 16], "y": [-5, 11], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "circle", "args": { "id": "circ", "cx": 8, "cy": 3, "r": 7.0710678, "role": "data" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sAB", "from": [1, 2], "to": [7, 10], "role": "muted" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sBC", "from": [7, 10], "to": [9, -4], "role": "muted" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "sCA", "from": [9, -4], "to": [1, 2], "role": "muted" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "O", "x": 8, "y": 3, "label": "O(8,3)", "pos": "e", "role": "data" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 1, "y": 2, "label": "A(1,2)", "pos": "se", "role": "result" } },
+      { "act": "step", "id": "pl", "step": "dim", "args": { "ids": ["sAB", "sBC", "sCA"] } },
+      { "word": "שיפוע הרדיוס", "act": "step", "id": "pl", "step": "segment", "args": { "id": "OA", "from": "O", "to": "A", "role": "data" } },
+      { "word": "שיפוע הרדיוס", "act": "solve", "id": "s", "tex": "m_{OA} = \\dfrac{2 - 3}{1 - 8} = \\tfrac17" },
+      { "word": "שיפוע מינוס 7", "act": "solve", "id": "s", "tex": "m = -7", "role": "result" },
+      { "word": "y פחות 2 שווה", "act": "solve", "id": "s", "tex": "y - 2 = -7\\,(x - 1)" },
+      { "word": "y פחות 2 שווה", "act": "step", "id": "pl", "step": "line", "args": { "id": "tan", "a": 7, "b": 1, "c": -9, "role": "result" } },
+      { "word": "y פחות 2 שווה", "act": "step", "id": "pl", "step": "angle", "args": { "id": "ta", "at": "A", "u": "O", "v": [0, 9], "role": "result", "delay": 0.6 } },
+      { "word": "y שווה מינוס 7x", "act": "solve", "id": "s", "tex": "y = -7x + 9", "role": "result" }
+    ]},
+
+    { "line": "אחת: נוסחת המרחק מישר", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "y = 2x + 1:\\;\\; d = \\dfrac{2x_0 + 1}{\\sqrt{2^2 + 1^2}}" },
+      { "word": "חייבים צורה עם אפס", "act": "cross", "id": "e1" },
+      { "word": "ערך מוחלט", "act": "fix", "id": "e1", "tex": "2x - y + 1 = 0:\\;\\; d = \\dfrac{|2x_0 - y_0 + 1|}{\\sqrt5}" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "(x + 3)^2 + y^2 = 16:\\;\\; (3, 0),\\; R = 16" },
+      { "word": "x ועוד 3 בריבוע", "act": "cross", "id": "e2" },
+      { "word": "לא האגף עצמו", "act": "fix", "id": "e2", "tex": "(-3, 0),\\;\\; R = 4" }
+    ]},
+    { "line": "שלוש: בהשלמת ריבוע", "do": [
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "x^2 - 4x + y^2 = 5 \\;\\Rightarrow\\; (x - 2)^2 + y^2 = 5" },
+      { "word": "רק לאגף אחד", "act": "cross", "id": "e3" },
+      { "word": "או לא בודקים", "act": "fix", "id": "e3", "tex": "(x - 2)^2 + y^2 = 9 > 0" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "m = 2 \\;\\Rightarrow\\; m_\\perp = \\tfrac12" },
+      { "word": "לא 1 חלקי m", "act": "cross", "id": "e4" },
+      { "word": "ולא מינוס m", "act": "fix", "id": "e4", "tex": "m_\\perp = -\\tfrac12" },
+      { "word": "ומקרה קצה", "act": "text", "id": "edge", "text": "מקרה קצה: רדיוס אנכי, משיק אופקי $y = k$, ולהפך", "role": "muted" }
+    ]},
+
+    { "line": "אז מה לוקחים מכאן?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "מרחק זה פיתגורס", "do": [
+      { "act": "text", "id": "b1", "text": "מרחק: פיתגורס. אמצע: ממוצע" },
+      { "word": "חלוקת קטע", "act": "text", "id": "b2", "text": "חלוקת קטע: משקלים הפוכים" },
+      { "word": "ישר: שיפוע ונקודה", "act": "text", "id": "b3", "text": "ישר: שיפוע ונקודה; ניצבים: $m_1 m_2 = -1$" },
+      { "word": "מרחק נקודה מישר", "act": "text", "id": "b4", "text": "מרחק נקודה מישר: רק מ-$Ax + By + C = 0$" },
+      { "word": "מעגל: משלימים", "act": "text", "id": "b5", "text": "מעגל: משלימים לריבוע, ובודקים $R^2 > 0$", "role": "data" },
+      { "word": "משיק ניצב לרדיוס", "act": "text", "id": "b6", "text": "משיק ניצב לרדיוס; מצב הדדי: $d$ מול $R$", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא: אליפסה", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

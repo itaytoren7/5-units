@@ -1,0 +1,150 @@
+{
+  "id": "2b-2",
+  "subchapter": "2ב",
+  "title": "שאלות הפוכות על עץ, בדיקה רפואית, טעויות וסיכום",
+  "sections": ["שאלות \"הפוכות\" על עץ", "דוגמה מפתיעה: בדיקה רפואית", "טעויות נפוצות", "סיכום", "דף נוסחאות – 2ב"],
+  "beats": [
+    { "line": "ומה עם עץ?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "probTree", "props": { "branches": [
+        { "id": "bus", "label": "אוטובוס", "p": "0.6", "kids": [{ "id": "N", "label": "לא מאחר", "p": "0.9" }, { "id": "L", "label": "מאחר", "p": "0.1", "role": "error" }] },
+        { "id": "walk", "label": "ברגל", "p": "0.4", "kids": [{ "id": "L", "label": "מאחר", "p": "0.25", "role": "error" }, { "id": "N", "label": "לא מאחר", "p": "0.75" }] }
+      ] } }
+    ]},
+    { "line": "בעץ הענפים של השלב השני", "do": [
+      { "word": "הם כבר הסתברויות מותנות", "act": "text", "id": "c", "text": "ענפי השלב השני: הסתברויות מותנות", "role": "accent" },
+      { "word": "60 אחוז", "act": "step", "id": "t", "step": "grow", "args": { "level": 1 } },
+      { "word": "מי שמגיע באוטובוס מאחר", "act": "step", "id": "t", "step": "grow", "args": { "level": 2, "from": "bus" } },
+      { "word": "מי שמגיע ברגל מאחר", "act": "step", "id": "t", "step": "grow", "args": { "level": 2, "from": "walk" } }
+    ]},
+    { "line": "אז ה-0.1 זה", "do": [
+      { "word": "מאחר בהינתן אוטובוס", "act": "step", "id": "t", "step": "path", "args": { "path": "bus.L", "role": "accent" } },
+      { "word": "מאחר בהינתן אוטובוס", "act": "text", "id": "o", "text": "$0.1$ = מאחר, בהינתן אוטובוס", "role": "data" }
+    ]},
+    { "line": "שאלה ראשונה: מה הסיכוי שתלמיד מקרי מאחר?", "do": [
+      { "word": "אוטובוס ומאחר", "act": "step", "id": "t", "step": "path", "args": { "path": "bus.L", "value": "0.06" } },
+      { "word": "שזה 0.06", "act": "solve", "id": "s", "tex": "0.6 \\cdot 0.1 = 0.06" },
+      { "word": "רגל ומאחר", "act": "step", "id": "t", "step": "path", "args": { "path": "walk.L", "value": "0.1" } },
+      { "word": "שזה 0.1", "act": "solve", "id": "s", "tex": "0.4 \\cdot 0.25 = 0.1" },
+      { "word": "ביחד", "act": "step", "id": "t", "step": "sum", "args": { "paths": ["bus.L", "walk.L"], "text": "$0.16$", "role": "result" } },
+      { "word": "ביחד", "act": "solve", "id": "s", "text": "מאחר: $0.06 + 0.1 = 0.16$", "role": "result" },
+      { "word": "ההסתברות השלמה", "act": "text", "id": "full", "text": "נוסחת ההסתברות השלמה", "role": "muted" }
+    ]},
+    { "line": "ועכשיו השאלה ההפוכה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "probTree", "props": { "branches": [
+        { "id": "bus", "label": "אוטובוס", "p": "0.6", "kids": [{ "id": "N", "label": "לא מאחר", "p": "0.9" }, { "id": "L", "label": "מאחר", "p": "0.1", "role": "error" }] },
+        { "id": "walk", "label": "ברגל", "p": "0.4", "kids": [{ "id": "L", "label": "מאחר", "p": "0.25", "role": "error" }, { "id": "N", "label": "לא מאחר", "p": "0.75" }] }
+      ] } },
+      { "act": "step", "id": "t", "step": "grow", "args": { "level": 1 } },
+      { "act": "step", "id": "t", "step": "grow", "args": { "level": 2 } },
+      { "act": "step", "id": "t", "step": "path", "args": { "path": "bus.L", "value": "0.06" } },
+      { "act": "step", "id": "t", "step": "path", "args": { "path": "walk.L", "value": "0.1" } },
+      { "word": "תלמיד איחר", "act": "text", "id": "q", "text": "תלמיד איחר. מה הסיכוי שהגיע באוטובוס?" },
+      { "end": true, "act": "try", "hint": "המכנה: הסיכוי לאחר, $0.16$" }
+    ]},
+    { "line": "המכנה הוא", "do": [
+      { "act": "step", "id": "t", "step": "given", "args": { "leaves": ["bus.L", "walk.L"] } },
+      { "act": "solve", "id": "s", "text": "מכנה, איחר: $0.16$", "role": "data" },
+      { "word": "והמונה הוא", "act": "step", "id": "t", "step": "path", "args": { "path": "bus.L", "value": "0.06", "role": "accent" } },
+      { "word": "והמונה הוא", "act": "solve", "id": "s", "text": "מונה, אוטובוס וגם איחר: $0.06$", "role": "data" },
+      { "word": "אז 0.06 חלקי 0.16", "act": "solve", "id": "s", "tex": "\\dfrac{0.06}{0.16}" },
+      { "word": "שלוש שמיניות", "act": "solve", "id": "s", "tex": "= \\dfrac38 = 0.375", "role": "result" }
+    ]},
+    { "line": "רוב התלמידים מגיעים באוטובוס", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "probTree", "props": { "branches": [
+        { "id": "bus", "label": "אוטובוס", "p": "0.6", "kids": [{ "id": "N", "label": "לא מאחר", "p": "0.9" }, { "id": "L", "label": "מאחר", "p": "0.1", "role": "error" }] },
+        { "id": "walk", "label": "ברגל", "p": "0.4", "kids": [{ "id": "L", "label": "מאחר", "p": "0.25", "role": "error" }, { "id": "N", "label": "לא מאחר", "p": "0.75" }] }
+      ] } },
+      { "act": "step", "id": "t", "step": "grow", "args": { "level": 1 } },
+      { "act": "step", "id": "t", "step": "grow", "args": { "level": 2 } },
+      { "word": "רוב התלמידים", "act": "text", "id": "a", "text": "רוב התלמידים: באוטובוס, $0.6$", "role": "data" },
+      { "word": "רוב המאחרים", "act": "step", "id": "t", "step": "path", "args": { "path": "bus.L", "value": "0.06", "role": "data" } },
+      { "word": "רוב המאחרים", "act": "step", "id": "t", "step": "path", "args": { "path": "walk.L", "value": "0.1", "role": "result" } },
+      { "word": "רוב המאחרים", "act": "step", "id": "t", "step": "given", "args": { "leaves": ["bus.L", "walk.L"] } },
+      { "word": "רוב המאחרים", "act": "text", "id": "b", "text": "רוב המאחרים: ברגל, $\\dfrac{0.1}{0.16} = \\dfrac58$", "role": "result" },
+      { "word": "שינה את התמונה", "act": "text", "id": "c", "text": "המידע על האיחור שינה את התמונה", "role": "accent" }
+    ]},
+
+    { "line": "ועכשיו דוגמה שמפתיעה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "ia", "scene": "iconArray" },
+      { "act": "text", "id": "h", "text": "בדיקה רפואית", "role": "muted" },
+      { "word": "מחלה קיימת", "act": "step", "id": "ia", "step": "people" },
+      { "word": "2 אחוז", "act": "step", "id": "ia", "step": "sick" },
+      { "word": "2 אחוז", "act": "text", "id": "g1", "text": "חולים: $2\\%$", "role": "data" },
+      { "word": "מזהה נכון 95 אחוז", "act": "step", "id": "ia", "step": "posSick" },
+      { "word": "מזהה נכון 95 אחוז", "act": "text", "id": "g2", "text": "מבין החולים, חיובי: $95\\%$", "role": "data" },
+      { "word": "10 אחוז מהבריאים", "act": "step", "id": "ia", "step": "posHealthy" },
+      { "word": "10 אחוז מהבריאים", "act": "text", "id": "g3", "text": "מבין הבריאים, חיובי בטעות: $10\\%$", "role": "data" },
+      { "word": "מה הסיכוי שהוא באמת חולה", "act": "text", "id": "ask", "text": "קיבל חיובי. מה הסיכוי שבאמת חולה?" },
+      { "end": true, "act": "try", "hint": "חשב חולה וחיובי, בריא וחיובי, ואז חלק" }
+    ]},
+    { "line": "אינטואיטיבית הייתי אומר", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "ia", "scene": "iconArray" },
+      { "act": "step", "id": "ia", "step": "people" },
+      { "act": "step", "id": "ia", "step": "sick" },
+      { "act": "step", "id": "ia", "step": "posSick" },
+      { "act": "step", "id": "ia", "step": "posHealthy" },
+      { "word": "95 אחוז", "act": "mistake", "id": "m", "tex": "0.95" }
+    ]},
+    { "line": "כולם אומרים. בוא נחשב", "do": [
+      { "word": "שזה 0.019", "act": "solve", "id": "s", "text": "חולה וחיובי: $0.02 \\cdot 0.95 = 0.019$" },
+      { "word": "שזה 0.098", "act": "solve", "id": "s", "text": "בריא וחיובי: $0.98 \\cdot 0.1 = 0.098$" },
+      { "word": "סך הכול חיובי", "act": "step", "id": "ia", "step": "positives" },
+      { "word": "סך הכול חיובי", "act": "solve", "id": "s", "text": "חיובי, סך הכול: $0.117$", "role": "data" },
+      { "word": "0.019 חלקי 0.117", "act": "solve", "id": "s", "tex": "\\dfrac{0.019}{0.117} \\approx 0.16", "role": "result" },
+      { "word": "בערך 0.16", "act": "cross", "id": "m" },
+      { "word": "בערך 0.16", "act": "fix", "id": "m", "tex": "0.16" },
+      { "word": "בערך 0.16", "act": "step", "id": "ia", "step": "caption", "args": { "text": "חולים מבין החיוביים: $\\dfrac{19}{117} \\approx 0.16$" } }
+    ]},
+    { "line": "כן, כי יש הרבה יותר בריאים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "ia", "scene": "iconArray" },
+      { "act": "step", "id": "ia", "step": "people" },
+      { "act": "step", "id": "ia", "step": "sick" },
+      { "act": "step", "id": "ia", "step": "posSick" },
+      { "act": "step", "id": "ia", "step": "posHealthy" },
+      { "act": "step", "id": "ia", "step": "positives" },
+      { "word": "הרבה יותר בריאים", "act": "text", "id": "a", "text": "יש הרבה יותר בריאים מחולים" },
+      { "word": "וגם 10 אחוז מהם", "act": "text", "id": "b", "text": "$10\\%$ מהבריאים: הרבה אנשים", "role": "data" },
+      { "word": "P של חיובי בהינתן חולה", "act": "text", "id": "c", "text": "חיובי, בהינתן חולה: $0.95$", "role": "data" },
+      { "word": "P של חולה בהינתן חיובי", "act": "text", "id": "d", "text": "חולה, בהינתן חיובי: $0.16$", "role": "result" }
+    ]},
+
+    { "line": "אחת, הגדולה מכולן", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "P(A \\mid B) = P(B \\mid A)" },
+      { "word": "לבלבל", "act": "cross", "id": "e1" },
+      { "word": "לבין B בהינתן A", "act": "fix", "id": "e1", "tex": "P(A \\mid B) \\neq P(B \\mid A)" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "P(A \\mid B) = P(A \\cap B)" },
+      { "word": "לחלק ב-1", "act": "cross", "id": "e2" },
+      { "word": "במקום בהסתברות של המכנה", "act": "fix", "id": "e2", "tex": "P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "P(B) = 0.1" },
+      { "word": "לשכוח", "act": "cross", "id": "e3" },
+      { "word": "כבר מותנים", "act": "fix", "id": "e3", "tex": "P(B \\mid A) = 0.1" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "0.12 + 0.28 = 0.5" },
+      { "word": "לא לבדוק", "act": "cross", "id": "e4" },
+      { "word": "מסתכמות לשוליים", "act": "fix", "id": "e4", "tex": "0.12 + 0.28 = 0.4 \\;\\checkmark" }
+    ]},
+
+    { "line": "אז השורה התחתונה?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "מסמנים מה ידוע", "do": [
+      { "act": "text", "id": "b1", "text": "מסמנים מה ידוע, ומחלקים בהסתברות שלו" },
+      { "word": "ומחלקים", "act": "tex", "id": "b2", "tex": "P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}", "role": "data" },
+      { "word": "בטבלה", "act": "text", "id": "b3", "text": "בטבלה: שורה אחת, או עמודה אחת" },
+      { "word": "בעץ, בשאלה הפוכה", "act": "text", "id": "b4", "text": "בעץ, בשאלה הפוכה: קודם ההסתברות השלמה של המכנה" },
+      { "word": "ורק אז מחלקים", "act": "text", "id": "b5", "text": "ורק אז מחלקים", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא: ברנולי", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

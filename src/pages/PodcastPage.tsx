@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
-import { Captions as CaptionsIcon, CaptionsOff, Check, Headphones, Pause, Play, RotateCcw, RotateCw } from 'lucide-react';
+import { Captions as CaptionsIcon, CaptionsOff, Check, Headphones, Pause, Play, Presentation, RotateCcw, RotateCw, UsersRound } from 'lucide-react';
 import { Button, Card, EmptyState, Notice, PageHeader, Segmented } from '../components/ui';
+import { Board } from '../podcast/Board';
 import { CaptionsView } from '../podcast/CaptionsView';
+import { Hosts } from '../podcast/hosts/Hosts';
 import { episodeAssetUrl, episodeNotes, episodesIndexUrl, formatClock, formatMinutes, formatTotal, groupEpisodes, type Episode, type EpisodeGroup } from '../podcast/catalog';
 import { SKIP_SECONDS, usePlayer, type Player } from '../podcast/player';
-import { PLAYBACK_RATES, setCaptionsEnabled, setPlaybackRate, usePodcastState, type EpisodeProgress, type PlaybackRate } from '../podcast/storage';
+import { PLAYBACK_RATES, setCaptionsEnabled, setHostsEnabled, setPlaybackRate, setVisualsEnabled, usePodcastState, type EpisodeProgress, type PlaybackRate } from '../podcast/storage';
+import { hasVisuals } from '../podcast/visuals';
 import '../podcast/podcast.css';
 
 type Catalog = { status: 'loading' } | { status: 'error' } | { status: 'ready'; groups: EpisodeGroup[] };
@@ -42,6 +45,11 @@ function EpisodeRow({
   expanded,
   captionsOn,
   onToggleCaptions,
+  visualsOn,
+  onToggleVisuals,
+  hostsOn,
+  onToggleHosts,
+  chapterTitle,
   rowRef,
 }: {
   episode: Episode;
@@ -50,6 +58,11 @@ function EpisodeRow({
   expanded: boolean;
   captionsOn: boolean;
   onToggleCaptions: () => void;
+  visualsOn: boolean;
+  onToggleVisuals: () => void;
+  hostsOn: boolean;
+  onToggleHosts: () => void;
+  chapterTitle: string;
   rowRef?: (node: HTMLLIElement | null) => void;
 }) {
   const isCurrent = player.episode?.id === episode.id;
@@ -58,6 +71,13 @@ function EpisodeRow({
   const percent = isCurrent && duration ? Math.round((player.time / duration) * 100) : progressPercent(progress, duration);
   const remaining = duration && progress && !progress.done && progress.position > 0 ? duration - progress.position : null;
   const max = Math.max(1, Math.floor(duration ?? 0));
+  const withBoard = hasVisuals(episode.slug);
+  const boardShown = withBoard && visualsOn;
+  const captionsUrl = episode.captions ? episodeAssetUrl(episode.captions) : undefined;
+  // The hosts need the captions to know who is speaking.
+  const withHosts = Boolean(captionsUrl);
+  const hostsShown = withHosts && hostsOn;
+  const sideShown = hostsShown || captionsOn;
 
   return (
     <li ref={rowRef} id={episode.slug} className="pod-item scroll-mt-24" data-active={expanded ? 'true' : undefined}>
@@ -110,12 +130,32 @@ function EpisodeRow({
                   <RotateCw size={26} strokeWidth={1.75} aria-hidden="true" />
                   <small aria-hidden="true">{SKIP_SECONDS}</small>
                 </button>
-                <button type="button" className="pod-ctl pod-ctl-right" aria-pressed={captionsOn} onClick={onToggleCaptions} aria-label={captionsOn ? 'הסתרת כתוביות' : 'הצגת כתוביות'} title={captionsOn ? 'הסתרת כתוביות' : 'הצגת כתוביות'}>
+                {withHosts && (
+                  <button type="button" className="pod-ctl pod-ctl-right" aria-pressed={hostsOn} onClick={onToggleHosts} aria-label={hostsOn ? 'הסתרת יעל ועומר' : 'הצגת יעל ועומר'} title={hostsOn ? 'הסתרת יעל ועומר' : 'הצגת יעל ועומר: שתי דמויות שמדברות עם הקול'}>
+                    <UsersRound size={22} aria-hidden="true" />
+                  </button>
+                )}
+                {withBoard && (
+                  <button type="button" className={`pod-ctl ${withHosts ? 'pod-ctl-toggle' : 'pod-ctl-right'}`} aria-pressed={visualsOn} onClick={onToggleVisuals} aria-label={visualsOn ? 'הסתרת הלוח' : 'הצגת הלוח'} title={visualsOn ? 'הסתרת הלוח' : 'הצגת הלוח: המחשה של הפרק'}>
+                    <Presentation size={22} aria-hidden="true" />
+                  </button>
+                )}
+                <button type="button" className={`pod-ctl ${withBoard || withHosts ? 'pod-ctl-toggle' : 'pod-ctl-right'}`} aria-pressed={captionsOn} onClick={onToggleCaptions} aria-label={captionsOn ? 'הסתרת כתוביות' : 'הצגת כתוביות'} title={captionsOn ? 'הסתרת כתוביות' : 'הצגת כתוביות'}>
                   {captionsOn ? <CaptionsIcon size={22} aria-hidden="true" /> : <CaptionsOff size={22} aria-hidden="true" />}
                 </button>
               </div>
               {player.error && <Notice tone="red">{player.error}</Notice>}
-              {captionsOn && <CaptionsView url={episode.captions ? episodeAssetUrl(episode.captions) : undefined} time={player.time} onSeek={player.seek} />}
+              {(boardShown || sideShown) && (
+                <div className="pod-stage" data-both={boardShown && sideShown ? 'true' : undefined}>
+                  {boardShown && <Board episode={episode} chapterTitle={chapterTitle} captionsUrl={captionsUrl} time={player.time} playing={playing} readTime={player.readTime} onSeek={player.seek} />}
+                  {sideShown && (
+                    <div className="pod-side" data-captions={captionsOn ? 'true' : undefined}>
+                      {hostsShown && <Hosts captionsUrl={captionsUrl} time={player.time} playing={playing} readTime={player.readTime} />}
+                      {captionsOn && <CaptionsView url={captionsUrl} time={player.time} onSeek={player.seek} />}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -282,6 +322,11 @@ export function PodcastPage() {
                           expanded={expandedId === episode.id}
                           captionsOn={prefs.captions}
                           onToggleCaptions={() => setCaptionsEnabled(!prefs.captions)}
+                          visualsOn={prefs.visuals}
+                          onToggleVisuals={() => setVisualsEnabled(!prefs.visuals)}
+                          hostsOn={prefs.hosts}
+                          onToggleHosts={() => setHostsEnabled(!prefs.hosts)}
+                          chapterTitle={group.title}
                           rowRef={player.episode?.id === episode.id ? watchRow : undefined}
                         />
                       ))}

@@ -1,0 +1,166 @@
+{
+  "id": "10a-2",
+  "subchapter": "10א",
+  "title": "הלוגריתם: הגדרה, חוקים ומשוואות",
+  "sections": ["הגדרת הלוגריתם", "חוקי לוגריתמים ומעבר בסיס", "משוואות מעריכיות", "משוואות לוגריתמיות: תחום הגדרה קודם"],
+  "beats": [
+    { "line": "טוב, עכשיו הלוגריתם", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "הלוגריתם", "sub": "חוקי חזקות ולוגריתמים" }
+    ]},
+    { "line": "לוגריתם הוא שאלה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "לוגריתם = שאלה: באיזו חזקה?", "role": "accent" },
+      { "word": "באיזו חזקה", "act": "tex", "id": "def", "tex": "\\log_a x = y \\iff a^y = x", "role": "data", "big": true },
+      { "word": "לוג בבסיס 2 של 8", "act": "scene", "id": "r", "scene": "logRuler", "props": { "base": 2, "n": 4 } },
+      { "word": "לוג בבסיס 2 של 8", "act": "tex", "id": "l1", "tex": "\\log_2 8 = 3", "role": "result" },
+      { "word": "כי 2 בחזקת 3", "act": "step", "id": "r", "step": "hops", "args": { "count": 3 } },
+      { "word": "כי 2 בחזקת 3", "act": "step", "id": "r", "step": "result", "args": { "tex": "2^3 = 8" } },
+      { "word": "לוג בבסיס 10 של 1000", "act": "step", "id": "r", "step": "rescale", "args": { "base": 10, "n": 3 } },
+      { "word": "לוג בבסיס 10 של 1000", "act": "tex", "id": "l2", "tex": "\\log_{10} 1000 = 3", "role": "result" },
+      { "word": "שווה 3", "act": "step", "id": "r", "step": "hops", "args": { "count": 3 } },
+      { "word": "שווה 3", "act": "step", "id": "r", "step": "result", "args": { "tex": "10^3 = 1000" } },
+      { "word": "log בלי בסיס", "act": "tex", "id": "l3", "tex": "\\log x = \\log_{10} x", "role": "muted" },
+      { "word": "ו-ln x הוא", "act": "clear" },
+      { "word": "ו-ln x הוא", "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [-2.6, 6.4], "y": [-2.3, 4.6], "xt": [3, 4, 5, 6], "yt": [1, 2, 3, 4] } },
+      { "word": "ו-ln x הוא", "act": "step", "id": "g", "step": "curve", "args": { "fn": "exp", "role": "data", "label": "e^x", "at": 1.4, "dx": -34, "dy": -4 } },
+      { "word": "ln x שווה y", "act": "tex", "id": "d", "tex": "\\ln x = y \\iff e^y = x", "role": "data" },
+      { "word": "זאת הפונקציה ההפוכה", "act": "text", "id": "inv", "text": "$\\ln x$: ההפוכה של $e^x$", "role": "muted" },
+      { "word": "זאת הפונקציה ההפוכה", "act": "step", "id": "g", "step": "mirror" },
+      { "word": "זאת הפונקציה ההפוכה", "act": "step", "id": "g", "step": "curve", "args": { "fn": "ln", "role": "result", "label": "\\ln x", "at": 5.6, "dx": 0, "dy": -28 } }
+    ]},
+    { "line": "אפס, כי e בחזקת אפס", "do": [
+      { "act": "tex", "id": "v1", "tex": "[[\\ln 1 = 0]],\\qquad [[\\ln e = 1]]", "role": "result" },
+      { "act": "part", "id": "v1", "n": 1 },
+      { "act": "step", "id": "g", "step": "point", "args": { "x": 1, "y": 0, "label": "(1,0)", "dx": 34, "dy": 26 } },
+      { "word": "ו-ln של e שווה 1", "act": "part", "id": "v1", "n": 2 },
+      { "word": "ו-ln של e שווה 1", "act": "step", "id": "g", "step": "point", "args": { "x": 2.718, "y": 1, "label": "(e,1)", "dx": 16, "dy": 28 } },
+      { "word": "e בחזקת ln x שווה x", "act": "tex", "id": "v2", "tex": "[[e^{\\ln x} = x]],\\qquad [[\\ln(e^x) = x]]", "role": "data" },
+      { "word": "e בחזקת ln x שווה x", "act": "part", "id": "v2", "n": 1 },
+      { "word": "ו-ln של e בחזקת x", "act": "part", "id": "v2", "n": 2 },
+      { "word": "ln מוגדר רק", "act": "text", "id": "dom", "text": "$\\ln x$ מוגדר רק ל-$x > 0$", "role": "accent" },
+      { "word": "ln מוגדר רק", "act": "step", "id": "g", "step": "forbid", "args": { "from": -2.6, "to": 0, "text": "אין $\\ln$" } },
+      { "word": "שלילי בין 0 ל-1", "act": "step", "id": "g", "step": "fill", "args": { "fn": "ln", "from": 0.001, "to": 1, "role": "error" } },
+      { "word": "וחיובי אחרי 1", "act": "step", "id": "g", "step": "fill", "args": { "fn": "ln", "from": 1, "to": 6.4, "role": "accent" } },
+      { "word": "אסימפטוטה אנכית", "act": "step", "id": "g", "step": "vline", "args": { "v": 0, "role": "accent", "label": "x = 0", "dx": -86, "dy": 300 } }
+    ]},
+
+    { "line": "שלושה חוקים, תקפים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r", "scene": "logRuler", "props": { "base": 2, "n": 4 } },
+      { "word": "תקפים בכל בסיס", "act": "text", "id": "h", "text": "שלושה חוקים, בכל בסיס", "role": "muted" },
+      { "word": "לוג של מכפלה", "act": "tex", "id": "r1", "tex": "\\ln(xy) = \\ln x + \\ln y", "role": "data" },
+      { "word": "לוג של מכפלה", "act": "step", "id": "r", "step": "measure", "args": { "from": 1, "to": 2, "label": "\\ln 2" } },
+      { "word": "לוג של מכפלה", "act": "step", "id": "r", "step": "measure", "args": { "from": 2, "to": 8, "label": "\\ln 4", "delay": 0.8 } },
+      { "word": "סכום הלוגים", "act": "step", "id": "r", "step": "measure", "args": { "from": 1, "to": 8, "row": 1, "label": "\\ln 8 = \\ln 2 + \\ln 4", "role": "result" } },
+      { "word": "לוג של מנה", "act": "tex", "id": "r2", "tex": "\\ln\\dfrac{x}{y} = \\ln x - \\ln y", "role": "data" },
+      { "word": "ולוג של חזקה", "act": "tex", "id": "r3", "tex": "\\ln(x^r) = r\\ln x", "role": "data" },
+      { "word": "למשל ln 8", "act": "step", "id": "r", "step": "hops", "args": { "count": 3, "label": "\\ln 2" } },
+      { "word": "3 כפול ln 2", "act": "tex", "id": "r4", "tex": "\\ln 8 = \\ln 2^3 = 3\\ln 2", "role": "result" }
+    ]},
+    { "line": "ו-log 50 ועוד log 2?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r", "scene": "logRuler", "props": { "base": 10, "n": 2 } },
+      { "word": "log 50", "act": "solve", "id": "s", "tex": "\\log 50 + \\log 2", "role": "data" },
+      { "word": "log 50", "act": "step", "id": "r", "step": "value", "args": { "v": 50, "label": "50", "role": "data" } },
+      { "word": "log 50", "act": "step", "id": "r", "step": "measure", "args": { "from": 1, "to": 50, "label": "\\log 50" } },
+      { "word": "ועוד log 2", "act": "step", "id": "r", "step": "measure", "args": { "from": 50, "to": 100, "label": "\\log 2", "role": "accent" } }
+    ]},
+    { "line": "סכום לוגים הוא לוג המכפלה", "do": [
+      { "word": "לוג המכפלה", "act": "step", "id": "r", "step": "measure", "args": { "from": 1, "to": 100, "row": 1, "label": "\\log 100 = 2", "role": "result" } },
+      { "word": "log 100", "act": "solve", "id": "s", "tex": "= \\log(50 \\cdot 2) = \\log 100 = 2", "role": "result" },
+      { "word": "ועכשיו מעבר בסיס", "act": "clear" },
+      { "word": "ועכשיו מעבר בסיס", "act": "scene", "id": "c", "scene": "logRuler", "props": { "base": 2, "n": 4 } },
+      { "word": "לוג בבסיס a של x", "act": "tex", "id": "cb", "tex": "\\log_a x = \\dfrac{[[\\ln x]]}{[[\\ln a]]}", "role": "data", "big": true },
+      { "word": "ln x חלקי", "act": "part", "id": "cb", "n": 1 },
+      { "word": "ln a", "act": "part", "id": "cb", "n": 2 },
+      { "word": "לוג בבסיס 2 של 10", "act": "solve", "id": "e", "tex": "\\log_2 10 = \\dfrac{\\ln 10}{\\ln 2}" },
+      { "word": "בערך 2.303", "act": "solve", "id": "e", "tex": "\\approx \\dfrac{2.303}{0.693} \\approx 3.32", "role": "result" },
+      { "word": "10 נמצא בין", "act": "step", "id": "c", "step": "value", "args": { "v": 10, "label": "10" } },
+      { "word": "בין 2 בחזקת 3", "act": "step", "id": "c", "step": "hops", "args": { "count": 3 } },
+      { "word": "ל-2 בחזקת 4", "act": "step", "id": "c", "step": "result", "args": { "tex": "2^3 < 10 < 2^4" } },
+      { "word": "במחשבון יש רק ln", "act": "text", "id": "calc", "text": "במחשבון מספיק $\\ln$", "role": "muted" }
+    ]},
+
+    { "line": "נעבור למשוואות", "do": [
+      { "act": "clear" },
+      { "word": "2 בחזקת x ועוד 1", "act": "solve", "id": "a", "tex": "2^{x+1} = 8", "role": "data" }
+    ]},
+    { "line": "דרך ראשונה, בסיסים שווים", "do": [
+      { "act": "text", "id": "w1", "text": "1. בסיסים שווים", "role": "muted" },
+      { "word": "8 הוא 2 בחזקת 3", "act": "solve", "id": "a", "tex": "2^{x+1} = 2^3" },
+      { "word": "x ועוד 1 שווה 3", "act": "solve", "id": "a", "tex": "x + 1 = 3" },
+      { "word": "ו-x שווה 2", "act": "solve", "id": "a", "tex": "x = 2", "role": "result" },
+      { "word": "חד-חד-ערכית", "act": "text", "id": "why", "text": "מותר: $a^x$ חד-חד-ערכית", "role": "accent" }
+    ]},
+    { "line": "ואם אי אפשר להגיע לאותו בסיס", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [-0.6, 2.4], "y": [-3, 31], "xt": [1], "yt": [10, 20, 25], "left": 72, "yo": 26 } },
+      { "word": "5 בחזקת x שווה 20", "act": "solve", "id": "b", "tex": "5^x = 20", "role": "data" },
+      { "word": "5 בחזקת x שווה 20", "act": "step", "id": "g", "step": "curve", "args": { "fn": "pow5", "label": "5^x", "at": 2.05, "dx": -34, "dy": -6 } },
+      { "word": "שווה 20", "act": "step", "id": "g", "step": "hline", "args": { "v": 20, "role": "data" } },
+      { "end": true, "act": "try", "hint": "מפעילים $\\ln$ על שני הצדדים" }
+    ]},
+    { "line": "אז דרך שנייה", "do": [
+      { "act": "text", "id": "w2", "text": "2. לוגריתם על שני הצדדים", "role": "muted" },
+      { "word": "ln של 5 בחזקת x", "act": "solve", "id": "b", "tex": "\\ln 5^x = \\ln 20" },
+      { "word": "הוא x כפול ln 5", "act": "solve", "id": "b", "tex": "x\\ln 5 = \\ln 20" },
+      { "word": "x שווה ln 20", "act": "solve", "id": "b", "tex": "x = \\dfrac{\\ln 20}{\\ln 5} \\approx 1.86", "role": "result" },
+      { "word": "בערך 1.86", "act": "step", "id": "g", "step": "drop", "args": { "fn": "pow5", "x": 1.86, "label": "1.86" } },
+      { "word": "5 בריבוע זה 25", "act": "step", "id": "g", "step": "point", "args": { "x": 2, "y": 25, "role": "accent" } },
+      { "word": "5 בריבוע זה 25", "act": "text", "id": "chk", "text": "בדיקה: $5^2 = 25 > 20$", "role": "accent" }
+    ]},
+    { "line": "ודרך שלישית, שחוזרת", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "expPlot", "props": { "x": [-2, 4.6], "y": [-1.2, 7], "xn": "t", "xt": [1, 4], "yt": [2, 4, 6] } },
+      { "word": "e בחזקת 2x פחות 5", "act": "solve", "id": "c", "tex": "e^{2x} - 5e^x + 6 = 0", "role": "data" },
+      { "word": "מציבים t", "act": "solve", "id": "c", "tex": "t = e^x,\\qquad e^{2x} = t^2" },
+      { "word": "מקבלים t בריבוע", "act": "solve", "id": "c", "tex": "t^2 - 5t + 6 = 0" },
+      { "word": "מקבלים t בריבוע", "act": "step", "id": "t", "step": "curve", "args": { "fn": "tquad", "label": "t^2 - 5t + 6", "at": 4.2, "dx": -96, "dy": -8 } },
+      { "word": "t שווה 2 או", "act": "solve", "id": "c", "tex": "t = 2,\\qquad t = 3", "role": "result" },
+      { "word": "t שווה 2 או", "act": "step", "id": "t", "step": "point", "args": { "x": 2, "y": 0, "label": "2", "dy": 30 } },
+      { "word": "t שווה 3", "act": "step", "id": "t", "step": "point", "args": { "x": 3, "y": 0, "label": "3", "dy": 30 } }
+    ]},
+    { "line": "וחוזרים ל-x", "do": [
+      { "word": "x שווה ln 2", "act": "solve", "id": "c", "tex": "x = \\ln 2,\\qquad x = \\ln 3", "role": "result" }
+    ]},
+    { "line": "ואם היינו מקבלים t שווה מינוס 1", "do": [
+      { "word": "t שווה מינוס 1", "act": "step", "id": "t", "step": "point", "args": { "x": -1, "y": 0, "label": "-1", "dy": 30, "role": "error" } },
+      { "word": "היינו פוסלים", "act": "step", "id": "t", "step": "forbid", "args": { "from": -2, "to": 0, "role": "error", "text": "פסול" } },
+      { "word": "חיובי תמיד", "act": "text", "id": "pos", "text": "$t = e^x > 0$: פוסלים $t \\leq 0$", "role": "accent" }
+    ]},
+
+    { "line": "ומשוואות לוגריתמיות?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "משוואות לוגריתמיות" }
+    ]},
+    { "line": "כאן יש כלל ברזל", "do": [
+      { "word": "תחום הגדרה קודם", "act": "text", "id": "rule", "text": "תחום הגדרה קודם", "role": "accent" },
+      { "word": "הגדרה קודם. לפני", "act": "mark", "id": "rule", "role": "result" },
+      { "word": "דורשים שכל ארגומנט", "act": "text", "id": "arg", "text": "כל ארגומנט של $\\ln$ חייב להיות חיובי" }
+    ]},
+    { "line": "דוגמה: ln x ועוד ln של x פחות 2", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "d", "scene": "lnDomain", "props": { "from": -2, "to": 5, "ticks": [-1, 0, 1, 2, 3, 4] } },
+      { "act": "solve", "id": "s", "tex": "\\ln x + \\ln(x - 2) = \\ln 3", "role": "data" },
+      { "word": "תחום:", "act": "solve", "id": "s", "tex": "x > 0,\\;\\; x - 2 > 0 \\;\\Rightarrow\\; x > 2", "role": "accent" },
+      { "word": "אז x גדול מ-2", "act": "step", "id": "d", "step": "domain", "args": { "parts": [[2, null]] } },
+      { "word": "מאחדים", "act": "solve", "id": "s", "tex": "\\ln\\big(x(x - 2)\\big) = \\ln 3" },
+      { "word": "x בריבוע פחות 2x", "act": "solve", "id": "s", "tex": "x^2 - 2x = 3" },
+      { "word": "x שווה 3 או", "act": "solve", "id": "s", "tex": "x = 3,\\qquad x = -1" },
+      { "word": "x שווה 3 או", "act": "step", "id": "d", "step": "candidate", "args": { "values": [3, -1], "labels": ["3", "-1"] } }
+    ]},
+    { "line": "ומינוס 1 לא בתחום.", "do": [
+      { "word": "לא בתחום", "act": "step", "id": "d", "step": "judge" }
+    ]},
+    { "line": "נפסל. התשובה היחידה", "do": [
+      { "word": "התשובה היחידה", "act": "solve", "id": "s", "tex": "x = 3", "role": "result" },
+      { "word": "ועוד תבנית", "act": "clear" },
+      { "word": "ln של 2x פחות 1", "act": "solve", "id": "e", "tex": "\\ln(2x - 1) = 0", "role": "data" },
+      { "word": "אפס הוא ln 1", "act": "solve", "id": "e", "tex": "\\ln(2x - 1) = \\ln 1" },
+      { "word": "אז 2x פחות 1", "act": "solve", "id": "e", "tex": "2x - 1 = 1" },
+      { "word": "ו-x שווה 1", "act": "solve", "id": "e", "tex": "x = 1", "role": "result" },
+      { "word": "באופן כללי", "act": "tex", "id": "gen", "tex": "\\ln A = c \\iff A = e^c", "role": "data", "big": true }
+    ]}
+  ]
+}

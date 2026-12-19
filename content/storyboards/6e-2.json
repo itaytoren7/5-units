@@ -1,0 +1,130 @@
+{
+  "id": "6e-2",
+  "subchapter": "6ה",
+  "title": "מרחק, מלבן מתחת לפרבולה ופחית",
+  "sections": ["דוגמה 3: הנקודה הקרובה ביותר", "דוגמה 4: מלבן מתחת לפרבולה", "דוגמה 5: פחית שימורים", "טיפים לבניית הפונקציה", "טעויות נפוצות", "סיכום", "דף נוסחאות – 6ה"],
+  "beats": [
+    { "line": "איזו נקודה על הגרף של שורש x", "do": [
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.5, 6.2], "y": [-0.9, 3] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "sqrt(x)", "from": 0, "label": "y = \\sqrt{x}", "at": [5.2, 2.75] } },
+      { "word": "לנקודה 3, 0", "act": "step", "id": "g", "step": "point", "args": { "x": 3, "y": 0, "role": "data", "label": "(3,\\, 0)", "dy": 28 } },
+      { "end": true, "act": "try", "hint": "נקודה על הגרף: $(x,\\; \\sqrt{x})$" }
+    ]},
+    { "line": "המרחק הוא שורש של x פחות 3", "do": [
+      { "act": "solve", "id": "s", "tex": "d = \\sqrt{(x - 3)^2 + (\\sqrt{x})^2}" },
+      { "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": 0.15, "to": 5.6, "dur": 3.2, "tangent": false, "color": false, "link": [3, 0] } }
+    ]},
+    { "line": "וכאן הטריק החשוב", "do": [
+      { "word": "מקטינים את המרחק בריבוע", "act": "text", "id": "trick", "text": "הטריק: מקטינים את $d^2$ במקום את $d$", "role": "accent" },
+      { "word": "המרחק בריבוע הוא", "act": "solve", "id": "s", "tex": "d^2 = (x - 3)^2 + x" },
+      { "word": "כלומר x בריבוע", "act": "solve", "id": "s", "tex": "= x^2 - 5x + 9" },
+      { "word": "הנגזרת 2x פחות 5", "act": "solve", "id": "s", "tex": "(d^2)' = 2x - 5 = 0 \\;\\Rightarrow\\; x = 2.5" },
+      { "word": "מתאפסת ב-2.5", "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": 5.6, "to": 2.5, "dur": 2, "tangent": false, "color": false, "link": [3, 0] } }
+    ]},
+    { "line": "והנקודה היא 2.5", "do": [
+      { "act": "solve", "id": "s", "tex": "(2.5,\\; \\sqrt{2.5}) \\approx (2.5,\\; 1.58)", "role": "result" },
+      { "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": 2.5, "label": "(2.5,\\, 1.58)", "dx": -50, "dy": -26 } }
+    ]},
+    { "line": "כן, והמרחק עצמו", "do": [
+      { "act": "solve", "id": "s", "tex": "d = \\sqrt{2.75} \\approx 1.66", "role": "result" },
+      { "act": "step", "id": "g", "step": "label", "args": { "tex": "d \\approx 1.66", "at": [3.75, 0.95], "role": "result", "size": 24 } }
+    ]},
+
+    { "line": "מלבן שצלע אחת שלו על ציר x", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-4, 4], "y": [-1.6, 13.6], "yTicks": [12] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "12 - x^2", "label": "y = 12 - x^2", "at": [3.0, 8.5] } },
+      { "act": "text", "id": "q", "text": "מלבן מתחת ל-$y = 12 - x^2$: שטח מקסימלי?", "role": "data" },
+      { "word": "המלבן סימטרי", "act": "step", "id": "g", "step": "sweepRect", "args": { "name": "r", "on": "f", "from": 0.4, "to": 1.3, "dur": 4 } }
+    ]},
+    { "line": "אם הקודקוד הימני הוא ב-x", "do": [
+      { "act": "step", "id": "g", "step": "point", "args": { "name": "p", "on": "f", "x": 1.3, "label": "(x,\\, 12 - x^2)", "dx": 70, "dy": -14 } },
+      { "word": "הרוחב הוא 2x", "act": "step", "id": "g", "step": "label", "args": { "name": "w", "tex": "2x", "at": [0, -0.9], "role": "result", "size": 28 } },
+      { "word": "והגובה 12 פחות", "act": "step", "id": "g", "step": "label", "args": { "name": "h", "tex": "12 - x^2", "at": [-2.3, 5.4], "role": "result", "size": 26 } },
+      { "word": "השטח", "act": "solve", "id": "s", "tex": "S(x) = 2x\\,(12 - x^2) = 24x - 2x^3" }
+    ]},
+    { "line": "הנגזרת 24 פחות 6x בריבוע", "do": [
+      { "act": "solve", "id": "s", "tex": "S'(x) = 24 - 6x^2 = 0 \\;\\Rightarrow\\; x = 2" },
+      { "word": "מתאפסת ב-x שווה 2", "act": "step", "id": "g", "step": "hide", "args": { "names": ["r", "p", "w", "h"] } },
+      { "word": "מתאפסת ב-x שווה 2", "act": "step", "id": "g", "step": "poly", "args": { "pts": [[-2, 0], [2, 0], [2, 8], [-2, 8]], "role": "result", "fill": 0.25 } },
+      { "word": "המלבן הוא 4 על 8", "act": "step", "id": "g", "step": "label", "args": { "tex": "4", "at": [0, -0.9], "role": "result", "size": 30 } },
+      { "word": "המלבן הוא 4 על 8", "act": "step", "id": "g", "step": "label", "args": { "tex": "8", "at": [-2.55, 4], "role": "result", "size": 30 } },
+      { "word": "והשטח 32", "act": "solve", "id": "s", "tex": "4 \\times 8:\\;\\; S = 32", "role": "result" }
+    ]},
+
+    { "line": "פחית בצורת גליל סגור", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c", "scene": "calcPlot", "props": { "x": [-4, 4], "y": [-1.2, 5.1], "axes": false } },
+      { "word": "גליל סגור", "act": "step", "id": "c", "step": "poly", "args": { "pts": [[-2, 0], [2, 0], [2, 4], [-2, 4]], "role": "data", "fill": 0.08 } },
+      { "word": "גליל סגור", "act": "step", "id": "c", "step": "ellipse", "args": { "c": [0, 0], "rx": 2, "ry": 0.5, "from": 0, "to": "pi", "role": "muted", "dashed": true } },
+      { "word": "גליל סגור", "act": "step", "id": "c", "step": "ellipse", "args": { "c": [0, 0], "rx": 2, "ry": 0.5, "from": "pi", "to": "2pi", "role": "data" } },
+      { "word": "גליל סגור", "act": "step", "id": "c", "step": "ellipse", "args": { "c": [0, 4], "rx": 2, "ry": 0.5, "role": "data", "fill": 0.1, "delay": 0.3 } },
+      { "word": "נפח 16 פאי", "act": "text", "id": "q", "text": "גליל סגור, $V = 16\\pi$: מינימום פח", "role": "data" },
+      { "end": true, "act": "try", "hint": "שני משתנים $r$, $h$: הנפח נותן את $h$ לפי $r$" }
+    ]},
+    { "line": "שני משתנים, רדיוס r", "do": [
+      { "word": "רדיוס r", "act": "step", "id": "c", "step": "segment", "args": { "a": [0, 4], "b": [2, 4], "role": "result", "width": 3, "label": "r", "at": [1, 4.35] } },
+      { "word": "וגובה h", "act": "step", "id": "c", "step": "segment", "args": { "a": [2.6, 0], "b": [2.6, 4], "role": "result", "width": 2.4, "label": "h", "at": [3.0, 2] } },
+      { "word": "הנפח", "act": "solve", "id": "s", "tex": "\\pi r^2 h = 16\\pi \\;\\Rightarrow\\; h = \\dfrac{16}{r^2}" }
+    ]},
+    { "line": "ושטח הפנים: שני עיגולים", "do": [
+      { "word": "שני עיגולים", "act": "step", "id": "c", "step": "ellipse", "args": { "c": [0, 4], "rx": 2, "ry": 0.5, "role": "accent", "fill": 0.35 } },
+      { "word": "שני עיגולים", "act": "step", "id": "c", "step": "ellipse", "args": { "c": [0, 0], "rx": 2, "ry": 0.5, "role": "accent", "fill": 0.35, "delay": 0.2 } },
+      { "word": "והמעטפת", "act": "step", "id": "c", "step": "poly", "args": { "pts": [[-2, 0], [2, 0], [2, 4], [-2, 4]], "role": "data", "fill": 0.22 } },
+      { "word": "והמעטפת", "act": "solve", "id": "s", "tex": "S = 2\\pi r^2 + 2\\pi r h" },
+      { "word": "מציבים את h", "act": "solve", "id": "s", "tex": "S(r) = 2\\pi r^2 + \\dfrac{32\\pi}{r}" },
+      { "word": "הנגזרת: 4 פאי", "act": "solve", "id": "s", "tex": "S'(r) = 4\\pi r - \\dfrac{32\\pi}{r^2} = 0" },
+      { "word": "r בשלישית שווה 8", "act": "solve", "id": "s", "tex": "r^3 = 8 \\;\\Rightarrow\\; r = 2,\\;\\; h = 4", "role": "result" },
+      { "word": "24 פאי", "act": "step", "id": "c", "step": "label", "args": { "tex": "S = 24\\pi", "at": [-3.05, 2], "role": "result", "size": 30 } }
+    ]},
+    { "line": "הגובה שווה לקוטר", "do": [
+      { "act": "step", "id": "c", "step": "segment", "args": { "a": [-2, 4], "b": [2, 4], "role": "accent", "width": 4, "label": "2r = 4", "at": [0, 4.85] } },
+      { "act": "step", "id": "c", "step": "label", "args": { "tex": "h = 4", "at": [3.3, 1.2], "role": "accent", "size": 24 } }
+    ]},
+    { "line": "בדיוק, וזה לא מקרי", "do": [
+      { "word": "הצורה החסכונית", "act": "step", "id": "c", "step": "label", "args": { "text": "הגובה = הקוטר", "at": [0, -0.85], "role": "accent", "size": 26 } }
+    ]},
+
+    { "line": "מה עושים כשלא מצליחים לבנות", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טיפים לבניית הפונקציה" }
+    ]},
+    { "line": "שלושה טיפים. אחד", "do": [
+      { "word": "אחד", "act": "text", "id": "t1", "text": "1. מציבים מספר אמיתי, ואז חוזרים עם $x$", "role": "data" },
+      { "word": "למשל 5", "act": "solve", "id": "e", "tex": "x = 5:\\;\\; S = 5\\,(40 - 2\\cdot 5) = 150", "role": "muted" },
+      { "word": "לאותם צעדים עם x", "act": "solve", "id": "e", "tex": "S(x) = x\\,(40 - 2x)", "role": "result" },
+      { "word": "שתיים", "act": "text", "id": "t2", "text": "2. נקודה על גרף: $(x,\\; f(x))$", "role": "data" },
+      { "word": "שלוש", "act": "text", "id": "t3", "text": "3. מרחק: מקטינים את $d^2$", "role": "data" }
+    ]},
+
+    { "line": "אחת: לשכוח תחום, ולקבל פתרון", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "x = 6:\\;\\; V = 0" },
+      { "word": "לא אפשרי במציאות", "act": "cross", "id": "e1" },
+      { "word": "כמו x שווה 6", "act": "fix", "id": "e1", "tex": "0 < x < 6" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "S'(10) = 0" },
+      { "word": "לא לוודא", "act": "cross", "id": "e2" },
+      { "word": "מקסימום ולא מינימום", "act": "fix", "id": "e2", "tex": "+ \\;\\to\\; -" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "x = 10" },
+      { "word": "לענות על x", "act": "cross", "id": "e3" },
+      { "word": "כששואלים על השטח", "act": "fix", "id": "e3", "tex": "S = 200" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "x = 7:\\;\\; 12 - 2x = -2" },
+      { "word": "שאורך חייב", "act": "cross", "id": "e4" },
+      { "word": "להיות חיובי", "act": "fix", "id": "e4", "tex": "12 - 2x > 0" }
+    ]},
+
+    { "line": "משתנה עם משמעות, פונקציית מטרה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "text", "id": "r1", "text": "משתנה עם משמעות   ·   פונקציית מטרה", "role": "data" },
+      { "word": "אילוץ", "act": "text", "id": "r2", "text": "אילוץ: משתנה אחד   ·   תחום", "role": "data" },
+      { "word": "נגזרת", "act": "text", "id": "r3", "text": "נגזרת   ·   אימות", "role": "data" },
+      { "word": "ותשובה למה שנשאל", "act": "text", "id": "r4", "text": "תשובה למה שנשאל", "role": "result" }
+    ]},
+    { "line": "ובתת-פרק האחרון של כל הסדרה", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "4a-1",
+  "subchapter": "4א",
+  "title": "ישרים, מישורים, היטל וזווית בין ישר למישור",
+  "sections": ["פתיחה", "ישרים ומישורים במרחב", "ישר מאונך למישור", "היטל", "זווית בין ישר למישור"],
+  "beats": [
+    { "line": "טריגונומטריה במרחב. הבעיה שלי", "do": [
+      { "act": "title", "text": "טריגונומטריה במרחב", "sub": "פרק 4" },
+      { "word": "הבעיה שלי", "act": "title", "text": "יסודות המרחב – ישרים, מישורים וזוויות", "sub": "תת-פרק 4א" },
+      { "word": "על הדף הכול שטוח", "act": "text", "id": "flat", "text": "על הדף הכול שטוח: מה באמת ניצב למה?", "role": "muted" }
+    ]},
+    { "line": "זו הבעיה של כולם", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "box3d", "props": { "side": true } },
+      { "word": "כל שאלה במרחב", "act": "text", "id": "key", "text": "כל שאלה במרחב מסתיימת במשולש שטוח", "role": "accent" },
+      { "word": "מזהים את המשולש", "act": "text", "id": "s1", "text": "1. מזהים את המשולש הנכון" },
+      { "word": "מזהים את המשולש", "act": "step", "id": "b", "step": "poly", "args": { "pts": ["A", "C", "C'"] } },
+      { "word": "מזהים את המשולש", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C'", "role": "result", "delay": 0.3 } },
+      { "word": "מזהים את המשולש", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C", "role": "accent", "delay": 0.6 } },
+      { "word": "מוציאים אותו מהגוף", "act": "text", "id": "s2", "text": "2. מוציאים אותו ומשרטטים בצד" },
+      { "word": "מוציאים אותו מהגוף", "act": "step", "id": "b", "step": "flat", "args": { "pts": ["C'", "C", "A"], "right": "C" } },
+      { "word": "ופותרים", "act": "text", "id": "s3", "text": "3. פותרים, כמו בתת-פרק 3ד", "role": "muted" }
+    ]},
+
+    { "line": "מה שונה במרחב?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "מה שונה במרחב?", "role": "muted" },
+      { "act": "scene", "id": "b", "scene": "box3d", "props": { "labels": false } }
+    ]},
+    { "line": "במישור, שני ישרים", "do": [
+      { "act": "text", "id": "plane", "text": "במישור: נחתכים או מקבילים" },
+      { "word": "ישרים מצטלבים", "act": "text", "id": "skew", "text": "במרחב גם: ישרים מצטלבים", "role": "accent" },
+      { "word": "לא באותו מישור", "act": "text", "id": "why", "text": "לא נפגשים, לא מקבילים: לא באותו מישור", "role": "muted" },
+      { "word": "קצה עליון", "act": "step", "id": "b", "step": "seg", "args": { "from": "A'", "to": "B'", "role": "data" } },
+      { "word": "וקצה תחתון", "act": "step", "id": "b", "step": "seg", "args": { "from": "B", "to": "C", "role": "result" } }
+    ]},
+    { "line": "ושני מישורים או מקבילים", "do": [
+      { "act": "text", "id": "planes", "text": "שני מישורים: מקבילים, או נחתכים בישר" },
+      { "word": "הרצפה והתקרה", "act": "step", "id": "b", "step": "reset" },
+      { "word": "הרצפה והתקרה", "act": "step", "id": "b", "step": "faces", "args": { "pair": "ab", "role": "data" } },
+      { "word": "כמו קיר ורצפה", "act": "step", "id": "b", "step": "reset" },
+      { "word": "כמו קיר ורצפה", "act": "step", "id": "b", "step": "poly", "args": { "pts": ["A", "B", "C", "D"], "role": "data" } },
+      { "word": "כמו קיר ורצפה", "act": "step", "id": "b", "step": "poly", "args": { "pts": ["A", "B", "B'", "A'"], "role": "accent", "delay": 0.4 } },
+      { "word": "ישר החיתוך", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "B", "role": "result", "width": 5, "text": "ישר החיתוך", "pos": "s", "dist": 24 } },
+      { "word": "ישר החיתוך", "act": "text", "id": "line", "text": "ישר החיתוך: מרכזי בזווית בין מישורים", "role": "result" }
+    ]},
+
+    { "line": "מתי ישר מאונך למישור?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ישר מאונך למישור", "role": "muted" },
+      { "act": "scene", "id": "p", "scene": "poleFloor" }
+    ]},
+    { "line": "כשהוא מאונך לכל ישר", "do": [
+      { "act": "text", "id": "def", "text": "מאונך לכל ישר במישור שעובר דרך נקודת המפגש" },
+      { "word": "עמוד ישר", "act": "step", "id": "p", "step": "pole" },
+      { "word": "לכל קו שתצייר", "act": "step", "id": "p", "step": "rays" }
+    ]},
+    { "line": "מספיק להראות", "do": [
+      { "act": "step", "id": "p", "step": "two" },
+      { "act": "text", "id": "two", "text": "מספיק: מאונך לשני ישרים נחתכים", "role": "accent" },
+      { "word": "אם נתון ש-SO", "act": "text", "id": "given", "text": "נתון: $SO$ מאונך לבסיס", "role": "data" },
+      { "word": "לכל קו בבסיס", "act": "step", "id": "p", "step": "any" },
+      { "word": "לכל קו בבסיס", "act": "text", "id": "so", "text": "לכן $SO$ מאונך לכל ישר בבסיס דרך $O$", "role": "result" },
+      { "word": "כל פעם שמסמנים", "act": "text", "id": "why", "text": "זה הנימוק לכל זווית ישרה כזו", "role": "muted" }
+    ]},
+
+    { "line": "מה זה היטל?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "היטל", "role": "muted" },
+      { "act": "scene", "id": "s", "scene": "shadowPlane" }
+    ]},
+    { "line": "תדמיין שמש", "do": [
+      { "word": "שמש", "act": "step", "id": "s", "step": "sun" },
+      { "word": "ההיטל של נקודה", "act": "step", "id": "s", "step": "drop" },
+      { "word": "ההיטל של נקודה", "act": "text", "id": "pt", "text": "היטל של נקודה: הצל שלה, עקב האנך" },
+      { "word": "וההיטל של קטע", "act": "step", "id": "s", "step": "segment" },
+      { "word": "וההיטל של קטע", "act": "text", "id": "seg", "text": "היטל של קטע: מחברים את היטלי הקצוות" }
+    ]},
+    { "line": "בפועל, ברוב השאלות", "do": [
+      { "word": "קצה אחד", "act": "step", "id": "s", "step": "reset" },
+      { "word": "הקטע PA", "act": "step", "id": "s", "step": "point", "args": { "name": "P", "pos": "nw" } },
+      { "word": "הקטע PA", "act": "step", "id": "s", "step": "point", "args": { "name": "A", "pos": "se", "delay": 0.2 } },
+      { "word": "הקטע PA", "act": "step", "id": "s", "step": "seg", "args": { "from": "P", "to": "A", "role": "data", "delay": 0.3 } },
+      { "word": "הקטע PA", "act": "text", "id": "pa", "text": "קצה אחד על המישור: $A$" },
+      { "word": "מורידים אנך מ-P", "act": "step", "id": "s", "step": "seg", "args": { "from": "P", "to": "F", "role": "muted", "dashed": true, "width": 2.4 } },
+      { "word": "עם עקב F", "act": "step", "id": "s", "step": "point", "args": { "name": "F", "pos": "sw" } },
+      { "word": "עם עקב F", "act": "step", "id": "s", "step": "right", "args": { "at": "F", "a": "P", "b": "A" } },
+      { "word": "וההיטל של PA", "act": "step", "id": "s", "step": "seg", "args": { "from": "F", "to": "A", "role": "accent", "text": "היטל", "pos": "s" } },
+      { "word": "וההיטל של PA", "act": "text", "id": "fa", "text": "ההיטל של $PA$ הוא $FA$", "role": "accent" }
+    ]},
+
+    { "line": "ומה זו זווית בין ישר למישור?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "זווית בין ישר למישור", "role": "muted" },
+      { "act": "scene", "id": "s", "scene": "shadowPlane" },
+      { "act": "step", "id": "s", "step": "point", "args": { "name": "P", "pos": "nw" } },
+      { "act": "step", "id": "s", "step": "point", "args": { "name": "A", "pos": "se", "delay": 0.2 } },
+      { "act": "step", "id": "s", "step": "seg", "args": { "from": "P", "to": "A", "role": "data", "delay": 0.3 } },
+      { "word": "אינסוף קווים", "act": "step", "id": "s", "step": "def", "args": { "name": "X1", "at": [-2.2, -0.3, 0] } },
+      { "word": "אינסוף קווים", "act": "step", "id": "s", "step": "def", "args": { "name": "X2", "at": [0.9, 3.4, 0] } },
+      { "word": "אינסוף קווים", "act": "step", "id": "s", "step": "def", "args": { "name": "X3", "at": [4.4, 3.4, 0] } },
+      { "word": "אינסוף קווים", "act": "step", "id": "s", "step": "seg", "args": { "from": "A", "to": "X1", "role": "muted", "width": 2, "group": "many" } },
+      { "word": "אינסוף קווים", "act": "step", "id": "s", "step": "seg", "args": { "from": "A", "to": "X2", "role": "muted", "width": 2, "group": "many", "delay": 0.3 } },
+      { "word": "אינסוף קווים", "act": "step", "id": "s", "step": "seg", "args": { "from": "A", "to": "X3", "role": "muted", "width": 2, "group": "many", "delay": 0.6 } }
+    ]},
+    { "line": "שאלה מצוינת. ההגדרה היא", "do": [
+      { "word": "הזווית בין הישר לבין ההיטל", "act": "text", "id": "def", "text": "הזווית בין הישר להיטל שלו", "role": "accent" },
+      { "word": "הזווית בין הישר לבין ההיטל", "act": "step", "id": "s", "step": "dim", "args": { "only": "many" } },
+      { "word": "הזווית בין הישר לבין ההיטל", "act": "step", "id": "s", "step": "seg", "args": { "from": "P", "to": "F", "role": "muted", "dashed": true, "width": 2.4 } },
+      { "word": "הזווית בין הישר לבין ההיטל", "act": "step", "id": "s", "step": "seg", "args": { "from": "F", "to": "A", "role": "accent", "text": "היטל", "pos": "s", "delay": 0.4 } },
+      { "word": "ההיטל שלו", "act": "step", "id": "s", "step": "angle", "args": { "at": "A", "a": "P", "b": "F", "tex": "\\alpha" } },
+      { "word": "הקטנה ביותר", "act": "text", "id": "min", "text": "הקטנה מכל הזוויות עם קווי המישור", "role": "muted" },
+      { "word": "בין 0 ל-90", "act": "tex", "id": "range", "tex": "0^\\circ \\le \\alpha \\le 90^\\circ", "role": "data" }
+    ]},
+    { "line": "והמתכון: מנקודה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "המתכון", "role": "muted" },
+      { "act": "scene", "id": "s", "scene": "shadowPlane" },
+      { "act": "step", "id": "s", "step": "point", "args": { "name": "P", "pos": "nw" } },
+      { "act": "step", "id": "s", "step": "point", "args": { "name": "A", "pos": "se", "delay": 0.2 } },
+      { "act": "step", "id": "s", "step": "seg", "args": { "from": "P", "to": "A", "role": "data", "delay": 0.3 } },
+      { "word": "מורידים אנך", "act": "text", "id": "r1", "text": "1. מנקודה על הישר: אנך למישור" },
+      { "word": "מורידים אנך", "act": "step", "id": "s", "step": "seg", "args": { "from": "P", "to": "F", "role": "data" } },
+      { "word": "מורידים אנך", "act": "step", "id": "s", "step": "point", "args": { "name": "F", "pos": "sw", "delay": 0.5 } },
+      { "word": "מורידים אנך", "act": "step", "id": "s", "step": "right", "args": { "at": "F", "a": "P", "b": "A", "delay": 0.7 } },
+      { "word": "מחברים את עקב האנך", "act": "text", "id": "r2", "text": "2. מחברים את העקב לנקודת המפגש" },
+      { "word": "מחברים את עקב האנך", "act": "step", "id": "s", "step": "seg", "args": { "from": "F", "to": "A", "role": "accent" } },
+      { "word": "קיבלת משולש", "act": "text", "id": "r3", "text": "3. משולש ישר-זווית; הזווית בנקודת המפגש" },
+      { "word": "קיבלת משולש", "act": "step", "id": "s", "step": "poly", "args": { "pts": ["P", "F", "A"] } },
+      { "word": "נמצאת בנקודת המפגש", "act": "step", "id": "s", "step": "angle", "args": { "at": "A", "a": "P", "b": "F", "tex": "\\alpha" } }
+    ]},
+    { "line": "דוגמה?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "דוגמה", "role": "muted" },
+      { "act": "scene", "id": "s", "scene": "shadowPlane", "props": { "side": true } }
+    ]},
+    { "line": "נקודה P נמצאת בגובה 6", "do": [
+      { "word": "בגובה 6", "act": "step", "id": "s", "step": "drop", "args": { "h": "6" } },
+      { "word": "בגובה 6", "act": "solve", "id": "g", "tex": "PF = 6,\\quad PA = 10", "role": "data" },
+      { "word": "באורך 10", "act": "step", "id": "s", "step": "point", "args": { "name": "A", "pos": "se" } },
+      { "word": "באורך 10", "act": "step", "id": "s", "step": "seg", "args": { "from": "P", "to": "A", "role": "data", "tex": "10", "pos": "ne", "delay": 0.2 } },
+      { "word": "באורך 10", "act": "text", "id": "ask", "text": "מה הזווית בין $PA$ למישור?" },
+      { "word": "המשולש הוא P", "act": "try", "hint": "במשולש $PFA$ הזווית הישרה ב-$F$: $\\sin\\alpha = \\dfrac{PF}{PA}$" },
+      { "word": "עקב האנך F", "act": "step", "id": "s", "step": "poly", "args": { "pts": ["P", "F", "A"] } },
+      { "word": "סינוס הזווית ב-A", "act": "step", "id": "s", "step": "angle", "args": { "at": "A", "a": "P", "b": "F", "tex": "\\alpha" } },
+      { "word": "סינוס הזווית ב-A", "act": "step", "id": "s", "step": "flat", "args": { "pts": ["P", "F", "A"], "right": "F", "sides": { "PF": "6", "PA": "10" }, "angle": { "at": "A", "tex": "\\alpha" } } },
+      { "word": "6 חלקי 10", "act": "solve", "id": "g", "tex": "\\sin\\alpha = \\dfrac{6}{10} = 0.6" },
+      { "word": "בערך 36.9", "act": "solve", "id": "g", "tex": "\\alpha \\approx 36.9^\\circ", "role": "result" },
+      { "word": "ההיטל FA שווה 8", "act": "step", "id": "s", "step": "seg", "args": { "from": "F", "to": "A", "role": "accent", "tex": "8", "pos": "s" } },
+      { "word": "ההיטל FA שווה 8", "act": "solve", "id": "g", "tex": "FA = \\sqrt{10^2 - 6^2} = 8", "role": "accent" }
+    ]}
+  ]
+}

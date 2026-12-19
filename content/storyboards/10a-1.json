@@ -1,0 +1,104 @@
+{
+  "id": "10a-1",
+  "subchapter": "10א",
+  "title": "חוקי חזקות, מעריך רציונלי והפונקציה המעריכית",
+  "sections": ["פתיחה", "חוקי חזקות ומעריך רציונלי", "הפונקציות a בחזקת x ו-e בחזקת x"],
+  "beats": [
+    { "line": "פרק 10, ואנחנו חוזרים לאלגברה", "do": [
+      { "act": "title", "text": "חוקי חזקות ולוגריתמים", "sub": "תת-פרק 10א" }
+    ]},
+    { "line": "חוזרים בכוונה", "do": [
+      { "word": "שאלות 4 ו-5", "act": "text", "id": "where", "text": "שאלון 572, פרק ב': שאלות 4 ו-5", "role": "muted" },
+      { "word": "משוואה עם e", "act": "text", "id": "w1", "text": "משוואה עם $e^x$" },
+      { "word": "תחום הגדרה של ln", "act": "text", "id": "w2", "text": "תחום הגדרה של $\\ln$" },
+      { "word": "אי-שוויון אחרי", "act": "text", "id": "w3", "text": "אי-שוויון אחרי הנגזרת" }
+    ]},
+    { "line": "אז זה פרק של כלים.", "do": [
+      { "word": "פרק של כלים", "act": "text", "id": "tools", "text": "פרק של כלים", "role": "accent" }
+    ]},
+    { "line": "בדיוק. ועוד דבר חשוב", "do": [
+      { "act": "clear" },
+      { "word": "במיקוד של 2027", "act": "text", "id": "focus", "text": "מיקוד 2027: חזרו בסיסים שאינם $e$", "role": "muted" },
+      { "word": "2 בחזקת x", "act": "tex", "id": "b1", "tex": "2^x,\\qquad 10^x", "role": "data" },
+      { "word": "ולוג בבסיס 2", "act": "tex", "id": "b2", "tex": "\\log_2 x,\\qquad \\log_{10} x", "role": "data" },
+      { "word": "לא עובדים רק עם e", "act": "text", "id": "not", "text": "לא רק $e$", "role": "accent" }
+    ]},
+
+    { "line": "נתחיל מהחוקים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "p", "scene": "powerTiles", "props": { "base": 2 } },
+      { "word": "מכפלת חזקות", "act": "tex", "id": "l1", "tex": "a^m \\cdot a^n = a^{m+n}", "role": "data" },
+      { "word": "2 בחזקת 3 כפול", "act": "step", "id": "p", "step": "product", "args": { "a": 3, "b": 4 } },
+      { "word": "מנה, מחסרים", "act": "tex", "id": "l2", "tex": "\\dfrac{a^m}{a^n} = a^{m-n}", "role": "data" },
+      { "word": "חזקה של חזקה", "act": "tex", "id": "l3", "tex": "(a^m)^n = a^{mn}", "role": "data" },
+      { "word": "כל מספר בחזקת אפס", "act": "step", "id": "p", "step": "ladder", "args": { "from": 3, "to": -3 } },
+      { "word": "כל מספר בחזקת אפס", "act": "tex", "id": "l4", "tex": "a^0 = 1", "role": "accent" },
+      { "word": "הוא 1", "act": "step", "id": "p", "step": "mark", "args": { "n": 0 } },
+      { "word": "ומעריך שלילי", "act": "tex", "id": "l5", "tex": "a^{-n} = \\dfrac{1}{a^n}", "role": "data" },
+      { "word": "2 בחזקת מינוס 3", "act": "step", "id": "p", "step": "mark", "args": { "n": -3, "role": "result" } }
+    ]},
+    { "line": "ומעריך שהוא שבר?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r", "scene": "rootShape" }
+    ]},
+    { "line": "מעריך שבר הוא שורש. a בחזקת", "do": [
+      { "act": "tex", "id": "f", "tex": "[[a^{\\frac{m}{n}}]] = [[\\sqrt[n]{a^m}]]", "role": "data", "big": true },
+      { "word": "a בחזקת m חלקי n", "act": "part", "id": "f", "n": 1 },
+      { "word": "השורש ה-n-י", "act": "part", "id": "f", "n": 2 },
+      { "word": "8 בחזקת 2 שלישים", "act": "step", "id": "r", "step": "cube" },
+      { "word": "8 בחזקת 2 שלישים", "act": "solve", "id": "s", "tex": "8^{\\frac23} = \\big(\\sqrt[3]{8}\\big)^2" },
+      { "word": "השורש השלישי של 8", "act": "step", "id": "r", "step": "edge" },
+      { "word": "2 בריבוע זה 4", "act": "step", "id": "r", "step": "face" },
+      { "word": "2 בריבוע זה 4", "act": "solve", "id": "s", "tex": "= 2^2 = 4", "role": "result" },
+      { "word": "16 בחזקת מינוס חצי", "act": "step", "id": "r", "step": "grid" },
+      { "word": "16 בחזקת מינוס חצי", "act": "solve", "id": "s", "tex": "16^{-\\frac12} = \\dfrac{1}{\\sqrt{16}}" },
+      { "word": "השורש של 16 הוא 4", "act": "step", "id": "r", "step": "side" },
+      { "word": "ההופכי של 4", "act": "step", "id": "r", "step": "flip" },
+      { "word": "ההופכי של 4", "act": "solve", "id": "s", "tex": "= \\dfrac14", "role": "result" }
+    ]},
+    { "line": "ולמה זה חשוב לבגרות?", "do": [
+      { "act": "clear" },
+      { "word": "כותבים כל שורש", "act": "text", "id": "h1", "text": "לפני גזירה ואינטגרל: כל שורש כחזקה", "role": "muted" },
+      { "word": "השורש של x הוא", "act": "solve", "id": "r1", "tex": "\\sqrt{x} = x^{\\frac12}" },
+      { "word": "ו-1 חלקי השורש השלישי", "act": "solve", "id": "r1", "tex": "\\dfrac{1}{\\sqrt[3]{x}} = x^{-\\frac13}" },
+      { "word": "ביטול שורש במכנה", "act": "text", "id": "h2", "text": "ביטול שורש במכנה", "role": "muted" },
+      { "word": "1 חלקי השורש של 5", "act": "solve", "id": "c", "tex": "\\dfrac{1}{\\sqrt5 - \\sqrt3}", "role": "data" },
+      { "word": "כופלים מונה ומכנה בצמוד", "act": "solve", "id": "c", "tex": "= \\dfrac{\\sqrt5 + \\sqrt3}{5 - 3}" },
+      { "word": "הכול חלקי 2", "act": "solve", "id": "c", "tex": "= \\dfrac{\\sqrt5 + \\sqrt3}{2}", "role": "result" }
+    ]},
+
+    { "line": "ומה מיוחד בפונקציה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [-3, 3.2], "y": [-1, 8.4], "xt": [-2, -1, 1, 2, 3], "yt": [2, 4, 6, 8] } },
+      { "act": "text", "id": "fx", "text": "$y = a^x$", "role": "muted" }
+    ]},
+    { "line": "שלוש תכונות, לכל בסיס", "do": [
+      { "word": "לכל בסיס a", "act": "text", "id": "fx", "text": "$y = a^x,\\;\\; a > 0,\\;\\; a \\neq 1$", "role": "muted" },
+      { "word": "היא תמיד חיובית", "act": "step", "id": "g", "step": "curve", "args": { "fn": "pow2", "label": "2^x", "at": 2.85, "dx": 32, "dy": 4 } },
+      { "word": "היא תמיד חיובית", "act": "text", "id": "p1", "text": "1. תמיד חיובית" },
+      { "word": "0 פסיק 1", "act": "step", "id": "g", "step": "point", "args": { "x": 0, "y": 1 } },
+      { "word": "0 פסיק 1", "act": "text", "id": "p2", "text": "2. עוברת דרך $(0,1)$" },
+      { "word": "אסימפטוטה אופקית", "act": "step", "id": "g", "step": "hline", "args": { "v": 0, "role": "accent" } },
+      { "word": "אסימפטוטה אופקית", "act": "text", "id": "p3", "text": "3. אסימפטוטה: $y = 0$" },
+      { "word": "a גדול מ-1", "act": "text", "id": "p4", "text": "$a > 1$: עולה", "role": "data" },
+      { "word": "כמו 2 או e", "act": "step", "id": "g", "step": "curve", "args": { "fn": "exp", "role": "result", "label": "e^x", "at": 1.8, "dx": -34, "dy": -6 } },
+      { "word": "a בין 0 ל-1", "act": "text", "id": "p5", "text": "$0 < a < 1$: יורדת", "role": "accent" },
+      { "word": "חצי בחזקת x", "act": "step", "id": "g", "step": "curve", "args": { "fn": "half", "role": "accent", "label": "\\left(\\tfrac12\\right)^x", "at": -2.6, "dx": 50, "dy": -12 } }
+    ]},
+    { "line": "ולמה דווקא e בכל מקום?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "e", "scene": "expPlot", "props": { "x": [-2, 3], "y": [-1, 8.4], "xt": [-1, 1, 2], "yt": [2, 4, 6, 8] } },
+      { "act": "step", "id": "e", "step": "curve", "args": { "fn": "exp", "role": "result", "label": "e^x", "at": 1.95, "dx": -36, "dy": -4 } }
+    ]},
+    { "line": "e הוא בערך 2.718", "do": [
+      { "act": "tex", "id": "e1", "tex": "e \\approx 2.718", "role": "data" },
+      { "act": "step", "id": "e", "step": "segment", "args": { "x1": 1, "y1": 0, "x2": 1, "y2": 2.718, "dashed": true, "role": "data", "label": "e", "dx": -20 } },
+      { "word": "והנגזרת של e בחזקת x", "act": "tex", "id": "e2", "tex": "(e^x)' = e^x", "role": "result", "big": true },
+      { "word": "והנגזרת של e בחזקת x", "act": "step", "id": "e", "step": "tangent", "args": { "fn": "exp", "x": 1, "tri": true, "rise": "e" } },
+      { "word": "עצמה", "act": "text", "id": "same", "text": "השיפוע שווה לגובה", "role": "accent" },
+      { "word": "כל בסיס אפשר להפוך", "act": "tex", "id": "e3", "tex": "a^x = e^{x\\ln a}", "role": "data" },
+      { "word": "a בחזקת x שווה", "act": "step", "id": "e", "step": "curve", "args": { "fn": "pow2", "role": "data", "label": "2^x", "at": 2.85, "dx": 26, "dy": 4 } },
+      { "word": "הנגזרת של a", "act": "tex", "id": "e4", "tex": "(a^x)' = a^x \\ln a", "role": "result" }
+    ]}
+  ]
+}

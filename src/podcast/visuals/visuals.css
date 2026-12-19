@@ -1,0 +1,188 @@
+/* The podcast board: scenes drawn in step with the audio. App tokens only, so dark mode is free. */
+
+.vz-board {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden;
+  height: min(440px, 118vw); container-type: inline-size;
+}
+/* Phones get a fixed, taller board (scenes stack there); wider screens a 16:10.5 one. Fixed either way, so the captions below never jump. */
+@media (min-width: 640px) { .vz-board { height: auto; aspect-ratio: 16 / 10.5; } }
+.vz-board[data-state='loading'] { background: var(--surface); animation: pulse-soft 1.4s ease-in-out infinite; }
+
+/* ---- Header: scene count, title, previous/next ---- */
+.vz-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.25rem; padding: 0.3rem 0.3rem 0; }
+.vz-head-text { display: flex; align-items: baseline; justify-content: center; gap: 0.5rem; min-width: 0; font-size: 14px; }
+.vz-head-count { color: var(--muted); font-weight: 700; font-size: 12px; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+.vz-head-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vz-nav {
+  display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast), transform 160ms var(--pod-out);
+}
+.vz-nav:active:not(:disabled) { transform: scale(0.92); }
+.vz-nav:disabled { opacity: 0.3; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .vz-nav:hover:not(:disabled) { background: var(--surface-2); color: var(--text); } }
+
+/* ---- Scene body ---- */
+.vz-scene {
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.6rem;
+  padding: 0.25rem clamp(0.75rem, 3cqw, 1.75rem) 0.5rem; font-size: clamp(14px, 2.6cqw, 19px); line-height: 1.5;
+  animation: vz-scene-in 360ms var(--pod-out) both; overflow: hidden;
+}
+@keyframes vz-scene-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.vz-scene .katex { font-size: 1.12em; }
+
+.vz-reveal { transition: opacity 320ms ease, transform 420ms var(--pod-out), filter 320ms ease; }
+.vz-reveal[data-show='false'] { opacity: 0; transform: translateY(8px); filter: blur(2px); pointer-events: none; }
+
+.vz-split { display: grid; gap: 0.6rem 1.25rem; align-items: center; min-height: 0; }
+@container (min-width: 520px) {
+  .vz-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .vz-split[data-ratio='visual'] { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .vz-split[data-ratio='text'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+}
+/* Stacked on narrow boards: keep the picture short enough to leave room for the text. */
+@container (max-width: 519px) { .vz-split-visual .vz-svg { max-height: 170px; } }
+/* In RTL the first column is on the right; the picture sits there, the text beside it. */
+.vz-split-visual { min-width: 0; display: flex; justify-content: center; }
+.vz-split-text { min-width: 0; }
+
+/* ---- Ledger (a derivation that grows) ---- */
+.vz-ledger { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.vz-line {
+  padding: 0.3rem 0.6rem; border-radius: 10px; color: var(--muted); animation: vz-line-in 380ms var(--pod-out) both;
+  transition: color 300ms ease, background 300ms ease;
+}
+.vz-line[data-current='true'] { color: var(--text); background: var(--surface-2); }
+.vz-line[data-tone='key'] { color: var(--text); }
+.vz-line[data-tone='key'][data-current='true'] { background: var(--primary-soft); }
+.vz-line[data-tone='good'] { color: var(--green); }
+.vz-line[data-tone='good'][data-current='true'] { background: var(--green-soft); }
+.vz-line[data-tone='bad'] { color: var(--red); }
+.vz-line[data-tone='bad'][data-current='true'] { background: var(--red-soft); }
+.vz-ledger[data-size='lg'] { font-size: 1.2em; align-items: center; text-align: center; }
+.vz-ledger[data-size='lg'] .vz-line { width: fit-content; }
+@keyframes vz-line-in { from { opacity: 0; transform: translateY(10px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+
+.vz-tag { display: inline-block; }
+.vz-tag > span { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.85em; font-weight: 700; background: var(--primary-soft); color: var(--primary); }
+.vz-tag > span[data-tone='good'] { background: var(--green-soft); color: var(--green); }
+.vz-tag > span[data-tone='bad'] { background: var(--red-soft); color: var(--red); }
+.vz-tag > span[data-tone='warn'] { background: var(--orange-soft); color: var(--orange); }
+
+.vz-question { margin: 0; text-align: center; font-size: 1.45em; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.vz-center { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; text-align: center; }
+.vz-big { font-size: 1.5em; }
+.vz-note { color: var(--muted); font-size: 0.9em; text-align: center; }
+.vz-small { font-size: 0.8em; }
+
+/* ---- Title card ---- */
+.vz-title-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; text-align: center; height: 100%; }
+.vz-title-label { padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 0.85em; }
+.vz-title-text { margin: 0; font-size: 1.6em; font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.vz-title-chapter { margin: 0; color: var(--muted); }
+
+/* ---- SVG charts ---- */
+.vz-svg { display: block; width: 100%; height: auto; max-height: 100%; overflow: visible; }
+.vz-axis { stroke: var(--border-strong); stroke-width: 2; }
+.vz-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 5; }
+.vz-bar { transition: y 300ms var(--pod-out), height 300ms var(--pod-out); }
+.vz-fill-primary { fill: var(--primary); }
+.vz-fill-accent { fill: var(--orange); }
+.vz-fill-muted { fill: var(--border-strong); }
+.vz-fill-good { fill: var(--green); }
+.vz-fill-bad { fill: var(--red); }
+.vz-stroke-primary { stroke: var(--primary); fill: none; }
+.vz-stroke-accent { stroke: var(--orange); fill: none; }
+.vz-num { fill: var(--text); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vz-name { fill: var(--muted); font-size: 15px; font-style: italic; }
+.vz-label { fill: var(--muted); font-size: 15px; }
+.vz-label-strong { fill: var(--text); font-size: 16px; font-weight: 700; }
+.vz-total { fill: var(--text); font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.vz-arc { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.vz-arc-label { fill: var(--primary); font-size: 15px; font-weight: 700; }
+.vz-arrowhead { fill: var(--muted); }
+.vz-dot { fill: var(--primary); }
+.vz-dot-accent { fill: var(--orange); }
+.vz-wall { fill: var(--surface-3); stroke: var(--border-strong); stroke-width: 1.5; }
+
+/* ---- Chain of boxes ---- */
+.vz-chain-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; max-width: 100%; }
+.vz-chain { display: flex; align-items: flex-start; justify-content: center; flex-wrap: nowrap; gap: 0.2rem; max-width: 100%; }
+.vz-chain-cell { display: flex; align-items: flex-start; gap: 0.2rem; min-width: 0; }
+.vz-chain-link { display: flex; flex-direction: column; align-items: center; padding-top: 0.15rem; color: var(--muted); font-size: 0.8em; line-height: 1.1; }
+.vz-chain-arrow { font-size: 1.1em; }
+.vz-chain-box { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.vz-chain-box > span {
+  display: grid; place-items: center; min-width: 2.6em; padding: 0.35em 0.55em; border-radius: 10px; border: 1.5px solid var(--border-strong);
+  background: var(--surface); transition: background 300ms ease, border-color 300ms ease, color 300ms ease;
+}
+.vz-chain-box > span[data-tone='key'] { border-color: var(--primary); background: var(--primary-soft); }
+.vz-chain-box > span[data-tone='good'] { border-color: var(--green); background: var(--green-soft); }
+.vz-chain-box > span[data-tone='accent'] { border-color: var(--orange); background: var(--orange-soft); }
+.vz-chain-box > span[data-tone='muted'] { color: var(--muted); border-style: dashed; }
+.vz-chain-box > small { color: var(--muted); font-size: 0.75em; }
+.vz-brace { width: 100%; text-align: center; color: var(--primary); font-weight: 700; font-size: 0.9em; border-top: 2px solid var(--primary); border-radius: 10px 10px 0 0; padding-top: 0.2rem; }
+
+/* ---- Aligned rows ---- */
+.vz-rows { display: grid; column-gap: 0.15em; row-gap: 0.35em; align-items: center; justify-content: center; max-width: 100%; }
+.vz-rows-cell { white-space: nowrap; padding: 0.15em 0.3em; border-radius: 8px; text-align: center; transition: background 300ms ease, opacity 400ms ease, color 300ms ease; }
+.vz-rows-cell[data-state='match'] { background: var(--primary-soft); }
+.vz-rows-cell[data-state='gone'] { opacity: 0.28; text-decoration: line-through; text-decoration-thickness: 2px; }
+.vz-rows-cell[data-state='key'] { background: var(--orange-soft); color: var(--orange); }
+
+@container (max-width: 420px) { .vz-rows { font-size: 0.86em; } .vz-rows-cell { padding: 0.15em 0.15em; } }
+
+/* ---- Cards ---- */
+.vz-cards { display: grid; gap: 0.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vz-cards[data-columns='1'] { grid-template-columns: minmax(0, 1fr); }
+@container (max-width: 480px) { .vz-cards[data-stack='true'] { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; } }
+@container (min-width: 560px) {
+  .vz-cards[data-columns='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vz-cards[data-columns='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.vz-card > div {
+  height: 100%; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.55rem 0.7rem; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface-2); transition: border-color 300ms ease, background 300ms ease, opacity 300ms ease;
+}
+.vz-card > div[data-tone='key'] { border-color: color-mix(in srgb, var(--primary) 45%, transparent); }
+.vz-card > div[data-tone='bad'] { border-color: color-mix(in srgb, var(--red) 45%, transparent); }
+.vz-card > div[data-tone='good'] { border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+.vz-card > div[data-current='true'] { border-color: var(--primary); background: var(--primary-soft); }
+.vz-card-title { font-weight: 700; font-size: 0.85em; color: var(--muted); }
+.vz-card > div[data-current='true'] .vz-card-title { color: var(--primary); }
+.vz-card-body { display: flex; flex-direction: column; gap: 0.2rem; align-items: center; text-align: center; }
+.vz-card-body .vz-svg { max-height: 7.5em; }
+
+/* ---- Mistakes ---- */
+.vz-mistake > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; padding: 0.4rem 0.7rem; border-radius: 12px; background: var(--surface-2); border: 1px solid transparent; transition: border-color 300ms ease; }
+.vz-mistake > div[data-current='true'] { border-color: var(--border-strong); }
+.vz-wrong { color: var(--red); text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--red) 60%, transparent); }
+.vz-right { color: var(--green); font-weight: 600; }
+.vz-mistake-note { color: var(--muted); font-size: 0.85em; flex-basis: 100%; }
+
+/* ---- Scene track (one segment per scene; click to jump) ---- */
+.vz-track { display: flex; gap: 3px; padding: 0 0.75rem; height: 26px; align-items: center; flex: 0 0 auto; }
+.vz-seg { position: relative; flex-basis: 0; min-width: 6px; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
+.vz-seg::before { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 4px; translate: 0 -50%; border-radius: 4px; background: var(--border); transition: height 160ms ease; }
+.vz-seg > i { position: absolute; left: 0; top: 50%; height: 4px; translate: 0 -50%; border-radius: 4px; background: var(--primary); }
+.vz-seg[data-state='current']::before, .vz-seg[data-state='current'] > i { height: 6px; }
+@media (hover: hover) and (pointer: fine) { .vz-seg:hover::before { height: 8px; background: var(--border-strong); } }
+
+/* ---- Board + captions side by side on wide screens ---- */
+.pod-stage { display: grid; gap: 0.75rem; }
+/* Stacked (phones, or board off): Yael and Omer first, so they stay in view with the board. */
+.pod-side { display: contents; }
+.pod-side > .hs-stage { order: -1; }
+@media (min-width: 1100px) {
+  .pod-stage[data-both='true'] { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: stretch; }
+  .pod-stage[data-both='true'] .pod-side { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+  .pod-stage[data-both='true'] .pod-side > .hs-stage { order: 0; flex: 0 0 auto; }
+  .pod-stage[data-both='true'] .pod-captions-wrap { flex: 1 1 auto; min-height: 160px; }
+  .pod-stage[data-both='true'] .pod-captions { max-height: none; height: 100%; position: absolute; inset: 0; }
+  .pod-stage[data-both='true'] .pod-cue > button { font-size: 17px; }
+  /* Without captions the hosts sit at the top of the column, not stretched. */
+  .pod-stage[data-both='true'] .pod-side:not([data-captions]) { justify-content: flex-start; }
+}
+
+[data-motion='reduced'] .vz-scene, [data-motion='reduced'] .vz-line { animation: none; }
+@media (prefers-reduced-motion: reduce) { .vz-scene, .vz-line { animation: none; } .vz-reveal { transition: opacity 150ms linear; transform: none !important; filter: none !important; } }

@@ -13,6 +13,7 @@
 import array
 import bisect
 import json
+import math
 import re
 import shutil
 import struct
@@ -107,6 +108,150 @@ def find_silences(levels):
             silences.append((start * FRAME, i * FRAME))
             start = None
     return threshold, silences
+
+
+# ---------------------------------------------------------------------------
+# עוצמת הקול לאורך הפרק (בשביל הפה של הדמויות באתר)
+# ---------------------------------------------------------------------------
+
+VOICE_FPS = 25      # כמה ערכי עוצמה בשנייה
+VOICE_RANGE = 16.0  # כמה דציבלים מתחת לשיא המקומי הפה כבר סגור
+VOICE_WINDOW = 0.25 # חצי רוחב החלון של השיא המקומי, בשניות
+
+
+def voice_levels(pcm):
+    """
+    עוצמת הדיבור, 25 פעמים בשנייה, כמחרוזת ספרות 0..9 (0 = שקט, 9 = פתוח לגמרי).
+    האתר פותח לפי זה את הפה של מי שמדבר. כל ערך נמדד ביחס לשיא שסביבו (רבע שנייה לכל צד),
+    כך שהפה נסגר בין הברות ולא רק בהפסקות. משפט שקט לא מנופח: השיא המקומי לא יורד
+    יותר מ-10 דציבלים מתחת לעוצמה הרגילה של הפרק.
+    """
+    step = SAMPLE_RATE // VOICE_FPS * 2  # 16 ביט = 2 בתים לדגימה
+    if audioop is not None:
+        rms = [audioop.rms(pcm[i:i + step], 2) for i in range(0, len(pcm) - step + 1, step)]
+    else:
+        samples = array.array("h")
+        samples.frombytes(pcm[: len(pcm) // 2 * 2])
+        n = step // 2
+        rms = [(sum(s * s for s in samples[i:i + n]) / n) ** 0.5 for i in range(0, len(samples) - n + 1, n)]
+    if not rms:
+        return {"fps": VOICE_FPS, "levels": ""}
+    db = [20 * math.log10(max(r, 1)) for r in rms]
+    typical = sorted(db)[int(len(db) * 0.97)]
+    half = max(1, round(VOICE_WINDOW * VOICE_FPS))
+    out = []
+    for i, value in enumerate(db):
+        top = max(max(db[max(0, i - half):i + half + 1]), typical - 10)
+        level = min(1.0, max(0.0, (value - (top - VOICE_RANGE)) / VOICE_RANGE))
+        out.append(str(round(level * 9)))
+    levels = "".join(out)
+    voice = {"fps": VOICE_FPS, "levels": levels}
+    shapes = voice_shapes(pcm, levels)
+    if shapes is not None:
+        voice["shapes"] = shapes
+    return voice
+
+
+# ---------------------------------------------------------------------------
+# צורת הפה לאורך הפרק (סנכרון שפתיים לפי הצליל, לא רק לפי העוצמה)
+# ---------------------------------------------------------------------------
+
+# תחומי תדר (הרץ) שמבדילים בין התנועות: F1 של תנועה פתוחה ("אָ") יושב סביב 700-1100,
+# F2 של תנועה קדמית ("אִי", "אֶ") מעל 1700, תנועה אחורית ("אוֹ", "אוּ") מרוכזת מתחת ל-1100,
+# ושורקות ("ס", "ש") חיות מעל 3800.
+SHAPE_BANDS = ((80, 400), (400, 700), (700, 1100), (1100, 1700), (1700, 3200), (3800, 11000))
+SHAPE_WINDOW = 1024  # דגימות לכל FFT (כ-43 מילישניות)
+
+
+def _normalize(values, mask, lo_pct, hi_pct):
+    """ממפה ערך גולמי ל-0..1 לפי האחוזונים שלו בתוך המסגרות הקוליות, כך שהתוצאה לא תלויה בדובר."""
+    import numpy as np
+
+    voiced = values[mask]
+    if voiced.size < 10:
+        return np.zeros_like(values)
+    lo, hi = np.percentile(voiced, lo_pct), np.percentile(voiced, hi_pct)
+    if hi - lo < 1e-6:
+        return np.zeros_like(values)
+    return np.clip((values - lo) / (hi - lo), 0.0, 1.0)
+
+
+def voice_shapes(pcm, levels):
+    """
+    צורת הפה 25 פעמים בשנייה, ארבע ספרות 0..9 לכל מסגרת: פתיחת הלסת, מתיחה לצדדים ("אִי"),
+    עיגול ("אוּ"), ושיניים כמעט סגורות ("ס"). מחושב מניתוח ספקטרלי (FFT) של כל מסגרת, מנורמל
+    לפי הפרק עצמו ומוחלק מעט. דורש numpy; בלעדיו מחזיר None והאתר נופל חזרה לעוצמה בלבד.
+    """
+    try:
+        import numpy as np
+    except ImportError:
+        return None
+    frames = len(levels)
+    if frames == 0:
+        return ""
+    x = np.frombuffer(pcm[: len(pcm) // 2 * 2], dtype="<i2").astype(np.float32) / 32768.0
+    # הדגשת תדרים גבוהים (pre-emphasis): הקול נופל כ-6dB לאוקטבה, וזה משטח אותו כדי שהתחומים יהיו ברי השוואה
+    x = np.concatenate(([x[0]], x[1:] - 0.95 * x[:-1])) if x.size > 1 else x
+    hop = SAMPLE_RATE // VOICE_FPS
+    n = SHAPE_WINDOW
+    padded = np.concatenate((np.zeros(n // 2, np.float32), x, np.zeros(n, np.float32)))
+    window = np.hanning(n).astype(np.float32)
+    freqs = np.fft.rfftfreq(n, 1.0 / SAMPLE_RATE)
+    band_masks = [(freqs >= lo) & (freqs < hi) for lo, hi in SHAPE_BANDS]
+    energy = np.zeros((frames, len(SHAPE_BANDS)), np.float32)
+    chunk = 2000
+    for start in range(0, frames, chunk):
+        count = min(chunk, frames - start)
+        centers = (np.arange(start, start + count) * hop + hop // 2)
+        idx = centers[:, None] + np.arange(n)[None, :]
+        idx = np.minimum(idx, padded.size - 1)
+        spectrum = np.abs(np.fft.rfft(padded[idx] * window, axis=1)) ** 2
+        for b, mask in enumerate(band_masks):
+            energy[start:start + count, b] = spectrum[:, mask].sum(axis=1)
+    eps = 1e-9
+    a, b, c, d, e, s = (energy[:, i] for i in range(6))
+    voiced_total = a + b + c + d + e + eps
+    total = voiced_total + s
+    level = np.array([ord(ch) - 48 for ch in levels], np.float32) / 9.0
+    speaking = level >= 0.3
+
+    sib_ratio = s / total
+    # כמה גבוה יושב F1 (לסת פתוחה: "אָ" ב-700-1100, "אִי" מתחת ל-400)
+    open_raw = (0.5 * b + c + 0.8 * d) / (a + b + c + d + eps)
+    # כמה אנרגיה יש גבוה (F2 של תנועה קדמית)
+    wide_raw = e / (b + c + d + e + eps)
+    # תנועה אחורית: F1 ב-400-700 בלי הרבה מעליו
+    round_raw = b / (b + c + d + 0.1 * e + eps) * (1.0 - wide_raw)
+
+    open_n = _normalize(open_raw, speaking, 20, 85)
+    wide_n = _normalize(wide_raw, speaking, 25, 90)
+    round_n = _normalize(round_raw, speaking, 40, 92)
+    teeth_n = np.clip((sib_ratio - 0.22) / 0.33, 0.0, 1.0)
+
+    gate = np.clip((level - 0.08) / 0.3, 0.0, 1.0)  # צורה בלי קול היא רעש
+    voiced_gate = np.clip(level * 1.6, 0.0, 1.0)
+    teeth = teeth_n * gate
+    # הפה באנימציה נפתח קצת יותר מבחיים, אחרת הדיבור נראה ממולמל
+    openness = np.power(level, 0.6) * (0.35 + 0.65 * open_n) * (1.0 - 0.4 * round_n) * (1.0 - 0.7 * teeth)
+    wide = wide_n * voiced_gate * (1.0 - teeth)
+    rounded = round_n * voiced_gate * (1.0 - teeth)
+
+    def smooth(values, kernel=(0.25, 0.5, 0.25)):
+        if values.size < 3:
+            return values
+        padded_values = np.concatenate(([values[0]], values, [values[-1]]))
+        return np.convolve(padded_values, np.array(kernel, np.float32), mode="valid")
+
+    def median3(values):
+        if values.size < 3:
+            return values
+        padded_values = np.concatenate(([values[0]], values, [values[-1]]))
+        return np.median(np.stack((padded_values[:-2], padded_values[1:-1], padded_values[2:])), axis=0)
+
+    # הלסת מוחלקת פחות מהשפתיים, כדי לשמור על הקצב של ההברות; האתר מוסיף החלקה משלו בכל פריים
+    columns = [smooth(openness, (0.15, 0.7, 0.15)), smooth(wide), smooth(rounded), smooth(median3(teeth))]
+    digits = np.clip(np.rint(np.stack(columns, axis=1) * 9), 0, 9).astype(np.int8)
+    return "".join(chr(48 + v) for v in digits.reshape(-1))
 
 
 # ---------------------------------------------------------------------------
@@ -221,7 +366,7 @@ def build_captions(cues, pcm, segments=None):
     out = []
     for cue, start in zip(cues, starts):
         out.append({"start": round(start, 2), "speaker": cue["speaker"], "turn": cue["turn"], "text": cue["text"]})
-    return {"version": 1, "duration": round(duration, 2), "cues": out}
+    return {"version": 1, "duration": round(duration, 2), "cues": out, "voice": voice_levels(pcm)}
 
 
 def write_captions(path, captions):

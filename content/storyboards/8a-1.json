@@ -1,0 +1,156 @@
+{
+  "id": "8a-1",
+  "subchapter": "8א",
+  "title": "מרחק, אמצע, וישרים",
+  "sections": ["פתיחה", "מרחק, אמצע וחלוקת קטע", "משוואת ישר, מקבילים וניצבים", "מרחק נקודה מישר"],
+  "beats": [
+    { "line": "פרק חדש, גאומטריה אנליטית", "do": [
+      { "act": "title", "text": "גאומטריה אנליטית", "sub": "פרק 8" }
+    ]},
+    { "line": "כל צורה הופכת למשוואה", "do": [
+      { "act": "title", "text": "ישרים ומעגל", "sub": "תת-פרק 8א" },
+      { "word": "כל צורה הופכת למשוואה", "act": "text", "id": "p1", "text": "כל צורה היא משוואה, כל שאלה היא חישוב", "role": "muted" },
+      { "word": "בשאלון 572", "act": "text", "id": "p2", "text": "שאלון 572: לרוב שאלה 1", "role": "muted" },
+      { "word": "משלבת ישר, מעגל", "act": "text", "id": "p3", "text": "ישר, מעגל, ואליפסה או פרבולה", "role": "muted" }
+    ]},
+
+    { "line": "נתחיל מהבסיס. מרחק בין שתי נקודות?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "מרחק בין שתי נקודות", "role": "muted" }
+    ]},
+    { "line": "פיתגורס. השורש של הפרש", "do": [
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-1, 9], "y": [-1, 11] } },
+      { "word": "השורש", "act": "tex", "id": "d", "tex": "d = \\sqrt{[[(x_2 - x_1)^2]] [[+ (y_2 - y_1)^2]]}", "role": "data" },
+      { "word": "הפרש ה-x בריבוע", "act": "part", "id": "d", "n": 1 },
+      { "word": "ועוד הפרש ה-y", "act": "part", "id": "d", "n": 2 },
+      { "word": "ניקח את A", "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 1, "y": 2, "label": "A(1,2)", "pos": "se" } },
+      { "word": "ו-B", "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 7, "y": 10, "label": "B(7,10)", "pos": "w" } },
+      { "word": "הפרש ה-x הוא 6", "act": "step", "id": "pl", "step": "segment", "args": { "id": "dx", "from": "A", "to": [7, 2], "dashed": true, "label": "6", "pos": "s", "role": "accent" } },
+      { "word": "הפרש ה-y הוא 8", "act": "step", "id": "pl", "step": "segment", "args": { "id": "dy", "from": [7, 2], "to": "B", "dashed": true, "label": "8", "pos": "e", "role": "accent" } },
+      { "word": "הפרש ה-y הוא 8", "act": "step", "id": "pl", "step": "angle", "args": { "id": "ra", "at": [7, 2], "u": "A", "v": "B", "role": "accent", "delay": 0.5 } },
+      { "word": "שורש 100", "act": "step", "id": "pl", "step": "segment", "args": { "id": "AB", "from": "A", "to": "B", "role": "result", "label": "10", "pos": "nw" } },
+      { "word": "שורש 100", "act": "solve", "id": "s", "tex": "AB = \\sqrt{36 + 64} = 10", "role": "result" }
+    ]},
+    { "line": "ואמצע הקטע?", "do": [
+      { "act": "step", "id": "pl", "step": "dim", "args": { "ids": ["dx", "dy", "ra"] } }
+    ]},
+    { "line": "ממוצע של ה-x ים", "do": [
+      { "act": "tex", "id": "m", "tex": "M = \\left( [[\\dfrac{x_1 + x_2}{2}]],\\; [[\\dfrac{y_1 + y_2}{2}]] \\right)", "role": "data" },
+      { "act": "part", "id": "m", "n": 1 },
+      { "word": "וממוצע של ה-y ים", "act": "part", "id": "m", "n": 2 },
+      { "word": "1 ועוד 7 חלקי 2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "mx", "from": [4, 0], "to": [4, 6], "dashed": true, "role": "data" } },
+      { "word": "2 ועוד 10 חלקי 2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "my", "from": [0, 6], "to": [4, 6], "dashed": true, "role": "data" } },
+      { "word": "האמצע הוא", "act": "step", "id": "pl", "step": "point", "args": { "id": "M", "x": 4, "y": 6, "label": "M(4,6)", "pos": "se", "role": "result" } },
+      { "word": "האמצע הוא", "act": "solve", "id": "s2", "tex": "M(4,\\, 6)", "role": "result" }
+    ]},
+    { "line": "נגיד נקודה P שמחלקת", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-1, 9], "y": [-1, 11] } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 1, "y": 2, "label": "A", "pos": "se" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 7, "y": 10, "label": "B", "pos": "nw" } },
+      { "act": "step", "id": "pl", "step": "segment", "args": { "id": "AB", "from": "A", "to": "B", "role": "text" } },
+      { "word": "נגיד נקודה P", "act": "text", "id": "q", "text": "$P$ מחלקת את $AB$ ביחס $1:3$", "role": "muted" },
+      { "word": "ביחס 1 ל-3", "act": "step", "id": "pl", "step": "ticks", "args": { "from": "A", "to": "B", "n": 4, "role": "muted" } }
+    ]},
+    { "line": "זאת חלוקת קטע ביחס נתון", "do": [
+      { "word": "ה-x של P", "act": "tex", "id": "xp", "tex": "x_P = \\dfrac{[[n\\,x_A]] [[+\\; m\\,x_B]]}{[[m + n]]}", "role": "data", "big": true },
+      { "word": "n כפול x של A", "act": "part", "id": "xp", "n": 1 },
+      { "word": "ועוד m כפול x של B", "act": "part", "id": "xp", "n": 2 },
+      { "word": "חלקי m ועוד n", "act": "part", "id": "xp", "n": 3 },
+      { "word": "המשקל של כל קצה", "act": "text", "id": "w", "text": "המשקל של כל קצה: החלק הרחוק ממנו", "role": "accent" },
+      { "word": "m שווה 1", "act": "step", "id": "pl", "step": "label", "args": { "id": "wB", "x": 7, "y": 10, "text": "\\times 1", "pos": "e", "role": "accent" } },
+      { "word": "n שווה 3", "act": "step", "id": "pl", "step": "label", "args": { "id": "wA", "x": 1, "y": 2, "text": "\\times 3", "pos": "nw", "role": "accent" } },
+      { "word": "ה-x: 3 כפול 1", "act": "solve", "id": "s", "tex": "x_P = \\tfrac{3\\cdot 1 + 1\\cdot 7}{4} = 2.5" },
+      { "word": "ה-y: 3 כפול 2", "act": "solve", "id": "s", "tex": "y_P = \\tfrac{3\\cdot 2 + 1\\cdot 10}{4} = 4" },
+      { "word": "P היא 2.5 פסיק 4", "act": "step", "id": "pl", "step": "point", "args": { "id": "P", "x": 2.5, "y": 4, "label": "P(2.5,4)", "pos": "se", "role": "result" } },
+      { "word": "P היא 2.5 פסיק 4", "act": "solve", "id": "s", "tex": "P(2.5,\\, 4)", "role": "result" }
+    ]},
+    { "line": "P קרובה ל-A", "do": [
+      { "word": "רק רבע", "act": "step", "id": "pl", "step": "segment", "args": { "id": "AP", "from": "A", "to": "P", "role": "accent" } }
+    ]},
+    { "line": "זאת בדיוק הבדיקה שכדאי לעשות", "do": [
+      { "word": "AP יוצא 2.5", "act": "step", "id": "pl", "step": "label", "args": { "x": 1.75, "y": 3, "text": "2.5", "pos": "nw", "role": "accent" } },
+      { "word": "PB יוצא 7.5", "act": "step", "id": "pl", "step": "segment", "args": { "id": "PB", "from": "P", "to": "B", "role": "data", "label": "7.5", "pos": "nw" } },
+      { "word": "אכן 1 ל-3", "act": "solve", "id": "s", "tex": "2.5 : 7.5 = 1 : 3 \\;\\checkmark", "role": "accent" }
+    ]},
+
+    { "line": "עכשיו ישרים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "ישר דרך שתי נקודות", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-1, 11], "y": [-1, 11] } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 1, "y": 2, "label": "A(1,2)", "pos": "se" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 7, "y": 10, "label": "B(7,10)", "pos": "w", "delay": 0.2 } }
+    ]},
+    { "line": "קודם שיפוע: הפרש ה-y", "do": [
+      { "act": "tex", "id": "m", "tex": "m = \\dfrac{[[y_2 - y_1]]}{[[x_2 - x_1]]}", "role": "data", "big": true },
+      { "word": "הפרש ה-y", "act": "part", "id": "m", "n": 1 },
+      { "word": "חלקי הפרש ה-x", "act": "part", "id": "m", "n": 2 },
+      { "word": "8 חלקי 6", "act": "step", "id": "pl", "step": "segment", "args": { "id": "dx", "from": "A", "to": [7, 2], "dashed": true, "label": "6", "pos": "s", "role": "accent" } },
+      { "word": "8 חלקי 6", "act": "step", "id": "pl", "step": "segment", "args": { "id": "dy", "from": [7, 2], "to": "B", "dashed": true, "label": "8", "pos": "e", "role": "accent", "delay": 0.3 } },
+      { "word": "4 שלישים", "act": "solve", "id": "s", "tex": "m = \\tfrac86 = \\tfrac43" },
+      { "word": "ואז נקודה בנוסחה", "act": "tex", "id": "pf", "tex": "y - y_1 = m\\,(x - x_1)", "role": "data" },
+      { "word": "y פחות 2 שווה", "act": "solve", "id": "s", "tex": "y - 2 = \\tfrac43\\,(x - 1)" },
+      { "word": "כלומר y שווה", "act": "solve", "id": "s", "tex": "y = \\tfrac43 x + \\tfrac23", "role": "result" },
+      { "word": "כלומר y שווה", "act": "step", "id": "pl", "step": "line", "args": { "id": "AB", "a": 4, "b": -3, "c": 2, "role": "result" } },
+      { "word": "כלומר y שווה", "act": "step", "id": "pl", "step": "dim", "args": { "ids": ["dx", "dy"] } }
+    ]},
+    { "line": "וישר מקביל לזה?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-1, 11], "y": [-1, 11] } },
+      { "act": "step", "id": "pl", "step": "line", "args": { "id": "AB", "a": 4, "b": -3, "c": 2, "role": "data" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 1, "y": 2, "label": "A", "pos": "se" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 7, "y": 10, "label": "B", "pos": "e" } }
+    ]},
+    { "line": "אותו שיפוע, 4 שלישים", "do": [
+      { "act": "tex", "id": "par", "tex": "\\parallel:\\;\\; m_1 = m_2", "role": "data" },
+      { "act": "step", "id": "pl", "step": "line", "args": { "id": "p1", "a": 4, "b": -3, "c": -14, "dashed": true, "role": "data" } },
+      { "act": "step", "id": "pl", "step": "line", "args": { "id": "p2", "a": 4, "b": -3, "c": 14, "dashed": true, "role": "data", "delay": 0.3 } },
+      { "word": "וישר ניצב", "act": "tex", "id": "perp", "tex": "\\perp:\\;\\; m_1 \\cdot m_2 = -1", "role": "data", "big": true },
+      { "word": "מכפלת השיפועים", "act": "step", "id": "pl", "step": "line", "args": { "id": "q1", "a": 3, "b": 4, "c": -11, "role": "accent" } },
+      { "word": "מכפלת השיפועים", "act": "step", "id": "pl", "step": "angle", "args": { "id": "qa", "at": "A", "u": "B", "v": [5, -1], "role": "accent", "delay": 0.6 } },
+      { "word": "פה: מינוס 3 רבעים", "act": "solve", "id": "s", "tex": "m_\\perp = -\\tfrac{1}{m} = -\\tfrac34", "role": "result" }
+    ]},
+    { "line": "בוא נמצא את האנך האמצעי", "do": [
+      { "word": "האנך האמצעי", "act": "step", "id": "pl", "step": "dim", "args": { "ids": ["p1", "p2", "q1", "qa"] } },
+      { "word": "דרך האמצע", "act": "step", "id": "pl", "step": "point", "args": { "id": "M", "x": 4, "y": 6, "label": "M(4,6)", "pos": "w", "role": "result" } }
+    ]},
+    { "line": "שיפוע מינוס 3 רבעים, דרך 4 פסיק 6", "do": [
+      { "word": "y פחות 6", "act": "solve", "id": "s", "tex": "y - 6 = -\\tfrac34\\,(x - 4)" },
+      { "word": "y פחות 6", "act": "step", "id": "pl", "step": "line", "args": { "id": "bis", "a": 3, "b": 4, "c": -36, "role": "result" } },
+      { "word": "y פחות 6", "act": "step", "id": "pl", "step": "angle", "args": { "id": "ba", "at": "M", "u": "B", "v": [8, 3], "role": "result", "delay": 0.6 } },
+      { "word": "כלומר y שווה", "act": "solve", "id": "s", "tex": "y = -\\tfrac34 x + 9" },
+      { "word": "הצורה הכללית", "act": "solve", "id": "s", "tex": "3x + 4y - 36 = 0", "role": "result" }
+    ]},
+
+    { "line": "מרחק נקודה מישר. אם הישר", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "מרחק נקודה מהישר $Ax + By + C = 0$", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-1, 11], "y": [-1, 11] } },
+      { "word": "Ax ועוד By", "act": "step", "id": "pl", "step": "line", "args": { "id": "bis", "a": 3, "b": 4, "c": -36, "role": "data" } },
+      { "word": "המרחק של הנקודה", "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 1, "y": 2, "role": "data" } },
+      { "word": "המרחק של הנקודה", "act": "step", "id": "pl", "step": "perp", "args": { "id": "h", "from": "A", "a": 3, "b": 4, "c": -36, "role": "accent", "delay": 0.4 } },
+      { "word": "הערך המוחלט", "act": "tex", "id": "df", "tex": "d = \\dfrac{[[\\,|A x_0 + B y_0 + C|\\,]]}{[[\\sqrt{A^2 + B^2}]]}", "role": "data", "big": true },
+      { "word": "הערך המוחלט", "act": "part", "id": "df", "n": 1 },
+      { "word": "חלקי השורש", "act": "part", "id": "df", "n": 2 }
+    ]},
+    { "line": "בוא ננסה על האנך האמצעי", "do": [
+      { "word": "3x ועוד 4y", "act": "step", "id": "pl", "step": "label", "args": { "id": "ll", "x": 7, "y": 3.75, "text": "3x + 4y - 36 = 0", "pos": "ne", "role": "data" } },
+      { "word": "והנקודה A", "act": "step", "id": "pl", "step": "label", "args": { "id": "la", "x": 1, "y": 2, "text": "A(1,2)", "pos": "se", "role": "data" } }
+    ]},
+    { "line": "במונה: 3 כפול 1", "do": [
+      { "act": "solve", "id": "s", "tex": "|3\\cdot 1 + 4\\cdot 2 - 36| = |-25| = 25" },
+      { "word": "במכנה", "act": "solve", "id": "s", "tex": "\\sqrt{9 + 16} = 5" },
+      { "word": "המרחק הוא 5", "act": "solve", "id": "s", "tex": "d = \\tfrac{25}{5} = 5", "role": "result" },
+      { "word": "המרחק הוא 5", "act": "step", "id": "pl", "step": "hi", "args": { "ids": ["h"], "role": "result" } },
+      { "word": "המרחק הוא 5", "act": "step", "id": "pl", "step": "label", "args": { "id": "l5", "x": 2.5, "y": 4, "text": "d = 5", "pos": "nw", "role": "result" } }
+    ]},
+    { "line": "וזה בדיוק חצי מ-AB", "do": [
+      { "word": "חצי מ-AB", "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 7, "y": 10, "label": "B(7,10)", "pos": "w", "role": "data" } },
+      { "word": "חצי מ-AB", "act": "step", "id": "pl", "step": "segment", "args": { "id": "MB", "from": [4, 6], "to": "B", "role": "accent", "label": "5", "pos": "nw", "delay": 0.3 } },
+      { "word": "עובר באמצע", "act": "step", "id": "pl", "step": "point", "args": { "id": "M", "x": 4, "y": 6, "label": "M", "pos": "e", "role": "accent" } }
+    ]},
+    { "line": "סכין שוויצרי", "do": [
+      { "word": "גובה במשולש", "act": "text", "id": "use", "text": "שימושים: גובה במשולש (ולכן שטח), ומשיק למעגל", "role": "muted" }
+    ]}
+  ]
+}

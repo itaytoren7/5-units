@@ -1,0 +1,109 @@
+{
+  "id": "7b-3",
+  "subchapter": "7ב",
+  "title": "דוגמה בסגנון בגרות, טעויות וסיכום",
+  "sections": ["דוגמה בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 7ב"],
+  "beats": [
+    { "line": "סעיף בסגנון שאלה 1. מחיר מוצר", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "סעיף בסגנון שאלה 1", "role": "muted" },
+      { "word": "היה 300 שקל", "act": "text", "id": "p", "text": "מחיר: 300 שקל", "role": "data" },
+      { "word": "הועלה ב-x אחוז", "act": "text", "id": "up", "text": "הועלה ב-$x\\%$, ואחר כך הורד ב-$x\\%$", "role": "data" },
+      { "word": "המחיר הסופי היה 288", "act": "text", "id": "end", "text": "המחיר הסופי: 288 שקל", "role": "data" },
+      { "word": "מצאו את x", "act": "text", "id": "ask", "text": "א. מצאו את $x$" },
+      { "end": true, "act": "try", "hint": "גורמי הכפל מוכפלים: $\\left(1 + \\tfrac{x}{100}\\right)\\left(1 - \\tfrac{x}{100}\\right)$" }
+    ]},
+    { "line": "אחרי העלייה: 300 כפול", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "א. עלייה וירידה של $x\\%$, מ-300 ל-288", "role": "muted" },
+      { "act": "tex", "id": "eq", "tex": "300 [[\\left(1 + \\tfrac{x}{100}\\right)]] [[\\left(1 - \\tfrac{x}{100}\\right)]] [[= 288]]", "role": "data", "big": true },
+      { "word": "300 כפול 1 ועוד", "act": "part", "id": "eq", "n": 1 },
+      { "word": "1 פחות x חלקי 100", "act": "part", "id": "eq", "n": 2 }
+    ]},
+    { "line": "והמכפלה היא הפרש ריבועים", "do": [
+      { "word": "שווה 288", "act": "part", "id": "eq", "n": 3 },
+      { "word": "שווה 288", "act": "solve", "id": "s", "tex": "300\\left(1 - \\tfrac{x^2}{10000}\\right) = 288" },
+      { "word": "מחלקים ב-300", "act": "solve", "id": "s", "tex": "1 - \\tfrac{x^2}{10000} = 0.96" },
+      { "word": "x בריבוע שווה 400", "act": "solve", "id": "s", "tex": "x^2 = 400" },
+      { "word": "ו-x שווה 20", "act": "solve", "id": "s", "tex": "x = 20", "role": "result" },
+      { "word": "השורש מינוס 20", "act": "solve", "id": "s", "text": "$x = -20$ נפסל: אחוז עלייה חיובי", "role": "error" },
+      { "word": "בדיקה", "act": "solve", "id": "s", "tex": "300 \\cdot 1.2 = 360,\\;\\; 360 \\cdot 0.8 = 288 \\;\\checkmark", "role": "accent" }
+    ]},
+    { "line": "סעיף ב: במקום זאת", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ב. שתי העלאות באותו אחוז, מ-300 ל-363", "role": "muted" },
+      { "act": "scene", "id": "pb", "scene": "pctBars", "props": { "max": 363 } },
+      { "word": "המחיר המקורי", "act": "step", "id": "pb", "step": "bar", "args": { "value": 300, "label": "300" } },
+      { "word": "פעמיים באותו אחוז", "act": "step", "id": "pb", "step": "grow", "args": { "to": 330, "label": "300q", "factor": "\\times\\,q" } },
+      { "word": "ל-363", "act": "step", "id": "pb", "step": "grow", "args": { "to": 363, "label": "363", "factor": "\\times\\,q" } }
+    ]},
+    { "line": "300 כפול הגורם בריבוע", "do": [
+      { "act": "solve", "id": "s", "tex": "300\\,q^2 = 363" },
+      { "word": "363 חלקי 300", "act": "solve", "id": "s", "tex": "q^2 = \\tfrac{363}{300} = 1.21" },
+      { "word": "אז הגורם 1.1", "act": "solve", "id": "s", "tex": "q = 1.1" },
+      { "word": "והאחוז 10", "act": "solve", "id": "s", "text": "עלייה של $10\\%$", "role": "result" }
+    ]},
+    { "line": "מצוין. סעיף ג", "do": [
+      { "word": "סעיף ג", "act": "clear" },
+      { "word": "סעיף ג", "act": "text", "id": "h", "text": "ג. הכמות ירדה ב-$20\\%$. מה קרה להכנסה?", "role": "muted" },
+      { "word": "סעיף ג", "act": "scene", "id": "rv", "scene": "revenueBox" }
+    ]},
+    { "line": "ההכנסה היא מחיר כפול כמות", "do": [
+      { "act": "text", "id": "rule", "text": "הכנסה = מחיר × כמות", "role": "accent" },
+      { "word": "המחיר הוכפל ב-1.21", "act": "step", "id": "rv", "step": "price", "args": { "f": 1.21, "tex": "\\times 1.21" } },
+      { "word": "הכמות ב-0.8", "act": "step", "id": "rv", "step": "qty", "args": { "f": 0.8, "tex": "\\times 0.8" } },
+      { "word": "אז 1.21 כפול 0.8", "act": "solve", "id": "s", "tex": "1.21 \\cdot 0.8 = 0.968" },
+      { "word": "זה 0.968", "act": "step", "id": "rv", "step": "area", "args": { "tex": "0.968" } }
+    ]},
+    { "line": "כלומר ירידה של 3.2 אחוז", "do": [
+      { "act": "solve", "id": "s", "text": "ההכנסה ירדה ב-$3.2\\%$", "role": "result" },
+      { "word": "גורמי הכפל מספרים", "act": "text", "id": "all", "text": "בלי הכמות המקורית: הגורמים מספרים הכול", "role": "accent" }
+    ]},
+
+    { "line": "אחת: לחבר אחוזים של שלבים שונים", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "20\\% + 20\\% = 40\\%" },
+      { "word": "זה לא 40", "act": "cross", "id": "e1" },
+      { "word": "1.2 כפול 1.2", "act": "fix", "id": "e1", "tex": "1.2 \\cdot 1.2 = 1.44" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "240 - 0.2 \\cdot 200" },
+      { "word": "ביחס לערך המקורי", "act": "cross", "id": "e2" },
+      { "word": "ביחס לערך שאחרי", "act": "fix", "id": "e2", "tex": "240 - 0.2 \\cdot 240" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "350 \\cdot 1.3" },
+      { "word": "כפל ב-1.3", "act": "cross", "id": "e3" },
+      { "word": "חילוק ב-0.7", "act": "fix", "id": "e3", "tex": "\\tfrac{350}{0.7}" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "0.968" },
+      { "word": "במקום", "act": "cross", "id": "e4" },
+      { "word": "ירד ב-3.2 אחוז", "act": "fix", "id": "e4", "tex": "-3.2\\%" },
+      { "word": "התשובה במילים ובאחוזים", "act": "text", "id": "w", "text": "התשובה: במילים ובאחוזים", "role": "accent" }
+    ]},
+    { "line": "ומה עם נקודות אחוז?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "נקודות אחוז?", "role": "muted" }
+    ]},
+    { "line": "נקודה טובה. אם ריכוז עלה", "do": [
+      { "word": "מ-10 אחוז ל-15 אחוז", "act": "text", "id": "d", "text": "ריכוז: מ-$10\\%$ ל-$15\\%$", "role": "data" },
+      { "word": "ב-5 נקודות אחוז", "act": "text", "id": "pp", "text": "עלה ב-5 נקודות אחוז" },
+      { "word": "אבל ב-50 אחוז", "act": "text", "id": "pc", "text": "אבל עלה ב-$50\\%$: $\\tfrac{5}{10}$", "role": "result" },
+      { "word": "בכמה אחוזים", "act": "text", "id": "rule", "text": "״בכמה אחוזים״: השינוי חלקי ההתחלתי", "role": "accent" }
+    ]},
+
+    { "line": "אז השורה התחתונה?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "כל שינוי באחוזים הוא גורם כפל", "do": [
+      { "act": "tex", "id": "f", "tex": "[[\\times\\left(1 + \\tfrac{p}{100}\\right)]] \\qquad [[\\times\\left(1 - \\tfrac{p}{100}\\right)]]", "role": "data" },
+      { "word": "1 ועוד p חלקי 100", "act": "part", "id": "f", "n": 1 },
+      { "word": "1 פחות p חלקי 100", "act": "part", "id": "f", "n": 2 },
+      { "word": "שינויים עוקבים מוכפלים", "act": "text", "id": "b1", "text": "שינויים עוקבים: הגורמים מוכפלים" },
+      { "word": "כמות מקורית", "act": "text", "id": "b2", "text": "כמות מקורית: מחלקים בגורם" },
+      { "word": "גידול קבוע באחוזים", "act": "text", "id": "b3", "text": "גידול קבוע: סדרה הנדסית, המנה היא הגורם" },
+      { "word": "ואחוז שינוי", "act": "text", "id": "b4", "text": "אחוז שינוי: ביחס לערך ההתחלתי של השלב", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא: בעיות הספק", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

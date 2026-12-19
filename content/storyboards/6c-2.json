@@ -1,0 +1,120 @@
+{
+  "id": "6c-2",
+  "subchapter": "6ג",
+  "title": "חקירת פונקציות טריגונומטריות, והקצוות",
+  "sections": ["דוגמה 1: סינוס ועוד קוסינוס", "דוגמה 2: קיצון מקומי מול קיצון מוחלט", "דוגמה 3: סינוס בריבוע", "טעויות נפוצות", "סיכום", "דף נוסחאות – 6ג"],
+  "beats": [
+    { "line": "f של x שווה סינוס x ועוד קוסינוס x", "do": [
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.4, 6.9], "y": [-1.8, 1.9], "xTicks": [["pi/4", "\\pi/4"], ["5pi/4", "5\\pi/4"], ["2pi", "2\\pi"]] } },
+      { "act": "solve", "id": "s", "tex": "f(x) = \\sin x + \\cos x,\\quad 0 \\le x \\le 2\\pi", "role": "data" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "sin(x) + cos(x)", "from": 0, "to": "2pi" } },
+      { "end": true, "act": "try", "hint": "$f'(x) = \\cos x - \\sin x = 0$" }
+    ]},
+    { "line": "הנגזרת קוסינוס x פחות סינוס x", "do": [
+      { "act": "solve", "id": "s", "tex": "f'(x) = \\cos x - \\sin x = 0" },
+      { "word": "סינוס שווה קוסינוס", "act": "step", "id": "g", "step": "curve", "args": { "id": "si", "f": "sin(x)", "from": 0, "to": "2pi", "role": "data", "dashed": true } },
+      { "word": "סינוס שווה קוסינוס", "act": "step", "id": "g", "step": "curve", "args": { "id": "co", "f": "cos(x)", "from": 0, "to": "2pi", "role": "muted", "dashed": true, "delay": 0.3 } },
+      { "word": "טנגנס x שווה 1", "act": "solve", "id": "s", "tex": "\\tan x = 1" },
+      { "word": "פאי חלקי 4, או", "act": "solve", "id": "s", "tex": "x = \\tfrac{\\pi}{4},\\;\\; \\tfrac{5\\pi}{4}", "role": "result" },
+      { "word": "פאי חלקי 4, או", "act": "step", "id": "g", "step": "point", "args": { "on": "si", "x": "pi/4", "role": "accent" } },
+      { "word": "חמש פאי חלקי 4", "act": "step", "id": "g", "step": "point", "args": { "on": "si", "x": "5pi/4", "role": "accent" } }
+    ]},
+    { "line": "ומותר לחלק בקוסינוס", "do": [
+      { "word": "ומותר לחלק", "act": "text", "id": "div", "text": "מותר לחלק ב-$\\cos x$", "role": "muted" },
+      { "word": "שורש 2, מקסימום", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "pi/4", "label": "\\sqrt2", "dy": -28 } },
+      { "word": "מינוס שורש 2, מינימום", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "5pi/4", "label": "-\\sqrt2", "dy": 28 } },
+      { "word": "ובקצוות", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": 0, "role": "accent", "label": "1", "dx": -20, "dy": -16 } },
+      { "word": "ובקצוות", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "2pi", "role": "accent", "label": "1", "dx": 20, "dy": -16, "delay": 0.3 } },
+      { "word": "הערך הוא 1", "act": "text", "id": "ends", "text": "קצוות: $f(0) = f(2\\pi) = 1$", "role": "accent" }
+    ]},
+
+    { "line": "f של x שווה x ועוד 2 קוסינוס x", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.4, 6.9], "y": [-0.6, 9], "xTicks": [["pi/6", "\\pi/6"], ["5pi/6", "5\\pi/6"], ["2pi", "2\\pi"]] } },
+      { "act": "solve", "id": "s", "tex": "f(x) = x + 2\\cos x,\\quad 0 \\le x \\le 2\\pi", "role": "data" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x + 2cos(x)", "from": 0, "to": "2pi" } },
+      { "word": "הנגזרת: 1 פחות", "act": "solve", "id": "s", "tex": "f'(x) = 1 - 2\\sin x = 0" },
+      { "word": "כשסינוס x שווה חצי", "act": "solve", "id": "s", "tex": "\\sin x = \\tfrac12 \\;\\Rightarrow\\; x = \\tfrac{\\pi}{6},\\;\\; \\tfrac{5\\pi}{6}" }
+    ]},
+    { "line": "ואיזו מקסימום?", "do": [
+      { "end": true, "act": "try", "hint": "$f''(x) = -2\\cos x$: מה הסימן שלה בכל נקודה?" }
+    ]},
+    { "line": "נשתמש בנגזרת השנייה", "do": [
+      { "act": "solve", "id": "s", "tex": "f''(x) = -2\\cos x" },
+      { "word": "בפאי חלקי 6 היא שלילית", "act": "text", "id": "mx", "text": "$\\tfrac{\\pi}{6}$: $f'' < 0$, מקסימום $\\approx 2.26$", "role": "result" },
+      { "word": "בפאי חלקי 6 היא שלילית", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "pi/6", "label": "2.26", "dy": -28 } },
+      { "word": "בחמש פאי חלקי 6", "act": "text", "id": "mn", "text": "$\\tfrac{5\\pi}{6}$: $f'' > 0$, מינימום $\\approx 0.89$", "role": "result" },
+      { "word": "בחמש פאי חלקי 6", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "5pi/6", "label": "0.89", "dy": 28 } }
+    ]},
+    { "line": "עכשיו הקצוות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.4, 6.9], "y": [-0.6, 9], "xTicks": [["pi/6", "\\pi/6"], ["2pi", "2\\pi"]] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x + 2cos(x)", "from": 0, "to": "2pi" } },
+      { "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "pi/6", "label": "2.26", "dy": -28 } },
+      { "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "5pi/6", "label": "0.89", "dy": 28 } },
+      { "act": "text", "id": "h", "text": "הקצוות", "role": "muted" },
+      { "word": "ב-0 הערך הוא 2", "act": "text", "id": "e0", "text": "$f(0) = 2$", "role": "data" },
+      { "word": "ב-0 הערך הוא 2", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": 0, "role": "data", "label": "2", "dx": -22, "dy": -10 } },
+      { "word": "וב-2 פאי", "act": "text", "id": "e1", "text": "$f(2\\pi) = 2\\pi + 2 \\approx 8.28$", "role": "data" },
+      { "word": "וב-2 פאי", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "2pi", "role": "accent", "label": "8.28", "dx": -40, "dy": -6 } }
+    ]},
+    { "line": "רגע, אז הערך הגבוה ביותר", "do": [
+      { "act": "text", "id": "q", "text": "הערך הגבוה ביותר לא במקסימום?", "role": "omer" },
+      { "act": "step", "id": "g", "step": "hline", "args": { "y": 2.26, "role": "result" } }
+    ]},
+    { "line": "בדיוק. המקסימום המוחלט", "do": [
+      { "word": "המקסימום המוחלט", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": 5.6, "to": "2pi", "role": "accent" } },
+      { "word": "המקסימום המוחלט", "act": "text", "id": "abs", "text": "מקסימום מוחלט: בקצה, ב-$2\\pi$", "role": "accent" },
+      { "word": "תמיד משווים", "act": "text", "id": "cmp", "text": "תמיד משווים קיצון מול קצוות", "role": "result" }
+    ]},
+
+    { "line": "f של x שווה סינוס בריבוע x", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.3, 3.6], "y": [-0.4, 1.45], "xTicks": [["pi/2", "\\pi/2"], ["pi", "\\pi"]], "yTicks": [1] } },
+      { "act": "solve", "id": "s", "tex": "f(x) = \\sin^2 x,\\quad 0 \\le x \\le \\pi", "role": "data" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "sin(x)^2", "from": 0, "to": "pi" } },
+      { "word": "הנגזרת סינוס 2x", "act": "solve", "id": "s", "tex": "f'(x) = \\sin 2x = 0" },
+      { "word": "מתאפסת ב-0", "act": "solve", "id": "s", "tex": "x = 0,\\;\\; \\tfrac{\\pi}{2},\\;\\; \\pi" },
+      { "word": "בפאי חלקי 2 מקסימום", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "pi/2", "label": "(\\tfrac{\\pi}{2},\\, 1)", "dy": -30 } },
+      { "word": "ובקצוות מינימום", "act": "step", "id": "g", "step": "point", "args": { "x": 0, "y": 0, "role": "accent" } },
+      { "word": "ובקצוות מינימום", "act": "step", "id": "g", "step": "point", "args": { "x": "pi", "y": 0, "role": "accent", "delay": 0.3 } },
+      { "word": "גבעה אחת", "act": "step", "id": "g", "step": "area", "args": { "on": "f", "from": 0, "to": "pi", "role": "accent" } },
+      { "word": "גבעה אחת", "act": "text", "id": "hill", "text": "גבעה אחת שלמה מעל הציר", "role": "accent" }
+    ]},
+
+    { "line": "אחת: מחשבון במעלות", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "\\sin\\tfrac{\\pi}{6} \\approx 0.009" },
+      { "word": "מחשבון במעלות", "act": "cross", "id": "e1" },
+      { "word": "מחשבון במעלות", "act": "fix", "id": "e1", "tex": "\\sin\\tfrac{\\pi}{6} = 0.5" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "x = \\alpha + 2\\pi k" },
+      { "word": "משפחת הפתרונות השנייה", "act": "cross", "id": "e2" },
+      { "word": "פאי פחות הזווית", "act": "fix", "id": "e2", "tex": "+\\;\\; x = \\pi - \\alpha + 2\\pi k" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "(\\sin 3x)' = \\cos 3x" },
+      { "word": "המקדם הפנימי", "act": "cross", "id": "e3" },
+      { "word": "בסינוס 3x", "act": "fix", "id": "e3", "tex": "3\\cos 3x" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "\\sin x\\cos x = \\sin x \\;\\Rightarrow\\; \\cos x = 1" },
+      { "word": "ולאבד פתרונות", "act": "cross", "id": "e4" },
+      { "word": "להוציא גורם משותף", "act": "fix", "id": "e4", "tex": "\\sin x\\,(\\cos x - 1) = 0" },
+      { "word": "חמש", "act": "mistake", "id": "e5", "tex": "\\tfrac{\\pi}{6},\\;\\; \\tfrac{5\\pi}{6}" },
+      { "word": "את הקצוות", "act": "cross", "id": "e5" },
+      { "word": "את הקצוות", "act": "fix", "id": "e5", "tex": "+\\;\\; 0,\\;\\; 2\\pi" }
+    ]},
+
+    { "line": "רדיאנים תמיד", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "text", "id": "r", "text": "תמיד ברדיאנים", "role": "accent" },
+      { "word": "סינוס נגזר לקוסינוס", "act": "tex", "id": "d1", "tex": "(\\sin x)' = \\cos x", "role": "data" },
+      { "word": "קוסינוס למינוס סינוס", "act": "tex", "id": "d2", "tex": "(\\cos x)' = -\\sin x", "role": "data" },
+      { "word": "טנגנס ל-1 חלקי", "act": "tex", "id": "d3", "tex": "(\\tan x)' = \\dfrac{1}{\\cos^2 x}", "role": "data" },
+      { "word": "במשוואות", "act": "text", "id": "eq", "text": "משוואות: כל המשפחות, ורק מה שבתחום", "role": "result" },
+      { "word": "ובתחום סגור", "act": "text", "id": "ends", "text": "תחום סגור: גם הקצוות", "role": "result" }
+    ]},
+    { "line": "ובתת-פרק הבא: e ו-ln", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

@@ -1,0 +1,4 @@
+/* Chapter 4 and 5 scenes: pieces that a later step fades back. */
+.vb-ch4-p,
+.vb-scene-label .vb-ch4-p[data-role] { transition: opacity calc(450ms / var(--vb-rate)) ease, color calc(300ms / var(--vb-rate)) ease; }
+.vb-ch4-p[data-dim] { opacity: 0.28; }

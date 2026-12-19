@@ -1,0 +1,162 @@
+{
+  "id": "3c-2",
+  "subchapter": "3ג",
+  "title": "המשולש הישר-זווית והגובה ליתר",
+  "sections": ["המשולש הישר-זווית", "הגובה ליתר", "שאלה משולבת", "טעויות נפוצות", "סיכום", "דף נוסחאות – 3ג"],
+  "beats": [
+    { "line": "עוברים למשולש ישר-זווית", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "p", "scene": "pythagSquares" },
+      { "act": "text", "id": "q", "text": "המשולש הישר-זווית", "role": "muted" }
+    ]},
+    { "line": "סכום ריבועי הניצבים", "do": [
+      { "act": "step", "id": "p", "step": "show", "args": { "items": "la lb lc", "gap": 0.2 } },
+      { "act": "tex", "id": "py", "tex": "[[a^2 + b^2]] [[= c^2]]", "role": "data", "big": true },
+      { "act": "part", "id": "py", "n": 1 },
+      { "word": "ריבועי הניצבים", "act": "step", "id": "p", "step": "show", "args": { "items": "fA gA n9 fB gB n16", "gap": 0.3 } },
+      { "word": "לריבוע היתר", "act": "part", "id": "py", "n": 2 },
+      { "word": "לריבוע היתר", "act": "step", "id": "p", "step": "show", "args": { "items": "fC gC n25", "gap": 0.3 } },
+      { "word": "לריבוע היתר", "act": "tex", "id": "n", "tex": "9 + 16 = 25", "role": "result" },
+      { "word": "שלשות פיתגוריות", "act": "tex", "id": "tr", "tex": "[[3,4,5]] \\quad [[5,12,13]] \\quad [[8,15,17]]", "role": "accent" },
+      { "word": "3, 4, 5", "act": "part", "id": "tr", "n": 1 },
+      { "word": "5, 12, 13", "act": "part", "id": "tr", "n": 2 },
+      { "word": "8, 15, 17", "act": "part", "id": "tr", "n": 3 },
+      { "word": "6, 8, 10", "act": "text", "id": "mul", "text": "וכל כפולה: $6, 8, 10$", "role": "muted" }
+    ]},
+    { "line": "ועוד שני משולשים מיוחדים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sp", "scene": "specialTriangles" },
+      { "word": "30, 60, 90", "act": "step", "id": "sp", "step": "show", "args": { "items": "eq" } },
+      { "word": "30, 60, 90", "act": "step", "id": "sp", "step": "show", "args": { "items": "AH rH half", "delay": 0.6, "gap": 0.3 } },
+      { "word": "30, 60, 90", "act": "text", "id": "t1", "text": "חצי משולש שווה צלעות", "role": "muted" },
+      { "word": "הניצב מול 30 מעלות", "act": "step", "id": "sp", "step": "show", "args": { "items": "a30 a60", "gap": 0.3 } },
+      { "word": "לחצי היתר", "act": "step", "id": "sp", "step": "show", "args": { "items": "l1 l2", "gap": 0.4 } },
+      { "word": "לחצי היתר", "act": "text", "id": "t2", "text": "הניצב מול $30^\\circ$ שווה לחצי היתר", "role": "data" },
+      { "word": "ביחס 1 לשורש 3", "act": "step", "id": "sp", "step": "show", "args": { "items": "l3" } },
+      { "word": "ביחס 1 לשורש 3", "act": "tex", "id": "r1", "tex": "30^\\circ\\!,\\,60^\\circ\\!,\\,90^\\circ:\\quad 1 : \\sqrt3 : 2", "role": "result" },
+      { "word": "שווה שוקיים ישר-זווית", "act": "step", "id": "sp", "step": "show", "args": { "items": "sq diag shalf rS a45", "gap": 0.3 } },
+      { "word": "היחס הוא 1 ל-1", "act": "step", "id": "sp", "step": "show", "args": { "items": "m1 m2 m3", "gap": 0.35 } },
+      { "word": "היחס הוא 1 ל-1", "act": "tex", "id": "r2", "tex": "45^\\circ\\!,\\,45^\\circ\\!,\\,90^\\circ:\\quad 1 : 1 : \\sqrt2", "role": "result" }
+    ]},
+
+    { "line": "ומה הסיפור עם הגובה ליתר?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "h", "scene": "altitudeHyp" },
+      { "act": "text", "id": "q", "text": "הגובה ליתר", "role": "muted" }
+    ]},
+    { "line": "במשולש ישר-זווית מורידים גובה", "do": [
+      { "word": "מורידים גובה", "act": "step", "id": "h", "step": "show", "args": { "items": "CH H rH lh", "gap": 0.2 } },
+      { "word": "לשני קטעים", "act": "step", "id": "h", "step": "show", "args": { "items": "AH HB", "gap": 0.4 } },
+      { "word": "p ו-q", "act": "step", "id": "h", "step": "show", "args": { "items": "lp lq", "gap": 0.4 } },
+      { "word": "p ו-q", "act": "tex", "id": "def", "tex": "a = AC,\\;\\; b = BC,\\;\\; c = AB", "role": "muted" },
+      { "word": "שלושה משולשים דומים", "act": "step", "id": "h", "step": "show", "args": { "items": "fBig" } },
+      { "word": "ושני הקטנים", "act": "step", "id": "h", "step": "show", "args": { "items": "fL fR", "gap": 0.5 } }
+    ]},
+    { "line": "מזה יוצאים שלושה קשרים", "do": [
+      { "word": "הגובה בריבוע", "act": "step", "id": "h", "step": "hi", "args": { "items": "CH lh", "role": "accent" } },
+      { "word": "הגובה בריבוע", "act": "tex", "id": "k1", "tex": "h^2 = p\\,q", "role": "data", "big": true },
+      { "word": "ניצב בריבוע", "act": "step", "id": "h", "step": "plain", "args": { "items": "CH lh" } },
+      { "word": "ניצב בריבוע", "act": "step", "id": "h", "step": "hi", "args": { "items": "CA AH lp", "role": "data" } },
+      { "word": "ניצב בריבוע", "act": "tex", "id": "k2", "tex": "a^2 = c\\,p,\\qquad b^2 = c\\,q", "role": "data", "big": true },
+      { "word": "שלוש", "act": "step", "id": "h", "step": "plain", "args": { "items": "CA AH lp" } },
+      { "word": "שלוש", "act": "tex", "id": "k3", "tex": "h = \\dfrac{a\\,b}{c}", "role": "data", "big": true },
+      { "word": "לחשב את השטח", "act": "text", "id": "area", "text": "כי $\\tfrac12\\,a\\,b = \\tfrac12\\,c\\,h$", "role": "muted" }
+    ]},
+    { "line": "ההיטלים הם 4 ו-9", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "h2", "scene": "altitudeHyp" },
+      { "act": "step", "id": "h2", "step": "show", "args": { "items": "CH H rH", "gap": 0.1 } },
+      { "act": "step", "id": "h2", "step": "show", "args": { "items": "n4 n9", "gap": 0.4 } },
+      { "act": "solve", "id": "s", "tex": "p = 4,\\;\\; q = 9", "role": "data" },
+      { "word": "שורש של 36", "act": "step", "id": "h2", "step": "show", "args": { "items": "n6" } },
+      { "word": "שורש של 36", "act": "solve", "id": "s", "tex": "h = \\sqrt{4 \\cdot 9} = 6" },
+      { "word": "היתר: 13", "act": "step", "id": "h2", "step": "show", "args": { "items": "n13" } },
+      { "word": "היתר: 13", "act": "solve", "id": "s", "tex": "c = 4 + 9 = 13" },
+      { "word": "ניצב אחד בריבוע", "act": "solve", "id": "s", "tex": "a^2 = 13 \\cdot 4 = 52 \\;\\Rightarrow\\; a = 2\\sqrt{13}", "role": "result" },
+      { "word": "2 שורש 13", "act": "step", "id": "h2", "step": "show", "args": { "items": "na" } },
+      { "word": "הניצב השני בריבוע", "act": "solve", "id": "s", "tex": "b^2 = 13 \\cdot 9 = 117 \\;\\Rightarrow\\; b = 3\\sqrt{13}", "role": "result" },
+      { "word": "3 שורש 13", "act": "step", "id": "h2", "step": "show", "args": { "items": "nb" } },
+      { "word": "ובדיקה בפיתגורס", "act": "solve", "id": "s", "tex": "52 + 117 = 169 = 13^2 \\;\\checkmark", "role": "accent" }
+    ]},
+    { "line": "איך זוכרים איזה היטל", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "h3", "scene": "altitudeHyp" },
+      { "act": "step", "id": "h3", "step": "show", "args": { "items": "CH H rH lp lq", "gap": 0.1 } },
+      { "act": "text", "id": "q", "text": "איזה היטל שייך לאיזה ניצב?", "role": "muted" }
+    ]},
+    { "line": "ההיטל של ניצב הוא הקטע", "do": [
+      { "word": "שצמוד לו", "act": "step", "id": "h3", "step": "hi", "args": { "items": "CA lp", "role": "data" } },
+      { "word": "שצמוד לו", "act": "text", "id": "adj", "text": "ההיטל של ניצב: הקטע על היתר שצמוד לו", "role": "data" },
+      { "word": "שמש שמאירה", "act": "step", "id": "h3", "step": "show", "args": { "items": "sun" } },
+      { "word": "מלמעלה", "act": "step", "id": "h3", "step": "show", "args": { "items": "rays" } },
+      { "word": "הצל של הניצב", "act": "step", "id": "h3", "step": "show", "args": { "items": "shadow" } },
+      { "word": "הצל של הניצב", "act": "text", "id": "sh", "text": "ההיטל הוא הצל של הניצב על היתר", "role": "result" }
+    ]},
+
+    { "line": "שאלה בסגנון בגרות: מנקודה P", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r", "scene": "tangentRadius" },
+      { "act": "text", "id": "q", "text": "שאלה בסגנון בגרות", "role": "muted" },
+      { "word": "משיק PT באורך 12", "act": "step", "id": "r", "step": "show", "args": { "items": "PT T l12", "gap": 0.25 } },
+      { "word": "משיק PT באורך 12", "act": "tex", "id": "g", "tex": "PT = 12,\\;\\; PO = 13", "role": "data" },
+      { "word": "המרחק PO הוא 13", "act": "step", "id": "r", "step": "show", "args": { "items": "PO l13", "gap": 0.3 } },
+      { "word": "מה הרדיוס?", "act": "text", "id": "ask", "text": "מצא את הרדיוס" },
+      { "end": true, "act": "try", "hint": "משיק $\\perp$ רדיוס: המשולש $OTP$ ישר-זווית" }
+    ]},
+    { "line": "משיק, אז מעבירים רדיוס ל-T", "do": [
+      { "word": "מעבירים רדיוס", "act": "step", "id": "r", "step": "show", "args": { "items": "OT" } },
+      { "word": "ויש 90 מעלות", "act": "step", "id": "r", "step": "show", "args": { "items": "rT" } },
+      { "word": "ויש 90 מעלות", "act": "solve", "id": "s", "tex": "OT \\perp PT" },
+      { "word": "משולש OTP ישר-זווית", "act": "step", "id": "r", "step": "show", "args": { "items": "fOTP" } },
+      { "word": "וניצב 12", "act": "solve", "id": "s", "tex": "r^2 = 13^2 - 12^2 = 25" },
+      { "word": "הרדיוס הוא 5", "act": "step", "id": "r", "step": "show", "args": { "items": "lr" } },
+      { "word": "הרדיוס הוא 5", "act": "solve", "id": "s", "tex": "r = 5", "role": "result" },
+      { "word": "שלשה פיתגורית", "act": "solve", "id": "s", "tex": "5,\\; 12,\\; 13", "role": "accent" }
+    ]},
+    { "line": "ועכשיו הקו PO פוגש את המעגל", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r2", "scene": "tangentRadius" },
+      { "act": "step", "id": "r2", "step": "show", "args": { "items": "PT T l12 PO OT rT lr", "gap": 0.05 } },
+      { "word": "בשתי נקודות", "act": "step", "id": "r2", "step": "show", "args": { "items": "OB" } },
+      { "word": "A הקרובה", "act": "step", "id": "r2", "step": "show", "args": { "items": "A" } },
+      { "word": "ו-B הרחוקה", "act": "step", "id": "r2", "step": "show", "args": { "items": "B" } },
+      { "word": "משפט המשיק והחותך", "act": "tex", "id": "th", "tex": "PT^2 = PA \\cdot PB", "role": "data", "big": true }
+    ]},
+    { "line": "PA זה 13 פחות 5", "do": [
+      { "act": "step", "id": "r2", "step": "show", "args": { "items": "dPA" } },
+      { "act": "solve", "id": "s", "tex": "PA = 13 - 5 = 8" },
+      { "word": "PB זה 13 ועוד 5", "act": "step", "id": "r2", "step": "show", "args": { "items": "dPB" } },
+      { "word": "PB זה 13 ועוד 5", "act": "solve", "id": "s", "tex": "PB = 13 + 5 = 18" },
+      { "word": "8 כפול 18", "act": "solve", "id": "s", "tex": "PA \\cdot PB = 8 \\cdot 18 = 144" },
+      { "word": "12 בריבוע", "act": "solve", "id": "s", "tex": "PT^2 = 12^2 = 144 \\;\\checkmark", "role": "result" }
+    ]},
+
+    { "line": "אחת: במשפט שני החותכים", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "PA \\cdot AB = PC \\cdot CD" },
+      { "word": "בחלק הפנימי", "act": "cross", "id": "e1" },
+      { "word": "בחותך כולו", "act": "fix", "id": "e1", "tex": "PA \\cdot PB = PC \\cdot PD" },
+      { "word": "שתיים", "act": "text", "id": "e2", "text": "משפטי הגובה ליתר: רק במשולש ישר-זווית", "role": "accent" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "a^2 = c\\,q" },
+      { "word": "של הניצב השני", "act": "cross", "id": "e3" },
+      { "word": "ארבע", "act": "fix", "id": "e3", "tex": "a^2 = c\\,p" },
+      { "word": "לנמק", "act": "text", "id": "e4", "text": "קודם נימוק: משיק $\\perp$ רדיוס, ורק אז פיתגורס", "role": "accent" }
+    ]},
+
+    { "line": "מיתרים נחתכים: חלק כפול חלק", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "tex", "id": "b1", "tex": "AE \\cdot EB = CE \\cdot ED", "role": "data" },
+      { "word": "שני חותכים", "act": "tex", "id": "b2", "tex": "PA \\cdot PB = PC \\cdot PD", "role": "data" },
+      { "word": "משיק וחותך", "act": "tex", "id": "b3", "tex": "PT^2 = PA \\cdot PB", "role": "data" },
+      { "word": "וכולם מוכחים בדמיון", "act": "text", "id": "b4", "text": "וכולם מוכחים בדמיון", "role": "muted" },
+      { "word": "גובה בריבוע", "act": "tex", "id": "b5", "tex": "h^2 = p\\,q", "role": "result" },
+      { "word": "וניצב בריבוע", "act": "tex", "id": "b6", "tex": "a^2 = c\\,p", "role": "result" }
+    ]},
+    { "line": "ובתת-פרק הבא: טריגונומטריה במישור", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

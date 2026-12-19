@@ -1,0 +1,137 @@
+{
+  "id": "4b-1",
+  "subchapter": "4ב",
+  "title": "תיבה: סימון, אלכסונים וזוויות עם פאות",
+  "sections": ["פתיחה", "הסימון", "אלכסונים", "זווית בין אלכסון התיבה לבסיס", "זווית בין אלכסון לפאה צדדית"],
+  "beats": [
+    { "line": "תיבה. קופסת נעליים", "do": [
+      { "act": "title", "text": "תיבה, קובייה ומנסרה", "sub": "תת-פרק 4ב" }
+    ]},
+    { "line": "והיא הגוף הכי נוח לתרגל", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "box3d", "props": { "labels": false } },
+      { "word": "כל הזוויות בין הקצוות ישרות", "act": "step", "id": "b", "step": "rights" },
+      { "word": "כל הזוויות בין הקצוות ישרות", "act": "text", "id": "r", "text": "כל הזוויות בין הקצוות ישרות" },
+      { "word": "וכל קצה אנכי", "act": "step", "id": "b", "step": "verticals" },
+      { "word": "וכל קצה אנכי", "act": "text", "id": "v", "text": "כל קצה אנכי מאונך לבסיס" },
+      { "word": "משולשים ישרי-זווית", "act": "text", "id": "t", "text": "משולשים ישרי-זווית בשפע", "role": "accent" }
+    ]},
+
+    { "line": "מסמנים תיבה כך", "do": [
+      { "act": "step", "id": "b", "step": "reset" },
+      { "word": "הבסיס התחתון הוא ABCD", "act": "step", "id": "b", "step": "labels", "args": { "which": "bottom" } },
+      { "word": "הבסיס התחתון הוא ABCD", "act": "step", "id": "b", "step": "poly", "args": { "pts": ["A", "B", "C", "D"], "role": "data", "opacity": 0.16 } },
+      { "word": "הבסיס התחתון הוא ABCD", "act": "text", "id": "low", "text": "בסיס תחתון: $ABCD$", "role": "data" },
+      { "word": "והבסיס העליון", "act": "step", "id": "b", "step": "labels", "args": { "which": "top" } },
+      { "word": "והבסיס העליון", "act": "text", "id": "up", "text": "בסיס עליון: $A'B'C'D'$, כל אות מעל אותה אות" },
+      { "word": "נקרא לאורך a", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "B", "role": "data", "tex": "a", "pos": "s" } },
+      { "word": "נקרא לאורך a", "act": "tex", "id": "abc", "tex": "[[a]],\\; [[b]],\\; [[c]]", "role": "data" },
+      { "word": "נקרא לאורך a", "act": "part", "id": "abc", "n": 1 },
+      { "word": "לרוחב b", "act": "step", "id": "b", "step": "seg", "args": { "from": "B", "to": "C", "role": "data", "tex": "b", "pos": "se" } },
+      { "word": "לרוחב b", "act": "part", "id": "abc", "n": 2 },
+      { "word": "ולגובה c", "act": "step", "id": "b", "step": "seg", "args": { "from": "B", "to": "B'", "role": "data", "tex": "c", "pos": "w" } },
+      { "word": "ולגובה c", "act": "part", "id": "abc", "n": 3 }
+    ]},
+
+    { "line": "אלכסון הבסיס זה פיתגורס", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "box3d" },
+      { "act": "step", "id": "b", "step": "label", "args": { "seg": ["A", "B"], "tex": "a", "pos": "s", "role": "data" } },
+      { "act": "step", "id": "b", "step": "label", "args": { "seg": ["B", "C"], "tex": "b", "pos": "se", "role": "data" } },
+      { "act": "step", "id": "b", "step": "label", "args": { "seg": ["B", "B'"], "tex": "c", "pos": "w", "role": "data" } },
+      { "word": "אלכסון הבסיס", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C", "role": "accent" } }
+    ]},
+    { "line": "כן: שורש של a בריבוע", "do": [
+      { "act": "tex", "id": "ac", "tex": "AC = \\sqrt{a^2 + b^2}", "role": "accent" },
+      { "word": "ואלכסון התיבה", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C'", "role": "result" } },
+      { "word": "ואלכסון התיבה", "act": "tex", "id": "acc", "tex": "AC' = \\sqrt{[[a^2 + b^2]] [[+ c^2]]}", "role": "result", "big": true },
+      { "word": "פיתגורס פעמיים", "act": "part", "id": "acc", "n": 1 },
+      { "word": "ועוד c בריבוע", "act": "part", "id": "acc", "n": 2 }
+    ]},
+    { "line": "קח את האלכסון A עד C תג", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "box3d", "props": { "side": true } },
+      { "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C'", "role": "result" } },
+      { "word": "המשולש A, C, C תג", "act": "step", "id": "b", "step": "poly", "args": { "pts": ["A", "C", "C'"] } },
+      { "word": "המשולש A, C, C תג", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C", "role": "accent", "delay": 0.2 } },
+      { "word": "ישר-זווית ב-C", "act": "step", "id": "b", "step": "right", "args": { "at": "C", "a": "A", "b": "C'" } },
+      { "word": "הקצה C-C תג מאונך", "act": "step", "id": "b", "step": "seg", "args": { "from": "C", "to": "C'", "role": "accent" } },
+      { "word": "הקצה C-C תג מאונך", "act": "text", "id": "why", "text": "$CC'$ מאונך לבסיס, ולכן $CC' \\perp AC$" },
+      { "word": "הניצב האחד", "act": "step", "id": "b", "step": "flat", "args": { "pts": ["C'", "C", "A"], "right": "C" } },
+      { "word": "דוגמה: תיבה 3 על 4 על 12", "act": "solve", "id": "s", "tex": "a = 3,\\quad b = 4,\\quad c = 12", "role": "data" },
+      { "word": "דוגמה: תיבה 3 על 4 על 12", "act": "text", "id": "ask", "text": "מצא את $AC$ ואת $AC'$" },
+      { "word": "אלכסון הבסיס 5", "act": "try", "hint": "$AC = \\sqrt{3^2 + 4^2}$, ואז $AC' = \\sqrt{AC^2 + 12^2}$" },
+      { "word": "אלכסון הבסיס 5", "act": "solve", "id": "s", "tex": "AC = \\sqrt{9 + 16} = 5" },
+      { "word": "אלכסון הבסיס 5", "act": "step", "id": "b", "step": "label", "args": { "seg": ["A", "C"], "tex": "5", "role": "accent", "pos": "se" } },
+      { "word": "ואלכסון התיבה 13", "act": "solve", "id": "s", "tex": "AC' = \\sqrt{25 + 144} = 13", "role": "result" },
+      { "word": "ואלכסון התיבה 13", "act": "step", "id": "b", "step": "label", "args": { "seg": ["A", "C'"], "tex": "13", "role": "result", "pos": "nw" } }
+    ]},
+    { "line": "ובקובייה עם צלע a", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c", "scene": "box3d", "props": { "cube": true } },
+      { "act": "step", "id": "c", "step": "label", "args": { "seg": ["A", "B"], "tex": "a", "pos": "s", "role": "data" } },
+      { "act": "text", "id": "h", "text": "קובייה עם צלע $a$", "role": "muted" },
+      { "word": "אלכסון פאה", "act": "step", "id": "c", "step": "seg", "args": { "from": "A'", "to": "C'", "role": "accent", "tex": "a\\sqrt2", "pos": "n" } },
+      { "word": "אלכסון פאה", "act": "text", "id": "face", "text": "אלכסון פאה: $a\\sqrt2$", "role": "accent" },
+      { "word": "ואלכסון הקובייה", "act": "step", "id": "c", "step": "seg", "args": { "from": "A", "to": "C'", "role": "result", "tex": "a\\sqrt3", "pos": "se", "frac": 0.6 } },
+      { "word": "ואלכסון הקובייה", "act": "text", "id": "cube", "text": "אלכסון הקובייה: $a\\sqrt3$", "role": "result" }
+    ]},
+
+    { "line": "והזווית בין אלכסון התיבה לבסיס?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "הזווית בין $AC'$ לבסיס", "role": "muted" },
+      { "act": "scene", "id": "b", "scene": "box3d", "props": { "side": true } },
+      { "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C'", "role": "result" } }
+    ]},
+    { "line": "לפי ההגדרה מתת-הפרק הקודם", "do": [
+      { "word": "הזווית בין הישר להיטל שלו", "act": "text", "id": "def", "text": "בין הישר להיטל שלו" },
+      { "word": "ההיטל של A-C תג", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C", "role": "accent" } },
+      { "word": "כי C תג נמצאת מעל C", "act": "step", "id": "b", "step": "seg", "args": { "from": "C'", "to": "C", "role": "accent" } },
+      { "word": "כי C תג נמצאת מעל C", "act": "step", "id": "b", "step": "right", "args": { "at": "C", "a": "A", "b": "C'", "delay": 0.4 } },
+      { "word": "הזווית ב-A", "act": "step", "id": "b", "step": "poly", "args": { "pts": ["A", "C", "C'"] } },
+      { "word": "הזווית ב-A", "act": "step", "id": "b", "step": "angle", "args": { "at": "A", "a": "C'", "b": "C", "tex": "\\alpha", "r": 44 } },
+      { "word": "הטנגנס שלה", "act": "tex", "id": "tan", "tex": "\\tan\\alpha = \\dfrac{c}{\\sqrt{a^2 + b^2}}", "role": "data" },
+      { "word": "הטנגנס שלה", "act": "step", "id": "b", "step": "flat", "args": { "pts": ["C'", "C", "A"], "right": "C", "sides": { "C'C": "c", "CA": "\\sqrt{a^2+b^2}" }, "angle": { "at": "A", "tex": "\\alpha" } } },
+      { "word": "12 חלקי 5", "act": "solve", "id": "s", "tex": "\\tan\\alpha = \\dfrac{12}{5}" },
+      { "word": "בערך 67.4", "act": "solve", "id": "s", "tex": "\\alpha \\approx 67.4^\\circ", "role": "result" }
+    ]},
+    { "line": "ובקובייה: טנגנס שווה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ובקובייה", "role": "muted" },
+      { "act": "scene", "id": "c", "scene": "box3d", "props": { "cube": true, "side": true } },
+      { "act": "step", "id": "c", "step": "seg", "args": { "from": "A", "to": "C'", "role": "result" } },
+      { "act": "step", "id": "c", "step": "seg", "args": { "from": "A", "to": "C", "role": "accent", "delay": 0.3 } },
+      { "act": "step", "id": "c", "step": "angle", "args": { "at": "A", "a": "C'", "b": "C", "tex": "\\alpha", "r": 44, "delay": 0.6 } },
+      { "word": "a חלקי a שורש 2", "act": "step", "id": "c", "step": "flat", "args": { "pts": ["C'", "C", "A"], "right": "C", "sides": { "C'C": "a", "CA": "a\\sqrt2" }, "angle": { "at": "A", "tex": "\\alpha" } } },
+      { "word": "a חלקי a שורש 2", "act": "solve", "id": "s", "tex": "\\tan\\alpha = \\dfrac{a}{a\\sqrt2}" },
+      { "word": "1 חלקי שורש 2", "act": "solve", "id": "s", "tex": "\\tan\\alpha = \\dfrac{1}{\\sqrt2}" },
+      { "word": "בערך 35.3", "act": "solve", "id": "s", "tex": "\\alpha \\approx 35.3^\\circ", "role": "result" },
+      { "word": "בלי קשר לגודל", "act": "text", "id": "any", "text": "בלי קשר לגודל הקובייה", "role": "accent" }
+    ]},
+
+    { "line": "ומה אם שואלים על זווית עם פאה צדדית", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "זווית עם פאה צדדית", "role": "muted" },
+      { "act": "scene", "id": "b", "scene": "box3d", "props": { "side": true } }
+    ]},
+    { "line": "אותו רעיון, רק צריך למצוא", "do": [
+      { "word": "ניקח את האלכסון", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "C'", "role": "result" } },
+      { "word": "ואת הפאה", "act": "step", "id": "b", "step": "poly", "args": { "pts": ["B", "C", "C'", "B'"], "role": "data", "opacity": 0.22 } },
+      { "word": "הקצה AB מאונך לפאה", "act": "step", "id": "b", "step": "seg", "args": { "from": "A", "to": "B", "role": "accent" } },
+      { "word": "הקצה AB מאונך לפאה", "act": "text", "id": "ab", "text": "$AB$ מאונך לפאה $BCC'B'$" },
+      { "word": "גם ל-BC", "act": "step", "id": "b", "step": "right", "args": { "at": "B", "a": "A", "b": "C" } },
+      { "word": "וגם ל-BB תג", "act": "step", "id": "b", "step": "right", "args": { "at": "B", "a": "A", "b": "B'" } },
+      { "word": "וההיטל של האלכסון", "act": "step", "id": "b", "step": "seg", "args": { "from": "B", "to": "C'", "role": "accent" } },
+      { "word": "וההיטל של האלכסון", "act": "text", "id": "proj", "text": "ההיטל של $AC'$ על הפאה: $BC'$", "role": "accent" }
+    ]},
+    { "line": "A, B, C תג, ישר-זווית ב-B", "do": [
+      { "act": "step", "id": "b", "step": "poly", "args": { "pts": ["A", "B", "C'"] } },
+      { "word": "אם AB שווה 3", "act": "step", "id": "b", "step": "label", "args": { "seg": ["A", "B"], "tex": "3", "pos": "s", "role": "accent" } },
+      { "word": "והאלכסון 13", "act": "step", "id": "b", "step": "label", "args": { "seg": ["A", "C'"], "tex": "13", "pos": "nw", "role": "result" } },
+      { "word": "הסינוס של הזווית", "act": "step", "id": "b", "step": "angle", "args": { "at": "C'", "a": "A", "b": "B", "tex": "\\alpha", "r": 40 } },
+      { "word": "הסינוס של הזווית", "act": "step", "id": "b", "step": "flat", "args": { "pts": ["A", "B", "C'"], "right": "B", "sides": { "AB": "3", "AC'": "13" }, "angle": { "at": "C'", "tex": "\\alpha" } } },
+      { "word": "3 חלקי 13", "act": "solve", "id": "s", "tex": "\\sin\\alpha = \\dfrac{3}{13}" },
+      { "word": "בערך 13.3", "act": "solve", "id": "s", "tex": "\\alpha \\approx 13.3^\\circ", "role": "result" }
+    ]}
+  ]
+}

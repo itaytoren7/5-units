@@ -1,0 +1,132 @@
+{
+  "id": "9c-2",
+  "subchapter": "9ג",
+  "title": "מישור, נורמל, וישר מול מישור",
+  "sections": ["מישור והנורמל", "ישר ומישור"],
+  "beats": [
+    { "line": "ומישור?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "מישור והנורמל" }
+    ]},
+    { "line": "למישור יש שתי הצגות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"x": [-2.2,2.2], "y": [-2.2,2.2], "z": [0,2.6], "el": 26} },
+      { "word": "הפרמטרית: נקודה", "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[2.2,-2.2,0],[2.2,2.2,0],[-2.2,2.2,0],[-2.2,-2.2,0]], "role": "data"} },
+      { "word": "הפרמטרית: נקודה", "act": "step", "id": "sc", "step": "points", "args": {"pts": {"A": [0,-0.6,0]}, "pos": {"A": "sw"}} },
+      { "word": "הפרמטרית", "act": "tex", "id": "par", "tex": "\\underline{r} = [[\\underline{OA}]] [[+ s\\,\\underline{u}]] [[+ t\\,\\underline{v}]]", "role": "data" },
+      { "word": "נקודה ועוד", "act": "part", "id": "par", "n": 1 },
+      { "word": "ועוד s כפול", "act": "part", "id": "par", "n": 2 },
+      { "word": "ועוד s כפול", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "u", "from": [0,-0.6,0], "to": [0.4,1.5,0], "label": "\\underline{u}", "side": "r", "role": "text"} },
+      { "word": "ועוד t כפול", "act": "part", "id": "par", "n": 3 },
+      { "word": "ועוד t כפול", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "v", "from": [0,-0.6,0], "to": [1.9,-1.2,0], "label": "\\underline{v}", "side": "l", "role": "text"} },
+      { "word": "והאלגברית", "act": "tex", "id": "alg", "tex": "Ax + By + Cz + D = 0", "role": "data", "big": true },
+      { "word": "המקדמים (A, B, C)", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "n", "from": [0,-0.6,0], "to": [0,-0.6,2.2], "label": "\\underline{n} = (A, B, C)", "side": "r", "at": 0.85, "role": "result"} },
+      { "word": "שניצב למישור", "act": "step", "id": "sc", "step": "right", "args": {"key": "r1", "at": [0,-0.6,0], "a": [0,-0.6,2.2], "b": [0.4,1.5,0]} },
+      { "word": "שניצב למישור", "act": "step", "id": "sc", "step": "right", "args": {"key": "r2", "at": [0,-0.6,0], "a": [0,-0.6,2.2], "b": [1.9,-1.2,0], "delay": 0.3} },
+      { "word": "נורמל ונקודה אחת", "act": "text", "id": "np", "text": "נורמל ונקודה: כל המישור", "role": "accent" }
+    ]},
+    { "line": "ואיך מוצאים נורמל?", "do": [
+
+    ]},
+    { "line": "כמו שלמדתם: הנורמל ניצב", "do": [
+      { "word": "ניצב לכל וקטור במישור", "act": "step", "id": "sc", "step": "color", "args": {"keys": ["r1", "r2"], "role": "result"} },
+      { "word": "המכפלה הסקלרית שלו", "act": "tex", "id": "two", "tex": "\\underline{n}\\cdot\\underline{u} = 0,\\qquad \\underline{n}\\cdot\\underline{v} = 0", "role": "data" },
+      { "word": "שתי משוואות, שלושה נעלמים", "act": "text", "id": "eq", "text": "שתי משוואות, שלושה נעלמים: בוחרים ערך נוח" },
+      { "word": "כי כל כפולה", "act": "text", "id": "mult", "text": "כל כפולה של נורמל היא נורמל", "role": "muted" }
+    ]},
+    { "line": "דוגמה: מישור דרך A (1, 1, 0)", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"x": [0,2.3], "y": [0,2.6], "z": [0,3.3], "az": 10, "el": 25} },
+      { "act": "step", "id": "sc", "step": "axes" },
+      { "word": "A (1, 1, 0)", "act": "step", "id": "sc", "step": "points", "args": {"pts": {"A": [1,1,0]}, "pos": {"A": "w"}} },
+      { "word": "B (2, 0, 1)", "act": "step", "id": "sc", "step": "points", "args": {"pts": {"B": [2,0,1]}, "pos": {"B": "sw"}} },
+      { "word": "C (0, 1, 2)", "act": "step", "id": "sc", "step": "points", "args": {"pts": {"C": [0,1,2]}, "pos": {"C": "nw"}} },
+      { "word": "C (0, 1, 2)", "act": "solve", "id": "s", "tex": "A(1, 1, 0),\\;\\; B(2, 0, 1),\\;\\; C(0, 1, 2)", "role": "data" },
+      { "word": "AB הוא", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "ab", "from": "A", "to": "B", "role": "text"} },
+      { "word": "AC הוא", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "ac", "from": "A", "to": "C", "role": "text"} },
+      { "word": "AC הוא", "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[1,1,0],[2,0,1],[1,0,3],[0,1,2]], "role": "data"} },
+      { "word": "AC הוא", "act": "solve", "id": "s", "tex": "\\underline{AB} = (1, -1, 1),\\;\\; \\underline{AC} = (-1, 0, 2)" },
+      { "word": "עם AB", "act": "solve", "id": "s", "tex": "a - b + c = 0" },
+      { "word": "עם AC", "act": "solve", "id": "s", "tex": "-a + 2c = 0" }
+    ]},
+    { "line": "מהשנייה a שווה 2c", "do": [
+      { "word": "מהשנייה a שווה 2c", "act": "solve", "id": "s", "tex": "a = 2c,\\;\\; b = a + c = 3c" },
+      { "word": "בוחרים c שווה 1", "act": "solve", "id": "s", "tex": "c = 1:\\;\\; \\underline{n} = (2, 3, 1)", "role": "result" },
+      { "word": "הנורמל (2, 3, 1)", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "n", "from": [1,0.5,1.5], "to": [2,2,2], "label": "(2, 3, 1)", "side": "l", "role": "result"} },
+      { "word": "הנורמל (2, 3, 1)", "act": "step", "id": "sc", "step": "right", "args": {"at": [1,0.5,1.5], "a": [2,2,2], "b": [2,0,1], "delay": 0.5} }
+    ]},
+    { "line": "ואז המשוואה: 2x", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"x": [0,2.3], "y": [0,2.6], "z": [0,3.3], "az": 10, "el": 25} },
+      { "act": "step", "id": "sc", "step": "axes" },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[1,1,0],[2,0,1],[1,0,3],[0,1,2]], "role": "data"} },
+      { "act": "step", "id": "sc", "step": "points", "args": {"pts": {"A": [1,1,0], "B": [2,0,1], "C": [0,1,2]}, "pos": {"A": "w", "B": "sw", "C": "nw"}} },
+      { "act": "step", "id": "sc", "step": "arrow", "args": {"key": "n", "from": [1,0.5,1.5], "to": [2,2,2], "label": "(2, 3, 1)", "side": "l", "role": "result"} },
+      { "word": "ואז המשוואה", "act": "solve", "id": "s", "tex": "2x + 3y + z + D = 0" },
+      { "word": "מציבים את A", "act": "solve", "id": "s", "tex": "A:\\;\\; 2 + 3 + 0 + D = 0,\\;\\; D = -5" },
+      { "word": "המישור: 2x", "act": "solve", "id": "s", "tex": "2x + 3y + z = 5", "role": "result" },
+      { "word": "עם C", "act": "solve", "id": "s", "tex": "B:\\; 4 + 0 + 1 = 5\\;\\checkmark\\quad C:\\; 0 + 3 + 2 = 5\\;\\checkmark", "role": "accent" }
+    ]},
+    { "line": "מי שמכיר מכפלה וקטורית", "do": [
+      { "word": "מי שמכיר מכפלה וקטורית", "act": "text", "id": "cross", "text": "מכפלה וקטורית: רק לבדיקה בצד", "role": "muted" },
+      { "word": "אבל הנימוק בבגרות", "act": "text", "id": "why", "text": "בבגרות: שתי משוואות המכפלה הסקלרית", "role": "accent" }
+    ]},
+    { "line": "ואיך מוצאים איפה ישר חותך מישור?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "ישר ומישור" }
+    ]},
+    { "line": "מציבים את הנקודה הכללית של הישר במשוואת", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"az": 120, "el": 20, "margin": 50, "fit": [[0.3,-0.6,6.2],[1.7,-0.6,3.4],[1.7,0.6,0.6],[0.3,0.6,3.4],[-0.5,-1.5,0],[2,1,5]]} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[0.3,-0.6,6.2],[1.7,-0.6,3.4],[1.7,0.6,0.6],[0.3,0.6,3.4]], "role": "data"} },
+      { "word": "הישר (0, מינוס 1, 1)", "act": "tex", "id": "l", "tex": "\\ell:\\;\\; (0, -1, 1) + t\\,(1, 1, 2)", "role": "data" },
+      { "word": "הישר (0, מינוס 1, 1)", "act": "step", "id": "sc", "step": "line", "args": {"key": "l", "through": [0,-1,1], "dir": [1,1,2], "t": [-0.5,2], "label": "\\ell", "side": "l", "role": "accent"} },
+      { "word": "והמישור 2x", "act": "tex", "id": "p", "tex": "2x + 3y + z = 5", "role": "data" },
+      { "word": "הנקודה הכללית היא", "act": "step", "id": "sc", "step": "dot", "args": {"key": "q", "at": [0,-1,1], "label": "t = 0", "pos": "w", "role": "result"} },
+      { "word": "הנקודה הכללית היא", "act": "solve", "id": "s", "tex": "(t,\\;\\; -1 + t,\\;\\; 1 + 2t)" },
+      { "word": "מציבים: 2t", "act": "solve", "id": "s", "tex": "2t + 3(-1 + t) + 1 + 2t = 5" },
+      { "word": "זה 7t", "act": "solve", "id": "s", "tex": "7t - 2 = 5,\\;\\; t = 1" },
+      { "word": "והנקודה (1, 0, 3)", "act": "step", "id": "sc", "step": "dot", "args": {"key": "q", "at": [1,0,3], "label": "(1, 0, 3)", "pos": "w", "role": "result"} },
+      { "word": "והנקודה (1, 0, 3)", "act": "solve", "id": "s", "tex": "(1, 0, 3)", "role": "result" }
+    ]},
+    { "line": "ומה אם t נעלם מהמשוואה?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"x": [-2,2], "y": [-2,2], "z": [0,2.4]} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[2,-2,0],[2,2,0],[-2,2,0],[-2,-2,0]], "role": "data"} },
+      { "act": "text", "id": "q", "text": "$t$ נעלם מהמשוואה:", "role": "muted" }
+    ]},
+    { "line": "אם נשאר שקר כמו 0 שווה 5", "do": [
+      { "word": "הישר מקביל למישור", "act": "step", "id": "sc", "step": "seg", "args": {"key": "up", "from": [-1.6,1.2,1.3], "to": [1.6,1.8,1.3], "role": "accent", "label": "\\ell", "side": "l", "at": 0.95} },
+      { "word": "הישר מקביל למישור", "act": "text", "id": "par", "text": "$0 = 5$ (שקר): מקביל למישור" },
+      { "word": "הישר מוכל במישור", "act": "step", "id": "sc", "step": "seg", "args": {"key": "in", "from": [1.6,-1.6,0], "to": [-0.8,1.6,0], "role": "result"} },
+      { "word": "הישר מוכל במישור", "act": "text", "id": "in", "text": "$5 = 5$ (אמת): מוכל במישור" },
+      { "word": "וקטור הכיוון ניצב לנורמל", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "n", "from": [0,0,0], "to": [0,0,2.2], "label": "\\underline{n}", "side": "l", "role": "result"} },
+      { "word": "וקטור הכיוון ניצב לנורמל", "act": "step", "id": "sc", "step": "right", "args": {"at": [0,0,0], "a": [0,0,1], "b": [1.6,-1.6,0], "delay": 0.4} },
+      { "word": "וקטור הכיוון ניצב לנורמל", "act": "tex", "id": "perp", "tex": "\\underline{u}\\cdot\\underline{n} = 0", "role": "accent" },
+      { "word": "למשל (1, מינוס 1, 1)", "act": "solve", "id": "s", "tex": "(1, -1, 1)\\cdot(2, 3, 1) = 2 - 3 + 1 = 0" }
+    ]},
+    { "line": "ואיך מחשבים זווית בין ישר למישור?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"margin": 50, "fit": [[1.6,-1.6,0],[1.6,1.6,0],[-1.6,1.6,0],[-1.6,-1.6,0],[0,0,1.7],[-0.6,1,1.2],[0.15,-0.25,-0.3]]} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[1.6,-1.6,0],[1.6,1.6,0],[-1.6,1.6,0],[-1.6,-1.6,0]], "role": "data"} },
+      { "act": "step", "id": "sc", "step": "seg", "args": {"key": "l", "from": [0.15,-0.25,-0.3], "to": [-0.6,1,1.2], "role": "accent", "label": "\\ell", "side": "r", "at": 0.95} }
+    ]},
+    { "line": "דרך הנורמל, וזה המקום", "do": [
+      { "word": "דרך הנורמל", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "n", "from": [0,0,0], "to": [0,0,1.6], "label": "\\underline{n}", "side": "l", "role": "result"} },
+      { "word": "הזווית בין הישר לנורמל", "act": "step", "id": "sc", "step": "angle", "args": {"key": "a2", "at": [0,0,0], "a": [0,0,1], "b": [-0.6,1,1.2], "label": "90^\\circ - \\theta", "r": 46, "role": "result"} },
+      { "word": "הזווית בין הישר למישור", "act": "step", "id": "sc", "step": "seg", "args": {"key": "pr", "from": [0,0,0], "to": [-0.6,1,0], "role": "muted", "dashed": true} },
+      { "word": "הזווית בין הישר למישור", "act": "step", "id": "sc", "step": "seg", "args": {"key": "dr", "from": [-0.6,1,1.2], "to": [-0.6,1,0], "role": "muted", "dashed": true} },
+      { "word": "הזווית בין הישר למישור", "act": "step", "id": "sc", "step": "angle", "args": {"key": "a1", "at": [0,0,0], "a": [-0.6,1,0], "b": [-0.6,1,1.2], "label": "\\theta", "r": 60, "role": "accent"} },
+      { "word": "במקום קוסינוס מקבלים סינוס", "act": "tex", "id": "cs", "tex": "\\cos(90^\\circ - \\theta) = \\sin\\theta", "role": "accent" },
+      { "word": "סינוס הזווית שווה", "act": "tex", "id": "sin", "tex": "\\sin\\theta = \\dfrac{[[|\\underline{u}\\cdot\\underline{n}|]]}{[[|\\underline{u}|\\,|\\underline{n}|]]}", "role": "data", "big": true },
+      { "word": "הערך המוחלט של המכפלה", "act": "part", "id": "sin", "n": 1 },
+      { "word": "חלקי מכפלת האורכים", "act": "part", "id": "sin", "n": 2 }
+    ]},
+    { "line": "לישר שלנו", "do": [
+      { "word": "שזה 7", "act": "solve", "id": "s", "tex": "(1, 1, 2)\\cdot(2, 3, 1) = 2 + 3 + 2 = 7" },
+      { "word": "שורש 6 ושורש 14", "act": "solve", "id": "s", "tex": "|\\underline{u}| = \\sqrt6,\\;\\; |\\underline{n}| = \\sqrt{14}" },
+      { "word": "סינוס שווה 7 חלקי", "act": "solve", "id": "s", "tex": "\\sin\\theta = \\tfrac{7}{\\sqrt{84}} \\approx 0.764" },
+      { "word": "49.8 מעלות", "act": "solve", "id": "s", "tex": "\\theta \\approx 49.8^\\circ", "role": "result" }
+    ]}
+  ]
+}

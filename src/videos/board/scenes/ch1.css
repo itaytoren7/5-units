@@ -1,0 +1,13 @@
+/* Chapter 1 scenes (1ג/1ד): dominoes that tip over, beads on a string. */
+
+.vb-ch1-domino { transform-box: fill-box; transform-origin: right bottom; }
+.vb-ch1-domino rect { fill: color-mix(in srgb, currentColor 20%, transparent); stroke: currentColor; stroke-width: 2.5; transition: color calc(300ms / var(--vb-rate)) ease; }
+.vb-ch1-domino line { stroke: currentColor; stroke-width: 2; }
+.vb-ch1-domino circle { fill: currentColor; }
+/* a domino tips over its bottom-right corner until it rests on the next one (--rot) */
+.vb-ch1-fall { animation: vb-ch1-fall calc(520ms / var(--vb-rate)) cubic-bezier(0.55, 0, 0.9, 0.6) both; }
+@keyframes vb-ch1-fall { from { transform: rotate(0deg); } to { transform: rotate(var(--rot)); } }
+:root[data-motion='reduced'] .vb-ch1-fall { animation-duration: 1ms; }
+@media (prefers-reduced-motion: reduce) { .vb-ch1-fall { animation-duration: 1ms; } }
+
+.vb-ch1-bead { fill: color-mix(in srgb, currentColor 14%, #10131a); stroke: currentColor; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transition: color calc(300ms / var(--vb-rate)) ease; }

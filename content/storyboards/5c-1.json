@@ -1,0 +1,167 @@
+{
+  "id": "5c-1",
+  "subchapter": "5ג",
+  "title": "הוצאת שורשים: נוסחה, מצולע ושורשי היחידה",
+  "sections": ["פתיחה", "הנוסחה לשורשים", "דוגמה 1: z בשלישית שווה 8i", "המשמעות הגאומטרית", "דוגמה 2: z ברביעית שווה מינוס 16", "שורשי היחידה", "משוואות עם הצבה"],
+  "beats": [
+    { "line": "בפעם שעברה העלינו בחזקה", "do": [
+      { "act": "title", "text": "שורשים ומקומות גאומטריים", "sub": "תת-פרק 5ג" }
+    ]},
+    { "line": "כן, וכאן מחכה הפתעה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-3, 3], "y": [-2.6, 2.6] } },
+      { "word": "ל-x בשלישית שווה 8", "act": "tex", "id": "q", "tex": "x^3 = 8", "role": "data", "big": true },
+      { "word": "יש פתרון אחד", "act": "step", "id": "g", "step": "point", "args": { "name": "a", "at": [2, 0], "tex": "2", "pos": "ne", "role": "data" } },
+      { "word": "יש פתרון אחד", "act": "text", "id": "re", "text": "בממשיים: פתרון אחד", "role": "data" },
+      { "word": "במספרים מרוכבים יש שלושה", "act": "step", "id": "g", "step": "circle", "args": { "c": [0, 0], "r": 2, "role": "muted", "dashed": true } },
+      { "word": "במספרים מרוכבים יש שלושה", "act": "step", "id": "g", "step": "roots", "args": { "n": 3, "r": 2, "start": 0, "gap": 0.5 } },
+      { "word": "במספרים מרוכבים יש שלושה", "act": "text", "id": "c", "text": "במרוכבים: שלושה", "role": "result" },
+      { "word": "למשוואה ממעלה n", "act": "text", "id": "n", "text": "ממעלה $n$: בדיוק $n$ פתרונות", "role": "accent" }
+    ]},
+
+    { "line": "אז איך מוצאים אותם?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "הנוסחה לשורשים", "role": "muted" }
+    ]},
+    { "line": "כותבים את w בהצגה קוטבית", "do": [
+      { "act": "tex", "id": "eq", "tex": "z^n = w", "role": "data" },
+      { "word": "R cis פי", "act": "tex", "id": "w", "tex": "w = R\\operatorname{cis}\\varphi", "role": "data" },
+      { "word": "ואז השורשים הם", "act": "tex", "id": "f", "tex": "z_k = [[\\sqrt[n]{R}]]\\;[[\\operatorname{cis}\\dfrac{\\varphi + 360^\\circ k}{n}]]", "role": "text", "big": true },
+      { "word": "השורש ה-n-י של R", "act": "part", "id": "f", "n": 1 },
+      { "word": "השורש ה-n-י של R", "act": "mark", "id": "f", "n": 1, "role": "data" },
+      { "word": "כפול cis של פי ועוד 360k", "act": "part", "id": "f", "n": 2 },
+      { "word": "כפול cis של פי ועוד 360k", "act": "mark", "id": "f", "n": 2, "role": "accent" },
+      { "word": "כאשר k מקבל את הערכים", "act": "tex", "id": "k", "tex": "k = 0,\\, 1,\\, \\ldots,\\, n - 1", "role": "result" }
+    ]},
+    { "line": "למה 360k?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "למה $360^\\circ k$?", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-3, 3], "y": [-3, 3], "numbers": false } }
+    ]},
+    { "line": "כי אותו מספר w אפשר לכתוב", "do": [
+      { "act": "step", "id": "g", "step": "point", "args": { "name": "w", "at": [0, 2.6], "vec": true, "tex": "w", "pos": "e" } },
+      { "word": "עם זווית פי", "act": "step", "id": "g", "step": "arc", "args": { "from": 0, "to": 90, "r": 40, "role": "data", "tex": "\\varphi", "labelAt": 0.45 } },
+      { "word": "עם זווית פי", "act": "text", "id": "a", "text": "אותו $w$ ($\\varphi = 90^\\circ$), שלוש זוויות:", "role": "data" },
+      { "word": "או פי ועוד 360", "act": "step", "id": "g", "step": "arc", "args": { "from": 0, "to": 450, "r": 66, "role": "accent", "tex": "\\varphi + 360^\\circ", "labelAt": 0.5, "dist": 34 } },
+      { "word": "או פי ועוד 720", "act": "step", "id": "g", "step": "arc", "args": { "from": 0, "to": 810, "r": 92, "role": "result", "tex": "\\varphi + 720^\\circ", "labelAt": 0.42, "dist": 40 } },
+      { "word": "או פי ועוד 720", "act": "tex", "id": "three", "tex": "\\varphi,\\;\\; \\varphi + 360^\\circ,\\;\\; \\varphi + 720^\\circ" },
+      { "word": "כשמחלקים ב-n", "act": "step", "id": "g", "step": "dim" },
+      { "word": "כשמחלקים ב-n", "act": "step", "id": "g", "step": "ray", "args": { "angle": 30, "role": "data", "tex": "30^\\circ", "pos": "s", "frac": 0.8 } },
+      { "word": "כשמחלקים ב-n", "act": "solve", "id": "s", "tex": "n = 3:\\;\\; 30^\\circ,\\;\\; 150^\\circ,\\;\\; 270^\\circ", "role": "result" },
+      { "word": "מקבלים זוויות שונות", "act": "step", "id": "g", "step": "ray", "args": { "angle": 150, "role": "accent", "tex": "150^\\circ", "pos": "s", "frac": 0.8 } },
+      { "word": "מקבלים זוויות שונות", "act": "step", "id": "g", "step": "ray", "args": { "angle": 270, "role": "result", "tex": "270^\\circ", "pos": "e", "frac": 0.8, "delay": 0.5 } },
+      { "word": "זה מקור כל הפתרונות הנוספים", "act": "text", "id": "src", "text": "מחלקים ב-$n$: זוויות שונות", "role": "accent" }
+    ]},
+
+    { "line": "8i הוא 8 cis 90", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "q", "tex": "z^3 = 8i", "role": "data", "big": true },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-3, 3], "y": [-2.6, 2.8] } },
+      { "act": "try", "hint": "כתבו את $8i$ בהצגה קוטבית, והציבו בנוסחה" },
+      { "act": "solve", "id": "s", "tex": "8i = 8\\operatorname{cis}90^\\circ" },
+      { "word": "השורש השלישי של 8 הוא 2", "act": "solve", "id": "s", "tex": "\\sqrt[3]{8} = 2" },
+      { "word": "השורש השלישי של 8 הוא 2", "act": "step", "id": "g", "step": "circle", "args": { "c": [0, 0], "r": 2, "role": "muted", "dashed": true } },
+      { "word": "90 חלקי 3 זה 30", "act": "step", "id": "g", "step": "arc", "args": { "from": 0, "to": 30, "r": 44, "role": "data", "tex": "30^\\circ" } },
+      { "word": "כלומר 120", "act": "solve", "id": "s", "tex": "\\theta_k = 30^\\circ + 120^\\circ k" },
+      { "word": "מקבלים 30, 150 ו-270", "act": "step", "id": "g", "step": "roots", "args": { "n": 3, "r": 2, "start": 30, "arcs": true, "gap": 0.6 } }
+    ]},
+    { "line": "אז הפתרונות הם 2 cis 30", "do": [
+      { "act": "solve", "id": "s", "tex": "z = 2\\operatorname{cis}30^\\circ,\\; 2\\operatorname{cis}150^\\circ,\\; 2\\operatorname{cis}270^\\circ" }
+    ]},
+    { "line": "ובהצגה אלגברית: שורש 3 ועוד i", "do": [
+      { "act": "step", "id": "g", "step": "point", "args": { "at": [1.732, 1], "dot": false, "tex": "\\sqrt3 + i", "pos": "ne", "role": "result" } },
+      { "word": "מינוס שורש 3 ועוד i", "act": "step", "id": "g", "step": "point", "args": { "at": [-1.732, 1], "dot": false, "tex": "-\\sqrt3 + i", "pos": "nw", "role": "result" } },
+      { "word": "ומינוס 2i", "act": "step", "id": "g", "step": "point", "args": { "at": [0, -2], "dot": false, "tex": "-2i", "pos": "se", "role": "result" } },
+      { "word": "ומינוס 2i", "act": "solve", "id": "s", "tex": "= \\sqrt3 + i,\\;\\; -\\sqrt3 + i,\\;\\; -2i", "role": "result" },
+      { "word": "בדיקה מהירה", "act": "solve", "id": "s", "tex": "(-2i)^3 = -8\\,i^3 = -8(-i) = 8i \\;\\checkmark", "role": "accent" }
+    ]},
+
+    { "line": "ומה רואים כשמציירים אותם?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "המשמעות הגאומטרית", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-3, 3], "y": [-2.6, 2.8], "numbers": false } }
+    ]},
+    { "line": "כל השורשים באותו מרחק מהראשית", "do": [
+      { "act": "step", "id": "g", "step": "roots", "args": { "n": 3, "r": 2, "start": 30, "vec": true, "gap": 0.3 } },
+      { "word": "אז הם על מעגל", "act": "step", "id": "g", "step": "circle", "args": { "c": [0, 0], "r": 2, "role": "data" } },
+      { "word": "אז הם על מעגל", "act": "text", "id": "c", "text": "אותו מרחק מהראשית: על מעגל", "role": "data" },
+      { "word": "באותו הפרש, 360 חלקי n", "act": "step", "id": "g", "step": "arc", "args": { "from": 30, "to": 150, "r": 40, "role": "accent", "tex": "120^\\circ" } },
+      { "word": "באותו הפרש, 360 חלקי n", "act": "text", "id": "d", "text": "הפרש קבוע: $360^\\circ / n$", "role": "accent" },
+      { "word": "מצולע משוכלל", "act": "step", "id": "g", "step": "polygon", "args": { "fill": 0.16, "role": "result" } },
+      { "word": "מצולע משוכלל", "act": "text", "id": "p", "text": "קודקודים של מצולע משוכלל", "role": "result" },
+      { "word": "ארבעה, ריבוע", "act": "step", "id": "g", "step": "reset" },
+      { "word": "ארבעה, ריבוע", "act": "step", "id": "g", "step": "circle", "args": { "c": [0, 0], "r": 2, "role": "muted", "dashed": true } },
+      { "word": "ארבעה, ריבוע", "act": "step", "id": "g", "step": "roots", "args": { "n": 4, "r": 2, "start": 45, "gap": 0.15 } },
+      { "word": "ארבעה, ריבוע", "act": "step", "id": "g", "step": "polygon", "args": { "fill": 0.16, "role": "accent", "delay": 0.5 } },
+      { "word": "שישה, משושה", "act": "step", "id": "g", "step": "reset" },
+      { "word": "שישה, משושה", "act": "step", "id": "g", "step": "circle", "args": { "c": [0, 0], "r": 2, "role": "muted", "dashed": true } },
+      { "word": "שישה, משושה", "act": "step", "id": "g", "step": "roots", "args": { "n": 6, "r": 2, "start": 0, "gap": 0.12 } },
+      { "word": "שישה, משושה", "act": "step", "id": "g", "step": "polygon", "args": { "fill": 0.16, "role": "data", "delay": 0.7 } }
+    ]},
+    { "line": "ובבגרות אוהבים לשאול על השטח", "do": [
+      { "act": "step", "id": "g", "step": "reset" },
+      { "act": "step", "id": "g", "step": "circle", "args": { "c": [0, 0], "r": 2, "role": "muted", "dashed": true } },
+      { "act": "step", "id": "g", "step": "roots", "args": { "n": 3, "r": 2, "start": 30, "gap": 0.15 } },
+      { "act": "step", "id": "g", "step": "polygon", "args": { "fill": 0.16, "role": "result", "delay": 0.4 } },
+      { "word": "חסום במעגל עם רדיוס 2", "act": "step", "id": "g", "step": "seg", "args": { "from": "O", "to": "z2", "role": "data", "tex": "2", "pos": "e" } },
+      { "word": "הצלע היא המרחק", "act": "step", "id": "g", "step": "seg", "args": { "from": "z1", "to": "z0", "role": "accent", "tex": "2\\sqrt3", "pos": "n", "frac": 0.3 } },
+      { "word": "כלומר 2 שורש 3", "act": "solve", "id": "s", "tex": "a = |z_0 - z_1| = 2\\sqrt3" },
+      { "word": "הוא 3 שורש 3", "act": "solve", "id": "s", "tex": "S = \\dfrac{\\sqrt3}{4}\\,a^2 = \\dfrac{\\sqrt3}{4} \\cdot 12 = 3\\sqrt3", "role": "result" }
+    ]},
+
+    { "line": "אני מנסה. מינוס 16 הוא 16 cis 180", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "q", "tex": "z^4 = -16", "role": "data", "big": true },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-3, 3], "y": [-2.6, 2.6] } },
+      { "word": "מינוס 16 הוא", "act": "try", "hint": "כתבו את $-16$ בהצגה קוטבית" },
+      { "word": "מינוס 16 הוא", "act": "solve", "id": "s", "tex": "-16 = 16\\operatorname{cis}180^\\circ" },
+      { "word": "השורש הרביעי של 16 הוא 2", "act": "solve", "id": "s", "tex": "\\sqrt[4]{16} = 2" },
+      { "word": "השורש הרביעי של 16 הוא 2", "act": "step", "id": "g", "step": "circle", "args": { "c": [0, 0], "r": 2, "role": "muted", "dashed": true } },
+      { "word": "180 חלקי 4 זה 45", "act": "step", "id": "g", "step": "arc", "args": { "from": 0, "to": 45, "r": 40, "role": "data", "tex": "45^\\circ" } },
+      { "word": "אז 45, 135, 225, 315", "act": "step", "id": "g", "step": "roots", "args": { "n": 4, "r": 2, "start": 45, "arcs": true, "gap": 0.5 } },
+      { "word": "אז 45, 135, 225, 315", "act": "solve", "id": "s", "tex": "\\theta = 45^\\circ,\\; 135^\\circ,\\; 225^\\circ,\\; 315^\\circ" }
+    ]},
+    { "line": "מושלם. ובהצגה אלגברית", "do": [
+      { "word": "פלוס-מינוס שורש 2", "act": "solve", "id": "s", "tex": "z = \\pm\\sqrt2 \\pm \\sqrt2\\,i", "role": "result" },
+      { "word": "ריבוע עם צלע", "act": "step", "id": "g", "step": "polygon", "args": { "fill": 0.16, "role": "result" } },
+      { "word": "ריבוע עם צלע", "act": "step", "id": "g", "step": "seg", "args": { "from": "z1", "to": "z0", "role": "accent", "tex": "2\\sqrt2", "pos": "n", "frac": 0.3 } },
+      { "word": "ושטח 8", "act": "solve", "id": "s", "tex": "a = 2\\sqrt2,\\;\\; S = a^2 = 8", "role": "result" }
+    ]},
+
+    { "line": "מקרה מיוחד: z בחזקת n שווה 1", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "שורשי היחידה", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-1.3, 1.8], "y": [-1.2, 2], "numbers": false } },
+      { "act": "tex", "id": "f", "tex": "z^n = 1", "role": "data", "big": true },
+      { "word": "על מעגל היחידה", "act": "step", "id": "g", "step": "circle", "args": { "c": [0, 0], "r": 1, "role": "muted", "dashed": true } },
+      { "word": "על מעגל היחידה", "act": "step", "id": "g", "step": "roots", "args": { "n": 6, "r": 1, "start": 0, "vec": true, "gap": 0.25 } },
+      { "word": "ואחד מהם תמיד 1", "act": "step", "id": "g", "step": "point", "args": { "at": [1, 0], "tex": "1", "pos": "se", "role": "result", "r": 8 } },
+      { "word": "ואחד מהם תמיד 1", "act": "text", "id": "one", "text": "על מעגל היחידה, ואחד מהם $1$", "role": "data" },
+      { "word": "סכום כל השורשים הוא אפס", "act": "step", "id": "g", "step": "dim" },
+      { "word": "סכום כל השורשים הוא אפס", "act": "step", "id": "g", "step": "chain", "args": { "of": ["z0", "z1", "z2", "z3", "z4", "z5"] } },
+      { "word": "סכום כל השורשים הוא אפס", "act": "tex", "id": "sum", "tex": "z_0 + z_1 + \\cdots + z_{n-1} = 0", "role": "result" },
+      { "word": "כש-n לפחות 2", "act": "text", "id": "n", "text": "כש-$n \\ge 2$", "role": "muted" },
+      { "word": "ומבטלים זה את זה", "act": "text", "id": "f2", "text": "כוחות שווים: מתבטלים", "role": "accent" }
+    ]},
+
+    { "line": "ומה אם המשוואה מסובכת יותר?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "משוואות עם הצבה", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-2.6, 2.6], "y": [-2.4, 2.4], "numbers": false } }
+    ]},
+    { "line": "לפעמים יש משוואה כמו z בשישית", "do": [
+      { "word": "z בשישית פחות 9 z בשלישית", "act": "tex", "id": "q", "tex": "z^6 - 9z^3 + 8 = 0", "role": "data", "big": true },
+      { "word": "מציבים t שווה z בשלישית", "act": "solve", "id": "s", "tex": "t = z^3:\\;\\; t^2 - 9t + 8 = 0" },
+      { "word": "הפתרונות הם t שווה 1", "act": "solve", "id": "s", "tex": "t = 1,\\;\\; t = 8" },
+      { "word": "z בשלישית שווה 1, ו-z", "act": "solve", "id": "s", "tex": "z^3 = 1,\\;\\; z^3 = 8" },
+      { "word": "z בשלישית שווה 1, ו-z", "act": "step", "id": "g", "step": "circle", "args": { "c": [0, 0], "r": 1, "role": "muted", "dashed": true } },
+      { "word": "z בשלישית שווה 1, ו-z", "act": "step", "id": "g", "step": "circle", "args": { "c": [0, 0], "r": 2, "role": "muted", "dashed": true, "delay": 0.3 } },
+      { "word": "כל אחת נותנת שלושה שורשים", "act": "step", "id": "g", "step": "roots", "args": { "n": 3, "r": 1, "start": 0, "prefix": "a", "role": "data", "gap": 0.3 } },
+      { "word": "כל אחת נותנת שלושה שורשים", "act": "step", "id": "g", "step": "polygon", "args": { "prefix": "a", "role": "data", "fill": 0.14, "delay": 0.9 } },
+      { "word": "כל אחת נותנת שלושה שורשים", "act": "step", "id": "g", "step": "roots", "args": { "n": 3, "r": 2, "start": 0, "prefix": "b", "role": "accent", "gap": 0.3, "delay": 1.4 } },
+      { "word": "כל אחת נותנת שלושה שורשים", "act": "step", "id": "g", "step": "polygon", "args": { "prefix": "b", "role": "accent", "fill": 0.1, "delay": 2.3 } },
+      { "word": "ובסך הכול שישה", "act": "solve", "id": "s", "tex": "3 + 3 = 6", "role": "result" },
+      { "word": "בדיוק כמו המעלה", "act": "text", "id": "deg", "text": "שישה שורשים, כמו המעלה", "role": "accent" }
+    ]}
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "7a-3",
+  "subchapter": "7א",
+  "title": "דוגמה בסגנון בגרות, טעויות וסיכום",
+  "sections": ["דוגמה בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 7א"],
+  "beats": [
+    { "line": "ועכשיו סעיף כמו בשאלה 1", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "סעיף כמו בשאלה 1", "role": "muted" },
+      { "word": "מרחק 60", "act": "text", "id": "d", "text": "מ-A ל-B: 60 ק״מ", "role": "data" },
+      { "word": "הגדיל את מהירותו ב-5", "act": "text", "id": "v", "text": "בחזרה: מהירות גדולה ב-5 קמ״ש", "role": "data" },
+      { "word": "שעה פחות מההלוך", "act": "text", "id": "t", "text": "החזרה קצרה בשעה מההלוך", "role": "data" },
+      { "word": "סעיף א", "act": "text", "id": "a", "text": "א. מצאו את מהירות הרוכב בהלוך" },
+      { "end": true, "act": "try", "hint": "הלוך: $v$, חזור: $v + 5$. ההלוך ארוך יותר בשעה" }
+    ]},
+    { "line": "מהירות ההלוך v. זמן ההלוך", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "tb", "scene": "rateTable", "props": { "cols": ["מהירות", "זמן", "דרך"], "rows": ["הלוך", "חזור"] } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 0, "tex": "v", "role": "data" } },
+      { "word": "זמן ההלוך 60", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 2, "tex": "60", "role": "data" } },
+      { "word": "זמן ההלוך 60", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 1, "tex": "\\dfrac{60}{v}", "role": "accent" } },
+      { "word": "זמן החזור", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 2, "tex": "60", "role": "data" } },
+      { "word": "זמן החזור", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 0, "tex": "v + 5", "role": "data" } },
+      { "word": "60 חלקי v ועוד 5", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 1, "tex": "\\dfrac{60}{v + 5}", "role": "accent" } },
+      { "word": "ההלוך ארוך יותר", "act": "step", "id": "tb", "step": "row", "args": { "r": 0, "role": "result" } }
+    ]},
+    { "line": "אז 60 חלקי v, פחות", "do": [
+      { "act": "tex", "id": "eq", "tex": "\\dfrac{60}{v} - \\dfrac{60}{v + 5} = 1", "role": "data", "big": true },
+      { "word": "כפל במכנה המשותף", "act": "solve", "id": "s", "tex": "60(v + 5) - 60v = v(v + 5)" },
+      { "word": "המשוואה: v בריבוע", "act": "solve", "id": "s", "tex": "v^2 + 5v - 300 = 0" },
+      { "word": "פירוק", "act": "solve", "id": "s", "tex": "(v + 20)(v - 15) = 0" },
+      { "word": "השלילי נפסל", "act": "solve", "id": "s", "text": "$v = -20$: שלילי, נפסל", "role": "error" },
+      { "word": "מהירות ההלוך 15", "act": "solve", "id": "s", "tex": "v = 15", "role": "result" },
+      { "word": "מהירות ההלוך 15", "act": "step", "id": "tb", "step": "plain" },
+      { "word": "מהירות ההלוך 15", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 0, "tex": "15", "role": "result" } },
+      { "word": "מהירות ההלוך 15", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 0, "tex": "20", "role": "result" } },
+      { "word": "זמן ההלוך 4", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 1, "tex": "4", "role": "result" } },
+      { "word": "זמן החזור 3", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 1, "tex": "3", "role": "result" } }
+    ]},
+    { "line": "סעיף ב: מהי המהירות הממוצעת", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "b", "text": "ב. המהירות הממוצעת בכל הנסיעה?", "role": "muted" },
+      { "act": "scene", "id": "tb", "scene": "rateTable", "props": { "cols": ["מהירות", "זמן", "דרך"], "rows": ["הלוך", "חזור", "כולל"] } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 0, "tex": "15", "role": "data" } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 1, "tex": "4", "role": "data" } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 2, "tex": "60", "role": "data" } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 0, "tex": "20", "role": "data" } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 1, "tex": "3", "role": "data" } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 2, "tex": "60", "role": "data" } },
+      { "word": "הלוך וחזור", "act": "step", "id": "tb", "step": "row", "args": { "r": 2, "role": "accent" } }
+    ]},
+    { "line": "ממוצע של 15 ו-20", "do": [
+      { "word": "ממוצע", "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 0, "tex": "17.5", "role": "omer" } },
+      { "word": "17.5", "act": "mistake", "id": "m", "tex": "\\dfrac{15 + 20}{2} = 17.5" }
+    ]},
+    { "line": "זו הטעות הכי נפוצה בסעיף כזה", "do": [
+      { "word": "זו הטעות", "act": "cross", "id": "m" },
+      { "word": "הדרך הכוללת חלקי הזמן הכולל", "act": "text", "id": "rule", "text": "ממוצעת: דרך כוללת חלקי זמן כולל", "role": "accent" },
+      { "word": "הדרך 120", "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 2, "tex": "120", "role": "result" } },
+      { "word": "הזמן 7", "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 1, "tex": "7", "role": "result" } },
+      { "word": "120 חלקי 7", "act": "fix", "id": "m", "tex": "\\dfrac{120}{7} \\approx 17.14" },
+      { "word": "120 חלקי 7", "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 0, "tex": "\\tfrac{120}{7}", "role": "result" } },
+      { "word": "פחות מ-17.5", "act": "text", "id": "why", "text": "יותר זמן במהירות האיטית", "role": "muted" }
+    ]},
+    { "line": "סעיף ג: באותו רגע", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "c", "text": "ג. מתי נפגשו, ובאיזה מרחק מ-A?", "role": "muted" },
+      { "act": "scene", "id": "road", "scene": "roadTrip", "props": { "length": 60, "tick": 10, "ends": ["A", "B"] } },
+      { "word": "יצא מ-A", "act": "step", "id": "road", "step": "car", "args": { "id": "r", "at": 0, "speed": 15, "dir": 1, "label": "v_1 = 15", "role": "data" } },
+      { "word": "יצא מ-B אופנוע", "act": "step", "id": "road", "step": "car", "args": { "id": "m", "at": 60, "speed": 45, "dir": -1, "label": "v_2 = 45", "role": "accent" } }
+    ]},
+    { "line": "זה לקראת זה, אז 15t", "do": [
+      { "word": "15t ועוד 45t", "act": "solve", "id": "s", "tex": "15t + 45t = 60" },
+      { "word": "15t ועוד 45t", "act": "step", "id": "road", "step": "drive", "args": { "hours": 1, "dur": 3, "clock": "שעה" } },
+      { "word": "60t שווה 60", "act": "solve", "id": "s", "tex": "60t = 60" },
+      { "word": "t שווה שעה אחת", "act": "solve", "id": "s", "tex": "t = 1", "role": "result" },
+      { "word": "15 כפול 1", "act": "solve", "id": "s", "tex": "15 \\cdot 1 = 15", "role": "result" },
+      { "word": "15 כפול 1", "act": "step", "id": "road", "step": "dist", "args": { "id": "r", "tex": "15" } },
+      { "word": "15 כפול 1", "act": "step", "id": "road", "step": "dist", "args": { "id": "m", "tex": "45" } },
+      { "word": "15 קילומטר", "act": "step", "id": "road", "step": "mark", "args": { "at": 15, "tex": "15", "role": "result" } }
+    ]},
+    { "line": "מצוין. שימו לב שהסעיף הזה", "do": [
+      { "word": "השתמש בתשובה של סעיף א", "act": "text", "id": "use", "text": "השתמשנו בתשובה של סעיף א", "role": "accent" }
+    ]},
+
+    { "line": "אחת: יחידות מעורבות", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "80 \\cdot 45" },
+      { "word": "וזמן בדקות", "act": "cross", "id": "e1" },
+      { "word": "ממירים", "act": "fix", "id": "e1", "tex": "80 \\cdot 0.75" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\tfrac{s}{v+a} - \\tfrac{s}{v} = 1" },
+      { "word": "בכיוון ההפוך", "act": "cross", "id": "e2" },
+      { "word": "הזמן של האיטי פחות", "act": "fix", "id": "e2", "tex": "\\tfrac{s}{v} - \\tfrac{s}{v+a} = 1" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "\\tfrac{15 + 20}{2}" },
+      { "word": "כממוצע של מהירויות", "act": "cross", "id": "e3" },
+      { "word": "דרך כוללת חלקי זמן כולל", "act": "fix", "id": "e3", "tex": "\\tfrac{120}{7}" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "v = 15,\\;\\; v = 2" },
+      { "word": "שני פתרונות", "act": "cross", "id": "e4" },
+      { "word": "כמו v פחות 5", "act": "fix", "id": "e4", "tex": "2 - 5 < 0 \\;\\Rightarrow\\; v = 15" }
+    ]},
+    { "line": "כן, חמש: כששני גופים", "do": [
+      { "word": "חמש", "act": "mistake", "id": "e5", "tex": "45t = 15t" },
+      { "word": "הזמנים שלהם שונים", "act": "cross", "id": "e5" },
+      { "word": "t ועוד 2", "act": "fix", "id": "e5", "tex": "45t = 15(t + 2)" }
+    ]},
+
+    { "line": "אז מה לוקחים מכאן?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "דרך שווה מהירות כפול זמן, וכל שאלה", "do": [
+      { "act": "tex", "id": "f", "tex": "s = v \\cdot t", "role": "data" },
+      { "word": "וכל שאלה היא טבלה", "act": "text", "id": "b1", "text": "כל שאלה: טבלה. שתי עמודות, השלישית מהקשר" },
+      { "word": "והנתון שלא נוצל", "act": "text", "id": "b2", "text": "הנתון שלא נוצל: המשוואה" },
+      { "word": "במפגש הדרכים מצטברות", "act": "text", "id": "b3", "text": "מפגש: הדרכים מצטברות. השגה: הדרכים שוות" },
+      { "word": "איחור והקדמה", "act": "text", "id": "b4", "text": "איחור והקדמה: האיטי פחות המהיר" },
+      { "word": "פוסלים פתרון עם נימוק", "act": "text", "id": "b5", "text": "פוסלים עם נימוק, עונים במילים", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא: שאלות אחוזים", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

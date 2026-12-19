@@ -1,0 +1,112 @@
+{
+  "id": "1b-3",
+  "subchapter": "1ב",
+  "title": "דוגמאות בסגנון בגרות, טעויות וסיכום",
+  "sections": ["דוגמאות בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 1ב"],
+  "beats": [
+    { "line": "דוגמה ראשונה. סכום סדרה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "שאלה 1", "role": "muted" },
+      { "word": "הוא 12", "act": "tex", "id": "g1", "tex": "S = 12", "role": "data" },
+      { "word": "הוא 8", "act": "tex", "id": "g2", "tex": "a_1 = 8", "role": "data" },
+      { "word": "מצא את המנה", "act": "text", "id": "ask", "text": "מצא את $q$" }
+    ]},
+    { "line": "8 חלקי 1 פחות q שווה 12", "do": [
+      { "act": "solve", "id": "s", "tex": "\\dfrac{8}{1 - q} = 12" },
+      { "word": "אז 1 פחות q", "act": "solve", "id": "s", "tex": "1 - q = \\tfrac23" },
+      { "word": "ו-q שווה שליש", "act": "solve", "id": "s", "tex": "q = \\tfrac13", "role": "result" }
+    ]},
+    { "line": "נכון, ושליש באמת", "do": [
+      { "word": "בין מינוס 1", "act": "solve", "id": "s", "tex": "-1 < \\tfrac13 < 1 \\;\\checkmark", "role": "accent" },
+      { "word": "סעיף ב'", "act": "clear" },
+      { "word": "סעיף ב'", "act": "text", "id": "b", "text": "סעיף ב': מעלים כל איבר בריבוע. מה הסכום?", "role": "muted" },
+      { "word": "סעיף ב'", "act": "tex", "id": "g", "tex": "a_1 = 8,\\quad q = \\tfrac13", "role": "data" }
+    ]},
+    { "line": "זו סדרה הנדסית עם איבר ראשון 64", "do": [
+      { "word": "איבר ראשון 64", "act": "solve", "id": "s2", "tex": "a_1^2 = 64,\\quad q^2 = \\tfrac19" },
+      { "word": "64 חלקי שמונה", "act": "solve", "id": "s2", "tex": "S = \\dfrac{64}{1 - \\frac19} = \\dfrac{64}{\\frac89}" },
+      { "word": "64 כפול 9", "act": "solve", "id": "s2", "tex": "S = \\dfrac{64 \\cdot 9}{8}" },
+      { "word": "יוצא 72", "act": "solve", "id": "s2", "tex": "S = 72", "role": "result" }
+    ]},
+    { "line": "מצוין. דוגמה שנייה", "do": [
+      { "word": "דוגמה שנייה", "act": "clear" },
+      { "word": "דוגמה שנייה", "act": "text", "id": "q", "text": "שאלה 2", "role": "muted" },
+      { "word": "במקומות האי-זוגיים", "act": "text", "id": "d1", "text": "$S_1$: סכום האיברים במקומות האי-זוגיים", "role": "muted" },
+      { "word": "במקומות הזוגיים", "act": "text", "id": "d2", "text": "$S_2$: סכום האיברים במקומות הזוגיים", "role": "muted" },
+      { "word": "במקומות הזוגיים", "act": "tex", "id": "g", "tex": "S_1 = 3\\,S_2", "role": "data", "big": true },
+      { "word": "מצא את q", "act": "text", "id": "ask", "text": "מצא את $q$" },
+      { "end": true, "act": "try", "hint": "האי-זוגיים: $a_1,\\; a_1q^2,\\; a_1q^4, \\ldots$" }
+    ]},
+    { "line": "אממ", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "g", "tex": "S_1 = 3\\,S_2", "role": "data" },
+      { "act": "scene", "id": "r", "scene": "termRow", "props": { "count": 8, "ratio": "q" } },
+      { "word": "האי-זוגיים מתחילים", "act": "step", "id": "r", "step": "every", "args": { "k": 2, "start": 1 } },
+      { "word": "עם מנה q בריבוע", "act": "solve", "id": "s", "tex": "S_1 = \\dfrac{a_1}{1 - q^2}" },
+      { "word": "הזוגיים מתחילים", "act": "step", "id": "r", "step": "every", "args": { "k": 2, "start": 2 } },
+      { "word": "גם עם מנה", "act": "solve", "id": "s", "tex": "S_2 = \\dfrac{a_1 q}{1 - q^2}" }
+    ]},
+    { "line": "שני הסכומים מחולקים", "do": [
+      { "word": "נשאר a-1", "act": "solve", "id": "s", "tex": "\\dfrac{S_1}{S_2} = \\dfrac{a_1}{a_1 q} = \\dfrac1q" },
+      { "word": "וזה שווה 3", "act": "solve", "id": "s", "tex": "\\dfrac1q = 3" },
+      { "word": "אז q שווה שליש", "act": "solve", "id": "s", "tex": "q = \\tfrac13", "role": "result" }
+    ]},
+    { "line": "דוגמה שלישית", "do": [
+      { "word": "דוגמה שלישית", "act": "clear" },
+      { "word": "דוגמה שלישית", "act": "text", "id": "q", "text": "שאלה 3", "role": "muted" },
+      { "word": "כדור נופל", "act": "scene", "id": "ball", "scene": "bounce", "props": { "h0": 10, "q": 0.6 } },
+      { "word": "מגובה 10 מטר", "act": "step", "id": "ball", "step": "fall" },
+      { "word": "מגובה 10 מטר", "act": "tex", "id": "g", "tex": "h = 10,\\quad q = \\tfrac35", "role": "data" },
+      { "word": "לשלוש-חמישיות", "act": "step", "id": "ball", "step": "bounces", "args": { "upto": 3 } },
+      { "word": "כמה מטר", "act": "text", "id": "ask", "text": "כמה מטר עד שייעצר?" },
+      { "end": true, "act": "try", "hint": "כל קפיצה: פעם למעלה ופעם למטה" }
+    ]},
+    { "line": "10 למטה", "do": [
+      { "act": "tex", "id": "path", "tex": "[[10]] [[+ 6 + 6]] [[+ 3.6 + 3.6]] [[+ \\cdots]]", "role": "text" },
+      { "act": "part", "id": "path", "n": 1 },
+      { "word": "6 למעלה", "act": "part", "id": "path", "n": 2 },
+      { "word": "3.6 למעלה", "act": "part", "id": "path", "n": 3 },
+      { "word": "3.6 למעלה", "act": "step", "id": "ball", "step": "bounces", "args": { "upto": 9 } },
+      { "end": true, "act": "part", "id": "path", "n": 4 }
+    ]},
+    { "line": "בדיוק המלכודת", "do": [
+      { "word": "נספרת פעמיים", "act": "step", "id": "ball", "step": "twice" },
+      { "word": "אז: 10", "act": "solve", "id": "s", "tex": "10 + 2\\,(6 + 3.6 + \\cdots)" },
+      { "word": "הסכום האינסופי", "act": "solve", "id": "s", "tex": "6 + 3.6 + \\cdots = \\dfrac{6}{0.4} = 15" },
+      { "word": "פעמיים 15", "act": "solve", "id": "s", "tex": "10 + 2 \\cdot 15 = 40", "role": "result" }
+    ]},
+
+    { "line": "הטעויות של תת-הפרק הזה?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" }
+    ]},
+    { "line": "אחת: לכתוב q בחזקת n", "do": [
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "a_n = a_1 q^{\\,n}" },
+      { "word": "במקום n פחות 1", "act": "cross", "id": "e1" },
+      { "word": "באיבר הכללי", "act": "fix", "id": "e1", "tex": "a_n = a_1 q^{\\,n-1}" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "q = 2:\\;\\; S = \\tfrac{a_1}{1-q}" },
+      { "word": "בלי לבדוק", "act": "cross", "id": "e2" },
+      { "word": "קטן מ-1", "act": "fix", "id": "e2", "tex": "|q| < 1 \\;\\Rightarrow\\; S = \\tfrac{a_1}{1-q}" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "(-2)^2 = -4" },
+      { "word": "מחזירה פלוס", "act": "cross", "id": "e3" },
+      { "word": "מינוס 2 בריבוע", "act": "fix", "id": "e3", "tex": "(-2)^2 = 4" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "q^2 = 4 \\;\\Rightarrow\\; q = 2" },
+      { "word": "לשכוח שיש", "act": "cross", "id": "e4" },
+      { "word": "גם פתרון מינוס 2", "act": "fix", "id": "e4", "tex": "q = \\pm 2" }
+    ]},
+
+    { "line": "הנדסית: כופלים ב-q", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "text", "id": "b1", "text": "בכל צעד כופלים ב-$q$" },
+      { "word": "האיבר הכללי", "act": "tex", "id": "b2", "tex": "a_n = a_1\\,q^{\\,n-1}", "role": "data" },
+      { "word": "סכום סופי", "act": "tex", "id": "b3", "tex": "S_n = \\dfrac{a_1(q^n - 1)}{q - 1}", "role": "data" },
+      { "word": "סכום אינסופי", "act": "tex", "id": "b4", "tex": "S = \\dfrac{a_1}{1 - q}", "role": "data" },
+      { "word": "רק כש-|q|", "act": "text", "id": "b5", "text": "רק כש-$|q| < 1$", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא: כלל נסיגה", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

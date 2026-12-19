@@ -1,0 +1,106 @@
+{
+  "id": "7b-1",
+  "subchapter": "7ב",
+  "title": "גורם הכפל ושינויים עוקבים",
+  "sections": ["פתיחה", "אחוז מכמות וגורם הכפל", "שינויים עוקבים"],
+  "beats": [
+    { "line": "אחוזים. זה נושא מכיתה ז", "do": [
+      { "act": "title", "text": "שאלות אחוזים", "sub": "תת-פרק 7ב" }
+    ]},
+    { "line": "הרעיון כן, אבל בשאלון 571", "do": [
+      { "word": "בסעיף קצר בשאלה 1", "act": "text", "id": "where", "text": "בכל שאלה: שאלה 1, סדרות, הסתברות, הספק", "role": "muted" },
+      { "word": "אחוז ממה", "act": "text", "id": "what", "text": "רוב השגיאות: ״אחוז ממה?״", "role": "accent" },
+      { "word": "גורם הכפל", "act": "text", "id": "tool", "text": "כלי אחד: גורם הכפל", "role": "result" }
+    ]},
+
+    { "line": "p אחוז מכמות A", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "pa", "tex": "[[\\dfrac{p}{100}]] [[\\cdot A]]", "role": "data", "big": true },
+      { "word": "p חלקי 100", "act": "part", "id": "pa", "n": 1 },
+      { "word": "כפול A", "act": "part", "id": "pa", "n": 2 },
+      { "word": "15 אחוז מ-80", "act": "scene", "id": "pb", "scene": "pctBars", "props": { "max": 100 } },
+      { "word": "15 אחוז מ-80", "act": "step", "id": "pb", "step": "bar", "args": { "value": 80, "label": "80" } },
+      { "word": "0.15 כפול 80", "act": "step", "id": "pb", "step": "slice", "args": { "from": 0, "to": 15, "tex": "0.15 \\cdot 80 = 12", "role": "result" } },
+      { "word": "0.15 כפול 80", "act": "solve", "id": "s", "tex": "0.15 \\cdot 80 = 12", "role": "result" },
+      { "word": "עלייה ב-20 אחוז", "act": "step", "id": "pb", "step": "grow", "args": { "from": 80, "to": 96, "label": "96", "change": "+20\\%", "factor": "\\times 1.2" } },
+      { "word": "וירידה ב-20 אחוז", "act": "step", "id": "pb", "step": "grow", "args": { "from": 80, "to": 64, "label": "64", "change": "-20\\%", "factor": "\\times 0.8" } }
+    ]},
+    { "line": "אפשר, אבל זה שני צעדים", "do": [
+      { "word": "250 כפול 1.12", "act": "solve", "id": "s2", "tex": "250 \\cdot 1.12 = 280", "role": "result" },
+      { "word": "וכשהאחוז הוא x", "act": "tex", "id": "gx", "tex": "\\times \\left(1 + \\dfrac{x}{100}\\right)", "role": "result", "big": true },
+      { "word": "שנכנס למשוואה", "act": "text", "id": "eq", "text": "זה הביטוי שנכנס למשוואה", "role": "muted" }
+    ]},
+    { "line": "עכשיו שאלת בדיקה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "pb", "scene": "pctBars", "props": { "max": 100 } },
+      { "word": "מ-80", "act": "step", "id": "pb", "step": "bar", "args": { "value": 80, "label": "80" } },
+      { "word": "ל-100", "act": "step", "id": "pb", "step": "grow", "args": { "to": 100, "label": "100", "change": "+20" } },
+      { "word": "בכמה אחוזים עלה", "act": "text", "id": "q", "text": "בכמה אחוזים עלה?", "role": "muted" }
+    ]},
+    { "line": "העלייה 20 מתוך 80", "do": [
+      { "word": "25 אחוז", "act": "solve", "id": "up", "text": "עלייה: $\\tfrac{20}{80} = 25\\%$", "role": "result" }
+    ]},
+    { "line": "נכון. ועכשיו המחיר יורד", "do": [
+      { "word": "בחזרה ל-80", "act": "step", "id": "pb", "step": "grow", "args": { "to": 80, "label": "80", "change": "-20" } },
+      { "word": "בכמה אחוזים ירד", "act": "text", "id": "q", "text": "ובכמה ירד?", "role": "muted" }
+    ]},
+    { "line": "20 מתוך 100, אז 20 אחוז", "do": [
+      { "word": "20 אחוז", "act": "solve", "id": "dn", "text": "ירידה: $\\tfrac{20}{100} = 20\\%$", "role": "result" }
+    ]},
+    { "line": "וזו הנקודה הכי חשובה", "do": [
+      { "word": "השינוי חלקי הערך ההתחלתי", "act": "text", "id": "rule", "text": "אחוז שינוי: השינוי חלקי הערך ההתחלתי", "role": "accent" },
+      { "word": "1.25 כפול 0.8", "act": "tex", "id": "one", "tex": "1.25 \\cdot 0.8 = 1", "role": "result", "big": true }
+    ]},
+
+    { "line": "אז מה קורה כשמעלים ב-20 אחוז", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "עולה $20\\%$, ואז יורד $20\\%$", "role": "muted" },
+      { "word": "שחוזרים להתחלה", "act": "mistake", "id": "m", "tex": "+20\\% - 20\\%" }
+    ]},
+    { "line": "בוא נבדוק עם מספרים", "do": [
+      { "word": "200 שקל", "act": "scene", "id": "pb", "scene": "pctBars", "props": { "max": 240 } },
+      { "word": "200 שקל", "act": "step", "id": "pb", "step": "bar", "args": { "value": 200, "label": "200" } },
+      { "word": "200 כפול 1.2", "act": "step", "id": "pb", "step": "grow", "args": { "to": 240, "label": "240", "change": "+40", "factor": "\\times 1.2" } },
+      { "word": "240 כפול 0.8", "act": "step", "id": "pb", "step": "grow", "args": { "to": 192, "label": "192", "change": "-48", "factor": "\\times 0.8" } },
+      { "word": "לא חזרנו", "act": "cross", "id": "m" },
+      { "word": "לא חזרנו", "act": "step", "id": "pb", "step": "ref", "args": { "value": 200, "tex": "200" } }
+    ]},
+    { "line": "כי ה-20 אחוז של הירידה", "do": [
+      { "word": "נלקחו מ-240", "act": "text", "id": "why", "text": "ה-$20\\%$ של הירידה: מתוך 240", "role": "accent" }
+    ]},
+    { "line": "בדיוק. ובאופן כללי", "do": [
+      { "word": "גורמי הכפל מוכפלים", "act": "fix", "id": "m", "tex": "\\times 0.96" },
+      { "word": "ירידה כוללת של 4", "act": "text", "id": "four", "text": "$1.2 \\cdot 0.8 = 0.96$: ירידה של $4\\%$", "role": "result" },
+      { "word": "עם x אחוז", "act": "clear" },
+      { "word": "עם x אחוז", "act": "tex", "id": "gen", "tex": "[[\\left(1 + \\tfrac{x}{100}\\right)]] [[\\left(1 - \\tfrac{x}{100}\\right)]] [[= 1 - \\tfrac{x^2}{10000}]]", "role": "data", "big": true },
+      { "word": "1 ועוד x חלקי 100", "act": "part", "id": "gen", "n": 1 },
+      { "word": "1 פחות x חלקי 100", "act": "part", "id": "gen", "n": 2 },
+      { "word": "1 פחות x בריבוע", "act": "part", "id": "gen", "n": 3 },
+      { "word": "תמיד קטן מ-1", "act": "text", "id": "lt", "text": "תמיד קטן מ-1: מסיימים מתחת להתחלה", "role": "accent" }
+    ]},
+    { "line": "ושתי עליות של 10 אחוז?", "do": [
+      { "act": "text", "id": "q2", "text": "שתי עליות של $10\\%$?", "role": "muted" }
+    ]},
+    { "line": "1.1 כפול 1.1 זה 1.21", "do": [
+      { "act": "solve", "id": "s", "tex": "1.1 \\cdot 1.1 = 1.21" },
+      { "word": "21 אחוז", "act": "text", "id": "r21", "text": "$21\\%$, לא $20\\%$", "role": "result" },
+      { "word": "אחוזים לא מתחברים", "act": "text", "id": "mul", "text": "אחוזים לא מתחברים, הם מוכפלים", "role": "accent" },
+      { "word": "ושאלה שחוזרת", "act": "clear" },
+      { "word": "מחיר עלה ב-25", "act": "scene", "id": "pb", "scene": "pctBars", "props": { "max": 125 } },
+      { "word": "מחיר עלה ב-25", "act": "step", "id": "pb", "step": "bar", "args": { "value": 100, "label": "100" } },
+      { "word": "ב-25 אחוז", "act": "step", "id": "pb", "step": "grow", "args": { "to": 125, "label": "125", "change": "+25\\%", "factor": "\\times 1.25" } },
+      { "word": "בכמה אחוזים צריך להוריד", "act": "text", "id": "q", "text": "בכמה אחוזים להוריד, כדי לחזור למחיר המקורי?" },
+      { "end": true, "act": "try", "hint": "מכפלת גורמי הכפל צריכה להיות $1$" }
+    ]},
+    { "line": "צריך גורם k", "do": [
+      { "act": "tex", "id": "k", "tex": "1.25 \\cdot k = 1", "role": "data", "big": true },
+      { "word": "k שווה 0.8", "act": "solve", "id": "s", "tex": "k = 0.8", "role": "result" },
+      { "word": "ירידה של 20 אחוז", "act": "step", "id": "pb", "step": "grow", "args": { "to": 100, "label": "100", "change": "-25", "factor": "\\times 0.8" } },
+      { "word": "ירידה של 20 אחוז", "act": "text", "id": "r", "text": "ירידה של $20\\%$", "role": "result" }
+    ]},
+    { "line": "יפה. לא 25", "do": [
+      { "word": "לא 25", "act": "text", "id": "n25", "text": "לא $25\\%$: מוריד 25 מתוך 125", "role": "muted" },
+      { "word": "מכפלת גורמים שווה 1", "act": "text", "id": "rule", "text": "מכפלת הגורמים $= 1$", "role": "accent" }
+    ]}
+  ]
+}

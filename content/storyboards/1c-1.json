@@ -1,0 +1,108 @@
+{
+  "id": "1c-1",
+  "subchapter": "1ג",
+  "title": "כלל נסיגה, והוכחה שסדרה הנדסית",
+  "sections": ["פתיחה", "מה זה כלל נסיגה", "סוג 1: הוכח שהסדרה חשבונית או הנדסית"],
+  "beats": [
+    { "line": "אני חייב להודות", "do": [
+      { "act": "title", "text": "כלל נסיגה, הוכחות על סדרות וסדרות שזורות", "sub": "תת-פרק 1ג" },
+      { "word": "שאלות שמתחילות", "act": "text", "id": "q1", "text": "„הסדרה מוגדרת על ידי כלל הנסיגה...”", "role": "muted" },
+      { "word": "הוכח ש", "act": "text", "id": "q2", "text": "„הוכח ש...”", "role": "muted" }
+    ]},
+    { "line": "השאלות חוזרות על עצמן", "do": [
+      { "word": "ארבעה סוגים", "act": "text", "id": "four", "text": "ארבעה סוגים, ולכל אחד מתכון קבוע", "role": "accent" }
+    ]},
+
+    { "line": "כלל נסיגה מתאר איך", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "ch", "scene": "recurChain", "props": { "values": [5, 7, 11, 19], "rule": "\\times 2 - 3" } },
+      { "act": "text", "id": "def", "text": "כלל נסיגה: איך מקבלים את האיבר הבא מהקודם" },
+      { "word": "a-1 שווה 5", "act": "tex", "id": "rule", "tex": "[[a_1 = 5]],\\qquad [[a_{n+1} = 2a_n - 3]]", "role": "data" },
+      { "word": "a-1 שווה 5", "act": "part", "id": "rule", "n": 1 },
+      { "word": "a-1 שווה 5", "act": "step", "id": "ch", "step": "next", "args": { "upto": 1 } },
+      { "word": "ו-a-n-ועוד-1", "act": "part", "id": "rule", "n": 2 },
+      { "word": "אז a-2 שווה", "act": "step", "id": "ch", "step": "next", "args": { "upto": 2 } },
+      { "word": "אז a-2 שווה", "act": "solve", "id": "s", "tex": "a_2 = 2\\cdot 5 - 3 = 7" },
+      { "word": "a-3 שווה 11", "act": "step", "id": "ch", "step": "next", "args": { "upto": 3 } },
+      { "word": "a-4 שווה 19", "act": "step", "id": "ch", "step": "next", "args": { "upto": 4 } }
+    ]},
+    { "line": "וזו לא חשבונית ולא הנדסית", "do": [
+      { "word": "לא חשבונית", "act": "text", "id": "not", "text": "לא חשבונית ולא הנדסית", "role": "muted" },
+      { "word": "ההפרשים", "act": "step", "id": "ch", "step": "diffs" }
+    ]},
+    { "line": "ההפרשים עצמם נראים", "do": [
+      { "word": "נראים כמו סדרה הנדסית", "act": "step", "id": "ch", "step": "diffRatio", "args": { "label": "\\times 2" } },
+      { "word": "נראים כמו סדרה הנדסית", "act": "text", "id": "hint", "text": "ההפרשים: סדרה הנדסית?", "role": "result" }
+    ]},
+    { "line": "ועוד נקודה חשובה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "כלל נסיגה שמזהים מיד", "role": "muted" },
+      { "word": "של סדרה חשבונית", "act": "text", "id": "ar", "text": "חשבונית:", "role": "muted" },
+      { "word": "a-n-ועוד-1 שווה a-n ועוד", "act": "tex", "id": "art", "tex": "a_{n+1} = a_n [[+\\, d]]", "role": "data", "big": true },
+      { "word": "ועוד מספר קבוע", "act": "part", "id": "art", "n": 1 },
+      { "word": "של הנדסית", "act": "text", "id": "ge", "text": "הנדסית:", "role": "muted" },
+      { "word": "a-n-ועוד-1 שווה a-n כפול", "act": "tex", "id": "get", "tex": "a_{n+1} = a_n [[\\cdot\\, q]]", "role": "data", "big": true },
+      { "word": "כפול מספר קבוע", "act": "part", "id": "get", "n": 1 },
+      { "word": "מזהים מיד", "act": "text", "id": "see", "text": "רואים אחד מהם? מזהים מיד", "role": "accent" }
+    ]},
+
+    { "line": "אז איך מוכיחים שסדרה היא חשבונית?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סוג 1: הוכח שהסדרה חשבונית או הנדסית" }
+    ]},
+    { "line": "מראים שההפרש", "do": [
+      { "word": "ההפרש", "act": "tex", "id": "d", "tex": "b_{n+1} - b_n = d", "role": "data", "big": true },
+      { "word": "שלא תלוי ב-n", "act": "text", "id": "const", "text": "מספר קבוע: לא תלוי ב-$n$", "role": "accent" },
+      { "word": "שהמנה", "act": "tex", "id": "q", "tex": "\\dfrac{b_{n+1}}{b_n} = q", "role": "data", "big": true }
+    ]},
+    { "line": "ולמה לא מספיק לחשב שלושה איברים", "do": [
+      { "word": "שלושה איברים", "act": "mistake", "id": "m", "tex": "b_2 - b_1 = b_3 - b_2" }
+    ]},
+    { "line": "כי זו דוגמה, לא הוכחה", "do": [
+      { "word": "לא הוכחה", "act": "cross", "id": "m" },
+      { "word": "n כללי", "act": "fix", "id": "m", "tex": "b_{n+1} - b_n" }
+    ]},
+    { "line": "נחזור לדוגמה שלנו", "do": [
+      { "act": "clear" },
+      { "word": "a-1 שווה 5", "act": "tex", "id": "g", "tex": "a_1 = 5,\\qquad a_{n+1} = 2a_n - 3", "role": "data" },
+      { "word": "b-n שווה a-n פחות 3", "act": "text", "id": "ask", "text": "הוכח: $b_n = a_n - 3$ היא סדרה הנדסית" },
+      { "end": true, "act": "try", "hint": "כתבו $b_{n+1} = a_{n+1} - 3$, והציבו את כלל הנסיגה" }
+    ]},
+    { "line": "כן. b-n-ועוד-1 שווה", "do": [
+      { "word": "b-n-ועוד-1 שווה", "act": "solve", "id": "p", "tex": "b_{n+1} = a_{n+1} - 3" },
+      { "word": "פעמיים a-n פחות 3, פחות 3", "act": "solve", "id": "p", "tex": "= (2a_n - 3) - 3" },
+      { "word": "זה פעמיים a-n פחות 6", "act": "solve", "id": "p", "tex": "= 2a_n - 6" },
+      { "word": "שזה פעמיים סוגריים", "act": "solve", "id": "p", "tex": "= 2\\,(a_n - 3)" },
+      { "word": "ומה זה a-n פחות 3?", "act": "mark", "id": "ask", "role": "accent" }
+    ]},
+    { "line": "b-n! אז b-n-ועוד-1", "do": [
+      { "word": "שווה פעמיים b-n", "act": "solve", "id": "p", "tex": "= 2\\,b_n", "role": "result" },
+      { "word": "הנדסית עם q", "act": "solve", "id": "p", "text": "הנדסית, $q = 2$", "role": "result" }
+    ]},
+    { "line": "והאיבר הראשון שלה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "ch", "scene": "recurChain", "props": { "values": [5, 7, 11, 19], "rule": "\\times 2 - 3", "rows": 2 } },
+      { "act": "step", "id": "ch", "step": "next", "args": { "upto": 4 } },
+      { "word": "b-1 שווה 5 פחות 3", "act": "step", "id": "ch", "step": "shift", "args": { "by": -3, "name": "b_n" } },
+      { "word": "b-1 שווה 5 פחות 3", "act": "solve", "id": "s", "tex": "b_1 = 5 - 3 = 2", "role": "data" },
+      { "word": "אז b-n שווה 2 כפול", "act": "step", "id": "ch", "step": "ratio", "args": { "label": "\\times 2" } },
+      { "word": "אז b-n שווה 2 כפול", "act": "solve", "id": "s", "tex": "b_n = 2\\cdot 2^{\\,n-1}" },
+      { "word": "כלומר 2 בחזקת n", "act": "solve", "id": "s", "tex": "b_n = 2^{\\,n}", "role": "result" },
+      { "word": "a-n שווה 2 בחזקת n ועוד 3", "act": "tex", "id": "an", "tex": "a_n = 2^{\\,n} + 3", "role": "result", "big": true },
+      { "word": "2 ועוד 3 זה 5", "act": "step", "id": "ch", "step": "check", "args": { "upto": 1 } },
+      { "word": "4 ועוד 3 זה 7", "act": "step", "id": "ch", "step": "check", "args": { "upto": 2 } },
+      { "word": "8 ועוד 3 זה 11", "act": "step", "id": "ch", "step": "check", "args": { "upto": 3 } },
+      { "word": "מדויק", "act": "text", "id": "ok", "text": "בדיקה: $5,\\; 7,\\; 11$ ✓", "role": "accent" }
+    ]},
+    { "line": "אז המתכון הוא", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "המתכון", "role": "muted" },
+      { "word": "כותבים את האיבר הבא", "act": "text", "id": "r1", "text": "1. כותבים את $b_{n+1}$" },
+      { "word": "מציבים את כלל הנסיגה", "act": "text", "id": "r2", "text": "2. מציבים את כלל הנסיגה" },
+      { "word": "ומסדרים", "act": "text", "id": "r3", "text": "3. מסדרים עד שמופיע שוב $b_n$" }
+    ]},
+    { "line": "והשלב האחרון תמיד", "do": [
+      { "word": "קיבלנו מנה קבועה", "act": "text", "id": "r4", "text": "4. „קיבלנו מנה קבועה שלא תלויה ב-$n$, לכן הסדרה הנדסית”", "role": "accent" }
+    ]}
+  ]
+}

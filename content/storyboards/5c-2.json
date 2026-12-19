@@ -1,0 +1,132 @@
+{
+  "id": "5c-2",
+  "subchapter": "5ג",
+  "title": "מקומות גאומטריים ושאלת מקסימום ומינימום",
+  "sections": ["מקומות גאומטריים", "הדרך האלגברית", "שאלת מקסימום ומינימום", "טעויות נפוצות", "סיכום", "דף נוסחאות – 5ג"],
+  "beats": [
+    { "line": "ומה זה מקום גאומטרי?", "do": [
+      { "act": "title", "text": "מקומות גאומטריים" }
+    ]},
+    { "line": "שואלים: איפה נמצאות כל הנקודות", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "איפה נמצאות כל הנקודות $z$ שמקיימות תנאי?", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-1, 5], "y": [-1, 4] } },
+      { "word": "והמפתח הוא המשפט", "act": "tex", "id": "k", "tex": "|z - z_0|", "role": "data", "big": true },
+      { "word": "הערך המוחלט של z פחות z0", "act": "step", "id": "g", "step": "point", "args": { "name": "c", "at": [1, 1], "tex": "z_0", "pos": "sw", "role": "data" } },
+      { "word": "הערך המוחלט של z פחות z0", "act": "step", "id": "g", "step": "point", "args": { "name": "z", "at": [4, 3], "tex": "z", "pos": "ne", "delay": 0.3 } },
+      { "word": "הוא המרחק של z מ-z0", "act": "step", "id": "g", "step": "seg", "args": { "from": "c", "to": "z", "role": "result", "tex": "|z - z_0|", "pos": "nw", "dist": 28 } },
+      { "word": "הוא המרחק של z מ-z0", "act": "text", "id": "d", "text": "$|z - z_0|$: המרחק של $z$ מ-$z_0$", "role": "result" }
+    ]},
+    { "line": "אז ארבעה מקרים קלאסיים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "מקרה 1: מעגל", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-4, 8], "y": [-3, 9], "every": 2, "everyY": 2 } },
+      { "word": "הערך המוחלט של z פחות 2 פחות 3i שווה 5", "act": "tex", "id": "f", "tex": "|z - 2 - 3i| = 5", "role": "data", "big": true },
+      { "word": "שמרחקן מהנקודה 2, 3", "act": "step", "id": "g", "step": "point", "args": { "name": "c", "at": [2, 3], "tex": "(2, 3)", "pos": "s", "role": "data" } },
+      { "word": "הוא 5", "act": "step", "id": "g", "step": "seg", "args": { "from": "c", "to": [5, 7], "role": "result", "tex": "5", "pos": "nw" } },
+      { "word": "זה מעגל", "act": "step", "id": "g", "step": "circle", "args": { "c": "c", "r": 5, "role": "accent" } },
+      { "word": "זה מעגל", "act": "text", "id": "c", "text": "מעגל: מרכז $(2, 3)$, רדיוס $5$", "role": "accent" },
+      { "word": "קטן מ", "act": "step", "id": "g", "step": "circle", "args": { "c": "c", "r": 5, "role": "accent", "fill": 0.16, "dashed": true } },
+      { "word": "כל פנים המעגל", "act": "text", "id": "in", "text": "$|z - 2 - 3i| < 5$: פנים המעגל", "role": "result" }
+    ]},
+    { "line": "שתיים: הערך המוחלט של z שווה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "מקרה 2: האנך האמצעי", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-2, 6], "y": [-3, 3] } },
+      { "act": "tex", "id": "f", "tex": "|z| = |z - 4|", "role": "data", "big": true },
+      { "word": "מ-0 ומ-4", "act": "step", "id": "g", "step": "point", "args": { "name": "A", "at": [0, 0], "tex": "0", "pos": "sw", "role": "data" } },
+      { "word": "מ-0 ומ-4", "act": "step", "id": "g", "step": "point", "args": { "name": "B", "at": [4, 0], "tex": "4", "pos": "se", "role": "data", "delay": 0.3 } },
+      { "word": "מ-0 ומ-4", "act": "step", "id": "g", "step": "point", "args": { "name": "P", "at": [2, 2], "tex": "z", "pos": "e", "delay": 0.6 } },
+      { "word": "מ-0 ומ-4", "act": "step", "id": "g", "step": "seg", "args": { "from": "A", "to": "P", "role": "data", "dashed": true, "delay": 0.8 } },
+      { "word": "מ-0 ומ-4", "act": "step", "id": "g", "step": "seg", "args": { "from": "B", "to": "P", "role": "data", "dashed": true, "delay": 1.0 } },
+      { "word": "מ-0 ומ-4", "act": "text", "id": "eq", "text": "אותו מרחק מ-$0$ ומ-$4$", "role": "data" },
+      { "word": "זה האנך האמצעי של הקטע", "act": "step", "id": "g", "step": "line", "args": { "from": [2, 0], "to": [2, 1], "full": true, "role": "accent", "tex": "x = 2", "pos": "e", "frac": 0.12 } },
+      { "word": "זה האנך האמצעי של הקטע", "act": "text", "id": "bis", "text": "האנך האמצעי של הקטע", "role": "accent" },
+      { "word": "החלק הממשי של z שווה 2", "act": "tex", "id": "re", "tex": "\\operatorname{Re} z = 2", "role": "result" }
+    ]},
+    { "line": "שלוש: תנאים פשוטים על החלקים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "מקרים 3 ו-4: חלקים וזווית", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-2, 6], "y": [-2, 4] } },
+      { "word": "החלק הממשי שווה 3", "act": "step", "id": "g", "step": "line", "args": { "from": [3, 0], "to": [3, 1], "full": true, "role": "data", "tex": "\\operatorname{Re} z = 3", "pos": "e", "frac": 0.12 } },
+      { "word": "החלק הממשי שווה 3", "act": "text", "id": "a", "text": "$\\operatorname{Re} z = 3$: ישר אנכי", "role": "data" },
+      { "word": "החלק המדומה גדול מ-1", "act": "step", "id": "g", "step": "half", "args": { "above": 1, "role": "accent" } },
+      { "word": "החלק המדומה גדול מ-1", "act": "step", "id": "g", "step": "line", "args": { "from": [0, 1], "to": [1, 1], "full": true, "role": "accent", "dashed": true } },
+      { "word": "החלק המדומה גדול מ-1", "act": "text", "id": "b", "text": "$\\operatorname{Im} z > 1$: מעל $y = 1$", "role": "accent" },
+      { "word": "הזווית של z שווה 45", "act": "step", "id": "g", "step": "ray", "args": { "angle": 45, "role": "result", "tex": "\\arg z = 45^\\circ", "pos": "se", "frac": 0.3, "dist": 40 } },
+      { "word": "הזווית של z שווה 45", "act": "step", "id": "g", "step": "arc", "args": { "from": 0, "to": 45, "r": 36, "role": "result", "arrow": false } },
+      { "word": "קרן שיוצאת מהראשית", "act": "text", "id": "c", "text": "$\\arg z = 45^\\circ$: קרן מהראשית", "role": "result" }
+    ]},
+
+    { "line": "ומה אם לא מזהים את הצורה?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "הדרך האלגברית", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-3.6, 1.6], "y": [-1.8, 1.8], "numbers": false } }
+    ]},
+    { "line": "תמיד אפשר להציב z שווה x ועוד iy", "do": [
+      { "act": "text", "id": "sub", "text": "מציבים $z = x + iy$", "role": "data" },
+      { "word": "דוגמה מתקדמת", "act": "tex", "id": "q", "tex": "|z - 1| = 2\\,|z + 1|", "role": "data", "big": true },
+      { "word": "דוגמה מתקדמת", "act": "step", "id": "g", "step": "point", "args": { "name": "A", "at": [1, 0], "tex": "1", "pos": "ne", "role": "data" } },
+      { "word": "דוגמה מתקדמת", "act": "step", "id": "g", "step": "point", "args": { "name": "B", "at": [-1, 0], "tex": "-1", "pos": "ne", "role": "data", "delay": 0.3 } },
+      { "word": "מעלים בריבוע", "act": "solve", "id": "s", "tex": "(x - 1)^2 + y^2 = 4\\left[(x + 1)^2 + y^2\\right]" },
+      { "word": "מסדרים", "act": "solve", "id": "s", "tex": "3x^2 + 10x + 3y^2 + 3 = 0" },
+      { "word": "ומשלימים לריבוע", "act": "solve", "id": "s", "tex": "\\left(x + \\tfrac53\\right)^2 + y^2 = \\tfrac{16}{9}" },
+      { "word": "מקבלים מעגל", "act": "step", "id": "g", "step": "circle", "args": { "c": [-1.6667, 0], "r": 1.3333, "role": "result", "fill": 0.14 } },
+      { "word": "מקבלים מעגל", "act": "step", "id": "g", "step": "point", "args": { "at": [-1.6667, 0], "tex": "-\\tfrac53", "pos": "s", "role": "result", "r": 5 } },
+      { "word": "ורדיוס ארבעה שלישים", "act": "step", "id": "g", "step": "seg", "args": { "from": [-1.6667, 0], "to": [-1.6667, 1.3333], "role": "result", "tex": "\\tfrac43", "pos": "w" } },
+      { "word": "ורדיוס ארבעה שלישים", "act": "text", "id": "r", "text": "מעגל: מרכז $\\left(-\\tfrac53, 0\\right)$, רדיוס $\\tfrac43$", "role": "result" }
+    ]},
+
+    { "line": "ושאלה אהובה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-1, 7], "y": [-1, 7] } },
+      { "word": "שווה 2", "act": "tex", "id": "q", "tex": "|z - 3 - 4i| = 2", "role": "data", "big": true },
+      { "word": "מה הערך הגדול והקטן ביותר", "act": "text", "id": "ask", "text": "המקסימום והמינימום של $|z|$?", "role": "data" },
+      { "end": true, "act": "try", "hint": "צירו את המעגל. איזו נקודה עליו הכי קרובה לראשית, ואיזו הכי רחוקה?" }
+    ]},
+    { "line": "זה מעגל עם מרכז 3, 4", "do": [
+      { "act": "step", "id": "g", "step": "point", "args": { "name": "c", "at": [3, 4], "tex": "(3, 4)", "pos": "e", "role": "data" } },
+      { "act": "step", "id": "g", "step": "circle", "args": { "c": "c", "r": 2, "role": "accent", "delay": 0.3 } },
+      { "word": "הכי קרובות והכי רחוקות", "act": "step", "id": "g", "step": "ray", "args": { "angle": 53.13, "role": "muted", "dashed": true } }
+    ]},
+    { "line": "המרחק מהראשית למרכז הוא 5", "do": [
+      { "act": "step", "id": "g", "step": "seg", "args": { "from": "O", "to": "c", "role": "data", "tex": "5", "pos": "nw" } },
+      { "act": "solve", "id": "s", "tex": "|z_0| = |3 + 4i| = 5" },
+      { "word": "כלומר 7", "act": "step", "id": "g", "step": "point", "args": { "at": [4.2, 5.6], "tex": "7", "pos": "ne", "role": "result", "r": 8 } },
+      { "word": "כלומר 7", "act": "solve", "id": "s", "tex": "\\max|z| = 5 + 2 = 7", "role": "result" },
+      { "word": "כלומר 3", "act": "step", "id": "g", "step": "point", "args": { "at": [1.8, 2.4], "tex": "3", "pos": "se", "role": "result", "r": 8 } },
+      { "word": "כלומר 3", "act": "solve", "id": "s", "tex": "\\min|z| = 5 - 2 = 3", "role": "result" },
+      { "word": "בלי חדו״א בכלל", "act": "text", "id": "no", "text": "בלי חדו״א בכלל", "role": "accent" }
+    ]},
+
+    { "line": "אחת: לחלק את הזווית ב-n", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "z = 2\\operatorname{cis}30^\\circ" },
+      { "word": "ולשכוח", "act": "cross", "id": "e1" },
+      { "word": "את שאר השורשים", "act": "fix", "id": "e1", "tex": "z_k = 2\\operatorname{cis}(30^\\circ + 120^\\circ k)" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "8\\operatorname{cis}30^\\circ" },
+      { "word": "לשכוח להוציא שורש", "act": "cross", "id": "e2" },
+      { "word": "במקום 2 cis 30", "act": "fix", "id": "e2", "tex": "\\sqrt[3]{8}\\operatorname{cis}30^\\circ = 2\\operatorname{cis}30^\\circ" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "k = 0,\\, 1,\\, \\ldots,\\, n" },
+      { "word": "שורש כפול", "act": "cross", "id": "e3" },
+      { "word": "שורש כפול", "act": "fix", "id": "e3", "tex": "k = 0,\\, 1,\\, \\ldots,\\, n - 1" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "|z - 2 - 3i|:\\;\\; (-2, -3)" },
+      { "word": "להחליף סימן", "act": "cross", "id": "e4" },
+      { "word": "מתאר מרכז 2, 3", "act": "fix", "id": "e4", "tex": "|z - 2 - 3i|:\\;\\; (2, 3)" }
+    ]},
+
+    { "line": "למשוואה z בחזקת n שווה w", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "text", "id": "b1", "text": "$z^n = w$: בדיוק $n$ שורשים", "role": "data" },
+      { "word": "שורש n-י של הערך המוחלט", "act": "tex", "id": "b2", "tex": "z_k = \\sqrt[n]{R}\\,\\operatorname{cis}\\dfrac{\\varphi + 360^\\circ k}{n}" },
+      { "word": "הם יוצרים מצולע משוכלל", "act": "text", "id": "b3", "text": "השורשים: מצולע משוכלל", "role": "accent" },
+      { "word": "ערך מוחלט של הפרש הוא מרחק", "act": "text", "id": "b4", "text": "$|z - z_0|$: מרחק", "role": "result" }
+    ]},
+    { "line": "ובזה סיימנו מרוכבים", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

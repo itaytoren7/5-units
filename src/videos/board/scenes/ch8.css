@@ -1,0 +1,29 @@
+/* Chapter 8 scenes (analytic geometry): the coordinate plane. */
+
+.vb-ch8-grid { opacity: 0.16; }
+
+/* a curve that draws itself, for as long as the piece asks (--vb-ch8-dur) */
+.vb-ch8-draw {
+  stroke-dasharray: 1;
+  animation: vb-draw calc(var(--vb-ch8-dur, 700ms) / var(--vb-rate)) var(--vb-ch8-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
+}
+
+/* one frame of a strobe animation: on for a moment, then gone */
+.vb-ch8-blink { animation: vb-ch8-blink calc(var(--vb-ch8-life, 160ms) / var(--vb-rate)) linear both; }
+@keyframes vb-ch8-blink {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  45% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* dimmed objects step back */
+.vb-ch8-obj { transition: opacity calc(500ms / var(--vb-rate)) ease; }
+.vb-ch8-obj[data-dim] { opacity: 0.3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-ch8-draw { animation-name: vb-fade; stroke-dasharray: none; }
+  .vb-ch8-blink { display: none; }
+}
+:root[data-motion='reduced'] .vb-ch8-draw { animation-name: vb-fade; stroke-dasharray: none; }
+:root[data-motion='reduced'] .vb-ch8-blink { display: none; }

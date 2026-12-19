@@ -63,7 +63,7 @@
 .pod-ctl-main[data-playing='true'] svg { translate: 0 0; }
 .pod-ctl-main[data-waiting='true'] { animation: pulse-soft 1.2s ease-in-out infinite; }
 .pod-ctl-right { margin-inline-start: auto; }
-.pod-ctl-right[aria-pressed='true'] { color: var(--primary); background: var(--primary-soft); }
+.pod-ctl-right[aria-pressed='true'], .pod-ctl-toggle[aria-pressed='true'] { color: var(--primary); background: var(--primary-soft); }
 
 /* ---- Captions ---- */
 .pod-captions-note { margin: 0.25rem 0.5rem 0.5rem; font-size: 14px; color: var(--muted); }

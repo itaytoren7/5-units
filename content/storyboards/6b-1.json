@@ -1,0 +1,145 @@
+{
+  "id": "6b-1",
+  "subchapter": "6ב",
+  "title": "המתכון: ששת השלבים של חקירה",
+  "sections": ["פתיחה", "שלב 1: תחום הגדרה", "שלב 2: חיתוך עם הצירים", "שלב 3: אסימפטוטות", "שלב 4: קיצון ותחומי עלייה וירידה", "שלב 5: קעירות ונקודות פיתול", "שלב 6: סרטוט"],
+  "beats": [
+    { "line": "חקירת פונקציה. זה הסעיף", "do": [
+      { "act": "title", "text": "חקירת פונקציות – פולינומים, רציונליות ושורש", "sub": "תת-פרק 6ב" }
+    ]},
+    { "line": "והחדשות הטובה", "do": [
+      { "word": "ששה שלבים", "act": "text", "id": "six", "text": "תמיד אותו מתכון: ששה שלבים, באותו סדר", "role": "muted" }
+    ]},
+
+    { "line": "שואלים: איפה אסור להציב?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "שלב 1: תחום הגדרה" },
+      { "word": "בפולינום", "act": "text", "id": "d1", "text": "פולינום: כל $x$", "role": "data" },
+      { "word": "בשבר", "act": "text", "id": "d2", "text": "שבר: המכנה $\\neq 0$", "role": "data" },
+      { "word": "בשורש ריבועי", "act": "text", "id": "d3", "text": "שורש ריבועי: מה שבתוכו $\\ge 0$", "role": "data" },
+      { "word": "ובלוגריתם", "act": "text", "id": "d4", "text": "לוגריתם: מה שבתוכו $> 0$", "role": "data" }
+    ]},
+    { "line": "כי כל מה שתמצא אחר כך", "do": [
+      { "word": "בתוך התחום", "act": "text", "id": "in", "text": "כל מה שנמצא אחר כך חייב להיות בתוך התחום", "role": "accent" }
+    ]},
+
+    { "line": "עם ציר y: מציבים", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "שלב 2: חיתוך עם הצירים" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-3, 4], "y": [-3, 4] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "(x+2)(x-1)(x-3)/4" } },
+      { "word": "מציבים x שווה אפס", "act": "text", "id": "y", "text": "ציר $y$: מציבים $x = 0$", "role": "data" },
+      { "word": "מציבים x שווה אפס", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": 0, "role": "data", "label": "(0,\\, f(0))", "dx": 62, "dy": -14 } },
+      { "word": "עם ציר x", "act": "text", "id": "x", "text": "ציר $x$: פותרים $f(x) = 0$", "role": "result" },
+      { "word": "פותרים f של x", "act": "step", "id": "g", "step": "point", "args": { "x": -2, "y": 0, "role": "result" } },
+      { "word": "פותרים f של x", "act": "step", "id": "g", "step": "point", "args": { "x": 1, "y": 0, "role": "result", "delay": 0.3 } },
+      { "word": "פותרים f של x", "act": "step", "id": "g", "step": "point", "args": { "x": 3, "y": 0, "role": "result", "delay": 0.6 } },
+      { "word": "בשבר", "act": "text", "id": "fr", "text": "בשבר: המונה $= 0$", "role": "muted" }
+    ]},
+
+    { "line": "מה זו אסימפטוטה?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "שלב 3: אסימפטוטות" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-5, 7], "y": [-5, 6] } }
+    ]},
+    { "line": "קו שהגרף מתקרב אליו", "do": [
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "(x+1)/(x-2)", "label": "\\dfrac{x+1}{x-2}", "at": [5.4, 3.6] } },
+      { "word": "אנכית", "act": "step", "id": "g", "step": "vline", "args": { "x": 2, "label": "x = 2", "at": [3.3, -4.4] } },
+      { "word": "אנכית", "act": "text", "id": "v", "text": "אנכית: המכנה $= 0$, והמונה $\\neq 0$", "role": "data" },
+      { "word": "בורחת לאינסוף", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": 2.5, "to": 2.9 } },
+      { "word": "בורחת לאינסוף", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": 0.6, "to": 1.6 } },
+      { "word": "ואופקית", "act": "step", "id": "g", "step": "hline", "args": { "y": 1, "label": "y = 1", "at": [-4, 1.7] } },
+      { "word": "ואופקית", "act": "text", "id": "h", "text": "אופקית: מה קורה כש-$x \\to \\infty$", "role": "data" }
+    ]},
+    { "line": "ואיך מוצאים אופקית בשבר?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-5, 5], "y": [-1, 4], "yTicks": [3] } },
+      { "act": "text", "id": "q", "text": "אופקית בשבר: משווים חזקות", "role": "muted" }
+    ]},
+    { "line": "משווים חזקות. אם החזקה", "do": [
+      { "word": "קטנה", "act": "text", "id": "a", "text": "חזקת המונה קטנה: $y = 0$", "role": "data" },
+      { "word": "אם הן שוות", "act": "text", "id": "b", "text": "שוות: מנת המקדמים הראשיים", "role": "data" },
+      { "word": "למשל 6x", "act": "tex", "id": "ex", "tex": "\\dfrac{6x^2}{2x^2+1} \\;\\to\\; [[y = \\tfrac{6}{2} = 3]]", "role": "data" },
+      { "word": "למשל 6x", "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "6x^2/(2x^2+1)" } },
+      { "word": "y שווה 3", "act": "part", "id": "ex", "n": 1 },
+      { "word": "y שווה 3", "act": "mark", "id": "ex", "n": 1, "role": "result" },
+      { "word": "y שווה 3", "act": "step", "id": "g", "step": "hline", "args": { "y": 3, "role": "result" } },
+      { "word": "גדולה יותר", "act": "text", "id": "c", "text": "חזקת המונה גדולה: אין אופקית", "role": "error" }
+    ]},
+    { "line": "ומה אם גם המונה מתאפס?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-3, 3], "y": [-2, 4], "xTicks": [1], "yTicks": [2] } },
+      { "act": "text", "id": "q", "text": "גם המונה מתאפס?", "role": "muted" },
+      { "act": "tex", "id": "r", "tex": "\\dfrac{x^2-1}{x-1} [[= \\dfrac{(x-1)(x+1)}{x-1}]] [[= x+1]]", "role": "data" }
+    ]},
+    { "line": "אז מצמצמים את השבר קודם", "do": [
+      { "word": "מצמצמים", "act": "part", "id": "r", "n": 1 },
+      { "word": "מתקזז", "act": "part", "id": "r", "n": 2 },
+      { "word": "מתקזז", "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x+1" } },
+      { "word": "נקודה אחת שחסרה", "act": "step", "id": "g", "step": "point", "args": { "x": 1, "y": 2, "hollow": true, "role": "error", "label": "(1,\\, 2)", "dx": 50, "dy": 16 } },
+      { "word": "נקודה אחת שחסרה", "act": "text", "id": "hole", "text": "אין אסימפטוטה: חור בגרף ב-$x = 1$", "role": "error" }
+    ]},
+
+    { "line": "גוזרים, משווים את הנגזרת לאפס", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "שלב 4: קיצון, עלייה וירידה" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-2.4, 2.4], "y": [-3, 3], "table": true } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x^3 - 3x" } },
+      { "word": "נקודות חשודות", "act": "text", "id": "z", "text": "$f'(x) = 0$: נקודות חשודות", "role": "data" },
+      { "word": "נקודות חשודות", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": -1, "role": "data" } },
+      { "word": "נקודות חשודות", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": 1, "role": "data" } },
+      { "word": "טבלת סימנים", "act": "step", "id": "g", "step": "table", "args": { "at": [-1, 1] } },
+      { "word": "ובודקים את הסימן", "act": "step", "id": "g", "step": "sign", "args": { "i": 0, "s": "+", "on": "f" } },
+      { "word": "ובודקים את הסימן", "act": "step", "id": "g", "step": "sign", "args": { "i": 1, "s": "-", "on": "f", "delay": 0.7 } },
+      { "word": "ובודקים את הסימן", "act": "step", "id": "g", "step": "sign", "args": { "i": 2, "s": "+", "on": "f", "delay": 1.4 } }
+    ]},
+    { "line": "הנגזרת עוברת מפלוס למינוס", "do": [
+      { "act": "text", "id": "max", "text": "$+ \\to -$: מקסימום", "role": "accent" },
+      { "word": "פסגת הר", "act": "step", "id": "g", "step": "tangent", "args": { "on": "f", "x": -1, "role": "result", "len": 150 } },
+      { "word": "ממינוס לפלוס", "act": "text", "id": "min", "text": "$- \\to +$: מינימום", "role": "accent" },
+      { "word": "תחתית עמק", "act": "step", "id": "g", "step": "tangent", "args": { "on": "f", "x": 1, "role": "result", "len": 150 } },
+      { "word": "ואם הסימן לא מתחלף", "act": "text", "id": "no", "text": "בלי החלפת סימן: אין קיצון", "role": "error" },
+      { "word": "כמו x בשלישית", "act": "step", "id": "g", "step": "reset" },
+      { "word": "כמו x בשלישית", "act": "step", "id": "g", "step": "curve", "args": { "id": "c", "f": "x^3", "label": "x^3", "at": [1.75, 2.6] } },
+      { "word": "בנקודה אפס", "act": "step", "id": "g", "step": "table", "args": { "at": [0] } },
+      { "word": "בנקודה אפס", "act": "step", "id": "g", "step": "tangent", "args": { "on": "c", "x": 0, "role": "error", "len": 200 } },
+      { "word": "בנקודה אפס", "act": "step", "id": "g", "step": "sign", "args": { "i": 0, "s": "+", "delay": 0.4 } },
+      { "word": "בנקודה אפס", "act": "step", "id": "g", "step": "sign", "args": { "i": 1, "s": "+", "delay": 0.8 } }
+    ]},
+
+    { "line": "והנגזרת השנייה?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "שלב 5: קעירות ונקודות פיתול" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-2.4, 2.4], "y": [-3, 3] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x^3 - 3x" } }
+    ]},
+    { "line": "היא מספרת לאן הגרף", "do": [
+      { "word": "אם הנגזרת השנייה חיובית", "act": "text", "id": "up", "text": "$f'' > 0$: קעורה כלפי מעלה $\\cup$", "role": "accent" },
+      { "word": "כמו קערה", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": 0, "to": 2.4, "role": "accent" } },
+      { "word": "כמו קערה", "act": "step", "id": "g", "step": "label", "args": { "tex": "\\cup", "at": [1, -2.6], "role": "accent", "size": 40 } },
+      { "word": "אם שלילית", "act": "text", "id": "down", "text": "$f'' < 0$: קעורה כלפי מטה $\\cap$", "role": "error" },
+      { "word": "כמו כיפה", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": -2.4, "to": 0, "role": "error" } },
+      { "word": "כמו כיפה", "act": "step", "id": "g", "step": "label", "args": { "tex": "\\cap", "at": [-1, 2.6], "role": "error", "size": 40 } },
+      { "word": "נקודת פיתול", "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": -0.9, "to": 0, "dur": 2, "color": false, "len": 200 } },
+      { "word": "מחליפה סימן", "act": "text", "id": "inf", "text": "פיתול: $f''$ מחליפה סימן", "role": "result" }
+    ]},
+    { "line": "ויש לה עוד שימוש", "do": [
+      { "word": "והשנייה שלילית", "act": "text", "id": "t1", "text": "$f' = 0$ ו-$f'' < 0$: מקסימום", "role": "data" },
+      { "word": "והשנייה שלילית", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": -1, "role": "data" } },
+      { "word": "אם השנייה חיובית", "act": "text", "id": "t2", "text": "$f' = 0$ ו-$f'' > 0$: מינימום", "role": "data" },
+      { "word": "אם השנייה חיובית", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": 1, "role": "data" } }
+    ]},
+
+    { "line": "מסמנים את כל הנקודות שמצאנו", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "שלב 6: סרטוט" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-3, 5], "y": [-6, 10] } },
+      { "act": "step", "id": "g", "step": "point", "args": { "x": 0, "y": 0, "role": "result" } },
+      { "act": "step", "id": "g", "step": "point", "args": { "x": 2, "y": 4, "role": "result", "delay": 0.3 } },
+      { "word": "האסימפטוטות בקו מקווקו", "act": "step", "id": "g", "step": "vline", "args": { "x": 1 } },
+      { "word": "ומחברים", "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x^2/(x-1)" } },
+      { "word": "להתאים", "act": "text", "id": "fit", "text": "הסרטוט מתאים לכל מה שכתבת", "role": "accent" },
+      { "word": "אם יש סתירה", "act": "text", "id": "bad", "text": "סתירה? יש טעות באחד השלבים", "role": "error" }
+    ]}
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "9b-2",
+  "subchapter": "9ב",
+  "title": "המכפלה הסקלרית וניצבות",
+  "sections": ["מכפלה סקלרית", "תכונות וניצבות"],
+  "beats": [
+    { "line": "ועכשיו המכפלה הסקלרית", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "מכפלה סקלרית" }
+    ]},
+    { "line": "כי התוצאה היא סקלר", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,8], "y": [0,5.6]} },
+      { "act": "step", "id": "v", "step": "points", "args": {"pts": {"O": [1,1]}, "pos": {"O": "sw"}, "role": "muted"} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "a", "from": "O", "to": [7,2], "label": "\\underline{a}", "side": "r"} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "b", "from": "O", "to": [3,5], "label": "\\underline{b}", "side": "l", "delay": 0.3} },
+      { "word": "כי התוצאה היא סקלר", "act": "text", "id": "num", "text": "התוצאה: מספר, לא וקטור", "role": "accent" },
+      { "word": "אורך a כפול", "act": "tex", "id": "def", "tex": "\\underline{a}\\cdot\\underline{b} = [[|\\underline{a}|]]\\,[[|\\underline{b}|]]\\,[[\\cos\\alpha]]", "role": "data", "big": true },
+      { "word": "אורך a כפול", "act": "part", "id": "def", "n": 1 },
+      { "word": "אורך b", "act": "part", "id": "def", "n": 2 },
+      { "word": "כפול קוסינוס", "act": "part", "id": "def", "n": 3 },
+      { "word": "הזווית ביניהם", "act": "step", "id": "v", "step": "angle", "args": {"at": "O", "a": [7,2], "b": [3,5], "label": "\\alpha", "r": 60} },
+      { "word": "כופלים רכיב ברכיב", "act": "tex", "id": "alg", "tex": "\\underline{a}\\cdot\\underline{b} = [[a_1b_1]] [[+ a_2b_2]] [[+ a_3b_3]]", "role": "data", "big": true },
+      { "word": "a-1 b-1", "act": "part", "id": "alg", "n": 1 },
+      { "word": "ועוד a-2 b-2", "act": "part", "id": "alg", "n": 2 },
+      { "word": "ועוד a-3 b-3", "act": "part", "id": "alg", "n": 3 }
+    ]},
+    { "line": "(2, מינוס 1, 2). 1 כפול 2", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "vecSpace", "props": {"x": [0,2.2], "y": [-1.3,2.3], "z": [0,2.4]} },
+      { "act": "step", "id": "s", "step": "axes" },
+      { "act": "step", "id": "s", "step": "arrow", "args": {"key": "u", "from": [0,0,0], "to": [1,2,2], "label": "(1, 2, 2)", "side": "l", "at": 0.75} },
+      { "act": "step", "id": "s", "step": "arrow", "args": {"key": "v", "from": [0,0,0], "to": [2,-1,2], "label": "(2, -1, 2)", "side": "l", "at": 0.75, "delay": 0.3} },
+      { "act": "solve", "id": "p", "tex": "(1, 2, 2)\\cdot(2, -1, 2)", "role": "data" },
+      { "word": "2 כפול 2 זה 4", "act": "solve", "id": "p", "tex": "= 2 - 2 + 4" },
+      { "word": "סכום: 4", "act": "solve", "id": "p", "tex": "= 4", "role": "result" }
+    ]},
+    { "line": "ומה עושים עם ה-4 הזה?", "do": [
+
+    ]},
+    { "line": "משווים בין שתי הדרכים", "do": [
+      { "word": "אורך (2, מינוס 1, 2) הוא גם 3", "act": "solve", "id": "p", "tex": "|(1, 2, 2)| = |(2, -1, 2)| = \\sqrt9 = 3" },
+      { "word": "אז קוסינוס הזווית", "act": "solve", "id": "p", "tex": "\\cos\\alpha = \\tfrac{4}{3 \\cdot 3} = \\tfrac49" },
+      { "word": "והזווית בערך", "act": "step", "id": "s", "step": "angle", "args": {"at": [0,0,0], "a": [1,2,2], "b": [2,-1,2], "label": "63.6^\\circ", "r": 55} },
+      { "word": "63.6 מעלות", "act": "solve", "id": "p", "tex": "\\alpha \\approx 63.6^\\circ", "role": "result" }
+    ]},
+    { "line": "זאת הנוסחה שתשתמשו בה", "do": [
+      { "act": "clear" },
+      { "word": "זאת הנוסחה", "act": "tex", "id": "cos", "tex": "\\cos\\alpha = \\dfrac{[[\\underline{a}\\cdot\\underline{b}]]}{[[|\\underline{a}|\\,|\\underline{b}|]]}", "role": "data", "big": true },
+      { "word": "המכפלה הסקלרית חלקי", "act": "part", "id": "cos", "n": 1 },
+      { "word": "חלקי מכפלת האורכים", "act": "part", "id": "cos", "n": 2 },
+      { "word": "חלקי מכפלת האורכים", "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,8], "y": [0,4.6]} }
+    ]},
+    { "line": "ואם המכפלה הסקלרית יוצאת שלילית?", "do": [
+      { "word": "שלילית", "act": "step", "id": "v", "step": "points", "args": {"pts": {"O": [4,1]}, "pos": {"O": "s"}, "role": "muted"} },
+      { "word": "שלילית", "act": "step", "id": "v", "step": "arrow", "args": {"key": "a", "from": "O", "to": [7.5,2], "label": "\\underline{a}", "side": "r"} },
+      { "word": "שלילית", "act": "step", "id": "v", "step": "arrow", "args": {"key": "b", "from": "O", "to": [1.5,4], "label": "\\underline{b}", "side": "l", "delay": 0.3} }
+    ]},
+    { "line": "אז הקוסינוס שלילי", "do": [
+      { "word": "והזווית בין הווקטורים קהה", "act": "step", "id": "v", "step": "angle", "args": {"key": "obt", "at": "O", "a": [7.5,2], "b": [1.5,4], "label": "> 90^\\circ", "r": 50, "role": "error"} },
+      { "word": "והזווית בין הווקטורים קהה", "act": "text", "id": "neg", "text": "$\\underline{a}\\cdot\\underline{b} < 0$: זווית קהה", "role": "error" },
+      { "word": "זה לגיטימי לווקטורים", "act": "text", "id": "ok", "text": "לווקטורים זה בסדר", "role": "muted" },
+      { "word": "זווית בין ישרים", "act": "step", "id": "v", "step": "seg", "args": {"key": "ext", "from": "O", "to": [0.6,0.03], "dashed": true, "role": "muted"} },
+      { "word": "את הזווית החדה", "act": "step", "id": "v", "step": "angle", "args": {"key": "acute", "at": "O", "a": [0.6,0.03], "b": [1.5,4], "label": "< 90^\\circ", "r": 50, "role": "result"} },
+      { "word": "את הזווית החדה", "act": "text", "id": "lines", "text": "בין ישרים: החדה, עם $|\\underline{a}\\cdot\\underline{b}|$", "role": "accent" }
+    ]},
+    { "line": "שלוש תכונות. חילופיות", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "תכונות וניצבות" },
+      { "word": "חילופיות", "act": "tex", "id": "c", "tex": "\\underline{a}\\cdot\\underline{b} = \\underline{b}\\cdot\\underline{a}", "role": "data" },
+      { "word": "פילוג", "act": "tex", "id": "d", "tex": "\\underline{a}\\cdot(\\underline{b} + \\underline{c}) = \\underline{a}\\cdot\\underline{b} + \\underline{a}\\cdot\\underline{c}", "role": "data" },
+      { "word": "והתכונה המועילה מכולן", "act": "tex", "id": "aa", "tex": "\\underline{a}\\cdot\\underline{a} = |\\underline{a}|^2", "role": "result", "big": true },
+      { "word": "כי הזווית אפס", "act": "text", "id": "why", "text": "זווית $0$, וגם $\\cos 0 = 1$", "role": "muted" }
+    ]},
+    { "line": "למה זה מועיל?", "do": [
+
+    ]},
+    { "line": "כי זה נותן אורכים בלי קואורדינטות", "do": [
+      { "act": "clear" },
+      { "word": "כי זה נותן אורכים", "act": "text", "id": "no", "text": "אורכים בלי קואורדינטות", "role": "accent" },
+      { "word": "שווה a ועוד b כפול", "act": "solve", "id": "e", "tex": "|\\underline{a} + \\underline{b}|^2 = (\\underline{a} + \\underline{b})\\cdot(\\underline{a} + \\underline{b})" },
+      { "word": "פותחים כמו בינום", "act": "tex", "id": "bin", "tex": "|\\underline{a} + \\underline{b}|^2 = [[|\\underline{a}|^2]] [[+ 2\\,\\underline{a}\\cdot\\underline{b}]] [[+ |\\underline{b}|^2]]", "role": "data", "big": true },
+      { "word": "אורך a בריבוע", "act": "part", "id": "bin", "n": 1 },
+      { "word": "ועוד 2 כפול", "act": "part", "id": "bin", "n": 2 },
+      { "word": "ועוד אורך b", "act": "part", "id": "bin", "n": 3 }
+    ]},
+    { "line": "דוגמה: אורך a הוא 3", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,6.2], "y": [0,4.4]} },
+      { "act": "step", "id": "v", "step": "def", "args": {"pts": {"O": [0.5,0.5], "A": [3.5,0.5], "Bt": [2.5,3.964], "C": [5.5,3.964]}} },
+      { "word": "אורך a הוא 3", "act": "step", "id": "v", "step": "arrow", "args": {"key": "a", "from": "O", "to": "A", "label": "\\underline{a}", "side": "r"} },
+      { "word": "אורך b הוא 4", "act": "step", "id": "v", "step": "arrow", "args": {"key": "b", "from": "O", "to": "Bt", "label": "\\underline{b}", "side": "l"} },
+      { "word": "והזווית ביניהם 60", "act": "step", "id": "v", "step": "angle", "args": {"at": "O", "a": "A", "b": "Bt", "label": "60^\\circ", "r": 50} },
+      { "word": "והזווית ביניהם 60", "act": "solve", "id": "s", "tex": "|\\underline{a}| = 3,\\;\\; |\\underline{b}| = 4,\\;\\; \\alpha = 60^\\circ", "role": "data" },
+      { "word": "a כפול b שווה 3 כפול 4", "act": "solve", "id": "s", "tex": "\\underline{a}\\cdot\\underline{b} = 3 \\cdot 4 \\cdot \\tfrac12 = 6" },
+      { "word": "אורך a ועוד b בריבוע", "act": "step", "id": "v", "step": "path", "args": {"pts": ["A", "C", "Bt"], "dashed": true} },
+      { "word": "אורך a ועוד b בריבוע", "act": "step", "id": "v", "step": "arrow", "args": {"key": "sum", "from": "O", "to": "C", "label": "\\underline{a} + \\underline{b}", "side": "r", "at": 0.62, "role": "result"} },
+      { "word": "האורך הוא שורש 37", "act": "solve", "id": "s", "tex": "|\\underline{a} + \\underline{b}| = \\sqrt{9 + 12 + 16} = \\sqrt{37} \\approx 6.08", "role": "result" }
+    ]},
+    { "line": "ואורך a פחות b?", "do": [
+      { "word": "ואורך a פחות b", "act": "step", "id": "v", "step": "arrow", "args": {"key": "dif", "from": "Bt", "to": "A", "label": "\\underline{a} - \\underline{b}", "side": "r", "at": 0.45, "role": "accent"} }
+    ]},
+    { "line": "אותו דבר עם מינוס באמצע", "do": [
+      { "word": "9 פחות 12 ועוד 16", "act": "solve", "id": "s", "tex": "|\\underline{a} - \\underline{b}| = \\sqrt{9 - 12 + 16} = \\sqrt{13} \\approx 3.61", "role": "result" },
+      { "word": "משפט הקוסינוסים", "act": "text", "id": "law", "text": "זה משפט הקוסינוסים במשולש", "role": "accent" }
+    ]},
+    { "line": "ומה עם ניצבות?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "vecSpace", "props": {"x": [0,2.2], "y": [0,2.4], "z": [-2.2,2.4]} },
+      { "act": "step", "id": "s", "step": "axes" }
+    ]},
+    { "line": "זה הדבר הכי חשוב בכל הפרק", "do": [
+      { "word": "ניצבים אם ורק אם", "act": "tex", "id": "perp", "tex": "\\underline{a} \\perp \\underline{b} \\iff \\underline{a}\\cdot\\underline{b} = 0", "role": "data", "big": true },
+      { "word": "כי קוסינוס 90 הוא אפס", "act": "text", "id": "why", "text": "כי $\\cos 90^\\circ = 0$", "role": "muted" },
+      { "word": "דוגמה: (1, 2, 2)", "act": "step", "id": "s", "step": "arrow", "args": {"key": "u", "from": [0,0,0], "to": [1,2,2], "label": "(1, 2, 2)", "side": "l", "at": 0.8} },
+      { "word": "כפול (2, 1, מינוס 2)", "act": "step", "id": "s", "step": "arrow", "args": {"key": "v", "from": [0,0,0], "to": [2,1,-2], "label": "(2, 1, -2)", "side": "r", "at": 0.8} },
+      { "word": "2 ועוד 2 פחות 4", "act": "solve", "id": "s1", "tex": "(1, 2, 2)\\cdot(2, 1, -2) = 2 + 2 - 4 = 0" },
+      { "word": "ניצבים.", "act": "step", "id": "s", "step": "right", "args": {"at": [0,0,0], "a": [1,2,2], "b": [2,1,-2], "role": "result"} },
+      { "word": "ניצבים.", "act": "text", "id": "yes", "text": "ניצבים", "role": "result" }
+    ]},
+    { "line": "וזה גם הכלי לישר ניצב למישור", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "vecSpace", "props": {"x": [-2,2], "y": [-2,2], "z": [0,2.8]} },
+      { "act": "step", "id": "s", "step": "plane", "args": {"pts": [[2,-2,0],[2,2,0],[-2,2,0],[-2,-2,0]], "role": "data"} },
+      { "word": "ישר ניצב למישור", "act": "text", "id": "h", "text": "ישר ניצב למישור:", "role": "muted" },
+      { "word": "ניצב לשני ישרים", "act": "step", "id": "s", "step": "seg", "args": {"key": "l1", "from": [-1.6,-0.5,0], "to": [1.6,0.5,0], "role": "text", "label": "\\underline{u}", "side": "r", "at": 0.9} },
+      { "word": "ניצב לשני ישרים", "act": "step", "id": "s", "step": "seg", "args": {"key": "l2", "from": [0.7,-1.6,0], "to": [-0.7,1.6,0], "role": "text", "label": "\\underline{v}", "side": "l", "at": 0.9, "delay": 0.4} },
+      { "word": "ניצב לשני ישרים", "act": "step", "id": "s", "step": "arrow", "args": {"key": "n", "from": [0,0,0], "to": [0,0,2.5], "label": "\\underline{n}", "side": "r", "role": "result", "delay": 0.8} },
+      { "word": "ניצב לשני ישרים", "act": "text", "id": "t", "text": "ניצב לשני ישרים לא מקבילים בתוכו" },
+      { "word": "שתי מכפלות סקלריות", "act": "step", "id": "s", "step": "right", "args": {"at": [0,0,0], "a": [0,0,1], "b": [1.6,0.5,0]} },
+      { "word": "שתי מכפלות סקלריות", "act": "step", "id": "s", "step": "right", "args": {"at": [0,0,0], "a": [0,0,1], "b": [-0.7,1.6,0], "delay": 0.4} },
+      { "word": "שתי מכפלות סקלריות", "act": "tex", "id": "two", "tex": "\\underline{n}\\cdot\\underline{u} = 0,\\qquad \\underline{n}\\cdot\\underline{v} = 0", "role": "data" },
+      { "word": "זה משפט שמותר לצטט", "act": "text", "id": "thm", "text": "משפט: מותר לצטט בלי הוכחה", "role": "accent" }
+    ]}
+  ]
+}

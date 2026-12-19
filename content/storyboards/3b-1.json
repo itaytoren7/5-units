@@ -1,0 +1,150 @@
+{
+  "id": "3b-1",
+  "subchapter": "3ב",
+  "title": "מושגים, מיתרים, זווית היקפית ומרובע חסום",
+  "sections": ["פתיחה", "מושגים", "מיתרים", "זווית מרכזית וזווית היקפית", "מרובע חסום במעגל"],
+  "beats": [
+    { "line": "המעגל. נראה לי", "do": [
+      { "act": "title", "text": "המעגל – זוויות, מיתרים, משיקים ומרובעים", "sub": "תת-פרק 3ב" }
+    ]},
+    { "line": "יש הרבה, אבל רובם נובעים", "do": [
+      { "word": "רעיון אחד", "act": "text", "id": "idea", "text": "רעיון אחד: הקשר בין זווית לקשת שהיא „רואה”", "role": "muted" }
+    ]},
+
+    { "line": "רדיוס מחבר את המרכז", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c", "scene": "circleParts" },
+      { "act": "step", "id": "c", "step": "show", "args": { "items": "rad lrad" } },
+      { "act": "text", "id": "d1", "text": "רדיוס: מהמרכז לנקודה על המעגל" },
+      { "word": "מיתר מחבר", "act": "step", "id": "c", "step": "dim", "args": { "items": "rad lrad" } },
+      { "word": "מיתר מחבר", "act": "step", "id": "c", "step": "show", "args": { "items": "chord lchord" } },
+      { "word": "מיתר מחבר", "act": "text", "id": "d2", "text": "מיתר: בין שתי נקודות על המעגל" },
+      { "word": "קוטר הוא", "act": "step", "id": "c", "step": "dim", "args": { "items": "chord lchord" } },
+      { "word": "קוטר הוא", "act": "step", "id": "c", "step": "show", "args": { "items": "diam ldiam" } },
+      { "word": "קוטר הוא", "act": "text", "id": "d3", "text": "קוטר: מיתר שעובר דרך המרכז" },
+      { "word": "משיק נוגע", "act": "step", "id": "c", "step": "dim", "args": { "items": "diam ldiam" } },
+      { "word": "משיק נוגע", "act": "step", "id": "c", "step": "show", "args": { "items": "tan T ltan" } },
+      { "word": "משיק נוגע", "act": "text", "id": "d4", "text": "משיק: נקודה משותפת אחת" },
+      { "word": "וחותך הוא", "act": "step", "id": "c", "step": "dim", "args": { "items": "tan T ltan" } },
+      { "word": "וחותך הוא", "act": "step", "id": "c", "step": "show", "args": { "items": "sec s1 s2 lsec" } },
+      { "word": "וחותך הוא", "act": "text", "id": "d5", "text": "חותך: שתי נקודות חיתוך" }
+    ]},
+    { "line": "זווית מרכזית היא זווית", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c2", "scene": "circleParts" },
+      { "act": "step", "id": "c2", "step": "show", "args": { "items": "A B OA OB" } },
+      { "word": "שהקודקוד שלה במרכז", "act": "step", "id": "c2", "step": "show", "args": { "items": "aO laO" } },
+      { "word": "שהקודקוד שלה במרכז", "act": "text", "id": "k1", "text": "זווית מרכזית: הקודקוד במרכז", "role": "data" },
+      { "word": "זווית היקפית", "act": "step", "id": "c2", "step": "show", "args": { "items": "C CA CB" } },
+      { "word": "שהקודקוד שלה על המעגל", "act": "step", "id": "c2", "step": "show", "args": { "items": "aC laC" } },
+      { "word": "שהקודקוד שלה על המעגל", "act": "text", "id": "k2", "text": "זווית היקפית: הקודקוד על המעגל", "role": "accent" },
+      { "word": "מיתרים", "act": "step", "id": "c2", "step": "hi", "args": { "items": "CA CB", "role": "accent" } },
+      { "word": "מיתרים", "act": "text", "id": "k3", "text": "ושני השוקיים שלה מיתרים", "role": "accent" }
+    ]},
+
+    { "line": "מה צריך לדעת על מיתרים?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "d", "scene": "chordDistance" },
+      { "act": "text", "id": "q", "text": "שלושה דברים על מיתרים", "role": "muted" }
+    ]},
+    { "line": "שלושה דברים. אנך מהמרכז", "do": [
+      { "word": "אנך מהמרכז", "act": "step", "id": "d", "step": "show", "args": { "items": "OM M rM" } },
+      { "word": "חוצה את המיתר", "act": "step", "id": "d", "step": "show", "args": { "items": "tAM tMB" } },
+      { "word": "חוצה את המיתר", "act": "text", "id": "t1", "text": "1. אנך מהמרכז חוצה את המיתר" },
+      { "word": "מיתרים שווים נמצאים", "act": "step", "id": "d", "step": "show", "args": { "items": "A2B2 A2 B2" } },
+      { "word": "באותו מרחק", "act": "step", "id": "d", "step": "show", "args": { "items": "OM2 rM2 tOM tOM2", "gap": 0.25 } },
+      { "word": "באותו מרחק", "act": "text", "id": "t2", "text": "2. מיתרים שווים: באותו מרחק מהמרכז" },
+      { "word": "קשתות שוות", "act": "step", "id": "d", "step": "show", "args": { "items": "arc1 arc2", "gap": 0.4 } },
+      { "word": "זוויות מרכזיות שוות", "act": "step", "id": "d", "step": "show", "args": { "items": "aO aO2", "gap": 0.4 } },
+      { "word": "זוויות מרכזיות שוות", "act": "text", "id": "t3", "text": "3. מיתרים שווים: קשתות וזוויות מרכזיות שוות" }
+    ]},
+    { "line": "מאוד. מיתר באורך 16", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "d2", "scene": "chordDistance" },
+      { "word": "מיתר באורך 16", "act": "solve", "id": "g", "tex": "AB = 16,\\;\\; r = 10", "role": "data" },
+      { "word": "מורידים אנך", "act": "step", "id": "d2", "step": "show", "args": { "items": "OM M rM tAM tMB", "gap": 0.2 } },
+      { "word": "משולש ישר-זווית", "act": "step", "id": "d2", "step": "show", "args": { "items": "OA fOMA" } },
+      { "word": "משולש ישר-זווית", "act": "tex", "id": "f", "tex": "r^2 = d^2 + \\left(\\tfrac{AB}{2}\\right)^2", "role": "data", "big": true },
+      { "word": "יתר 10", "act": "step", "id": "d2", "step": "show", "args": { "items": "l10" } },
+      { "word": "חצי מיתר, 8", "act": "step", "id": "d2", "step": "show", "args": { "items": "l8" } },
+      { "word": "חצי מיתר, 8", "act": "solve", "id": "g", "tex": "AM = \\tfrac{16}{2} = 8" },
+      { "word": "הוא 6", "act": "step", "id": "d2", "step": "show", "args": { "items": "l6" } },
+      { "word": "הוא 6", "act": "solve", "id": "g", "tex": "d = \\sqrt{10^2 - 8^2} = 6", "role": "result" }
+    ]},
+
+    { "line": "ועכשיו המשפט הכי חשוב של המעגל", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "i", "scene": "inscribedAngle" },
+      { "act": "text", "id": "q", "text": "המשפט הכי חשוב של המעגל", "role": "muted" },
+      { "word": "זווית היקפית", "act": "step", "id": "i", "step": "show", "args": { "items": "C CA CB aC", "gap": 0.2 } },
+      { "word": "זווית היקפית", "act": "tex", "id": "th", "tex": "[[\\angle ACB]] [[= \\tfrac12\\,\\angle AOB]]", "role": "data", "big": true },
+      { "word": "זווית היקפית", "act": "part", "id": "th", "n": 1 },
+      { "word": "שווה לחצי", "act": "part", "id": "th", "n": 2 },
+      { "word": "מהזווית המרכזית", "act": "step", "id": "i", "step": "show", "args": { "items": "O OA OB aO", "gap": 0.2 } },
+      { "word": "על אותה קשת", "act": "step", "id": "i", "step": "show", "args": { "items": "arcAB" } }
+    ]},
+    { "line": "שלוש מסקנות. אחת", "do": [
+      { "word": "כל הזוויות ההיקפיות", "act": "step", "id": "i", "step": "dim", "args": { "items": "OA OB aO" } },
+      { "word": "כל הזוויות ההיקפיות", "act": "step", "id": "i", "step": "show", "args": { "items": "C2 C2A C2B aC2", "gap": 0.2 } },
+      { "word": "שוות זו לזו", "act": "step", "id": "i", "step": "show", "args": { "items": "C3 C3A C3B aC3", "gap": 0.2 } },
+      { "word": "שוות זו לזו", "act": "text", "id": "c1", "text": "1. היקפיות על אותה קשת שוות", "role": "result" },
+      { "word": "ולכן לדמיון", "act": "text", "id": "c1b", "text": "מקור לזוויות שוות, ולכן לדמיון", "role": "muted" },
+      { "word": "שתיים", "act": "clear" },
+      { "word": "שתיים", "act": "scene", "id": "th", "scene": "thalesCircle" },
+      { "word": "שתיים", "act": "text", "id": "c2", "text": "2. היקפית על קוטר: $90^\\circ$", "role": "result" },
+      { "word": "שנשענת על קוטר", "act": "step", "id": "th", "step": "show", "args": { "items": "AB O" } },
+      { "word": "שווה 90 מעלות", "act": "step", "id": "th", "step": "show", "args": { "items": "C CA CB rC l90", "gap": 0.2 } },
+      { "word": "של קוטר היא 180", "act": "step", "id": "th", "step": "show", "args": { "items": "l180" } },
+      { "word": "שלוש", "act": "text", "id": "c3", "text": "3. ולהפך: היקפית של $90^\\circ$ נשענת על קוטר", "role": "accent" },
+      { "word": "המיתר שעליו היא נשענת", "act": "step", "id": "th", "step": "hi", "args": { "items": "AB", "role": "accent" } }
+    ]},
+    { "line": "שמרכז המעגל החוסם שלו הוא אמצע היתר", "do": [
+      { "act": "step", "id": "th", "step": "plain", "args": { "items": "AB" } },
+      { "act": "step", "id": "th", "step": "hi", "args": { "items": "O", "role": "accent" } },
+      { "act": "text", "id": "mid", "text": "מרכז המעגל החוסם: אמצע היתר", "role": "accent" },
+      { "word": "התיכון ליתר", "act": "step", "id": "th", "step": "show", "args": { "items": "OC tOA tOB tOC", "gap": 0.25 } },
+      { "word": "התיכון ליתר", "act": "tex", "id": "med", "tex": "CO = \\tfrac12\\,AB", "role": "result" }
+    ]},
+    { "line": "ומה אם הזוויות ההיקפיות נמצאות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "i2", "scene": "inscribedAngle" },
+      { "act": "step", "id": "i2", "step": "show", "args": { "items": "C CA CB aC", "gap": 0.15 } },
+      { "word": "משני הצדדים", "act": "step", "id": "i2", "step": "show", "args": { "items": "D DA DB aD", "gap": 0.15 } },
+      { "word": "משני הצדדים", "act": "text", "id": "q", "text": "היקפיות משני צידי המיתר", "role": "muted" }
+    ]},
+    { "line": "אז הן נשענות על שתי קשתות שונות", "do": [
+      { "word": "שתי קשתות שונות", "act": "step", "id": "i2", "step": "show", "args": { "items": "arcAB arcBig", "gap": 0.6 } },
+      { "word": "הסכום שלהן", "act": "tex", "id": "s", "tex": "\\angle ACB + \\angle ADB = 180^\\circ", "role": "result", "big": true },
+      { "word": "מרובע חסום", "act": "step", "id": "i2", "step": "hi", "args": { "items": "CA CB DA DB", "role": "accent" } },
+      { "word": "מרובע חסום", "act": "text", "id": "quad", "text": "וזה המרובע החסום $ACBD$", "role": "accent" }
+    ]},
+
+    { "line": "מרובע חסום במעגל הוא מרובע", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "q", "scene": "cyclicQuad" },
+      { "word": "שכל ארבעת קודקודיו", "act": "step", "id": "q", "step": "show", "args": { "items": "A B C D AB BC CD DA", "gap": 0.12 } },
+      { "word": "סכום שתי זוויות נגדיות", "act": "step", "id": "q", "step": "show", "args": { "items": "aA aC", "gap": 0.4 } },
+      { "word": "סכום שתי זוויות נגדיות", "act": "tex", "id": "th", "tex": "\\angle A + \\angle C = 180^\\circ", "role": "data", "big": true },
+      { "word": "והמשפט ההפוך", "act": "text", "id": "inv", "text": "ולהפך: סכום נגדיות $180^\\circ$, אז אפשר לחסום", "role": "accent" }
+    ]},
+    { "line": "מלבן, ריבוע, וטרפז שווה שוקיים", "do": [
+      { "act": "text", "id": "yes", "text": "אפשר: מלבן, ריבוע, טרפז שווה שוקיים", "role": "result" },
+      { "word": "מקבילית שאינה מלבן", "act": "text", "id": "no", "text": "לא: מקבילית שאינה מלבן, טרפז שאינו שווה שוקיים", "role": "error" }
+    ]},
+    { "line": "דוגמה קצרה: במרובע חסום ABCD", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "q2", "scene": "cyclicQuad" },
+      { "act": "step", "id": "q2", "step": "show", "args": { "items": "A B C D AB BC CD DA", "gap": 0.05 } },
+      { "word": "שווה 3x", "act": "step", "id": "q2", "step": "show", "args": { "items": "xA" } },
+      { "word": "שווה 3x", "act": "solve", "id": "s", "tex": "\\angle A = 3x,\\;\\; \\angle C = x + 20", "role": "data" },
+      { "word": "x ועוד 20", "act": "step", "id": "q2", "step": "show", "args": { "items": "xC" } },
+      { "word": "הן נגדיות", "act": "solve", "id": "s", "tex": "3x + x + 20 = 180" },
+      { "word": "x שווה 40", "act": "solve", "id": "s", "tex": "x = 40", "role": "result" },
+      { "word": "זווית A היא 120", "act": "step", "id": "q2", "step": "hide", "args": { "items": "xA" } },
+      { "word": "זווית A היא 120", "act": "step", "id": "q2", "step": "show", "args": { "items": "vA" } },
+      { "word": "זווית A היא 120", "act": "solve", "id": "s", "tex": "\\angle A = 120^\\circ,\\;\\; \\angle C = 60^\\circ", "role": "result" },
+      { "word": "וזווית C היא 60", "act": "step", "id": "q2", "step": "hide", "args": { "items": "xC" } },
+      { "word": "וזווית C היא 60", "act": "step", "id": "q2", "step": "show", "args": { "items": "vC" } }
+    ]}
+  ]
+}

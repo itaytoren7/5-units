@@ -1,0 +1,168 @@
+{
+  "id": "9a-2",
+  "subchapter": "9א",
+  "title": "קומבינציה ליניארית, וקטורי מקום וחלוקת קטע",
+  "sections": ["קומבינציה ליניארית", "וקטורי מקום וחלוקת קטע", "הוכחה שמרובע הוא מקבילית"],
+  "beats": [
+    { "line": "מה זה קומבינציה ליניארית?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "קומבינציה ליניארית" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,8], "y": [0,7]} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "a", "from": [0.5,5.6], "to": [2.5,6.1], "label": "\\underline{a}", "side": "l"} },
+      { "act": "step", "id": "v", "step": "arrow", "args": {"key": "b", "from": [7,0.6], "to": [7.5,2.1], "label": "\\underline{b}", "side": "r", "delay": 0.3} }
+    ]},
+    { "line": "זה סתם שם לביטוי", "do": [
+      { "word": "2a ועוד 3b", "act": "tex", "id": "lc", "tex": "[[2\\underline{a}]] [[+ 3\\underline{b}]]", "role": "data", "big": true },
+      { "word": "2a ועוד 3b", "act": "part", "id": "lc", "n": 1 },
+      { "word": "ועוד 3b", "act": "part", "id": "lc", "n": 2 },
+      { "word": "כופלים כל אחד במספר", "act": "step", "id": "v", "step": "arrow", "args": {"key": "a2", "from": [0.5,0.5], "to": [4.5,1.5], "label": "2\\underline{a}", "side": "r"} },
+      { "word": "ומחברים", "act": "step", "id": "v", "step": "arrow", "args": {"key": "b3", "from": [4.5,1.5], "to": [6,6], "label": "3\\underline{b}", "side": "r"} },
+      { "word": "ומחברים", "act": "step", "id": "v", "step": "arrow", "args": {"key": "s", "from": [0.5,0.5], "to": [6,6], "label": "2\\underline{a} + 3\\underline{b}", "side": "l", "role": "result", "delay": 0.8} },
+      { "word": "בבגרות נותנים לכם ציור", "act": "text", "id": "exam", "text": "בבגרות: מביעים וקטור בעזרתם", "role": "muted" }
+    ]},
+    { "line": "למשל במקבילית ABCD עם AB", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,8], "y": [0,4.6]} },
+      { "act": "step", "id": "v", "step": "def", "args": {"pts": {"A": [0.5,0.5], "B": [5.5,0.5], "C": [7.5,4], "D": [2.5,4], "M": [4,2.25]}} },
+      { "act": "step", "id": "v", "step": "path", "args": {"pts": ["A", "B", "C", "D"], "closed": true} },
+      { "act": "step", "id": "v", "step": "points", "args": {"names": ["A", "B", "C", "D"], "dot": false, "pos": {"A": "sw", "B": "se", "C": "ne", "D": "nw"}} },
+      { "word": "AB שווה a", "act": "step", "id": "v", "step": "arrow", "args": {"key": "a", "from": "A", "to": "B", "label": "\\underline{a}", "side": "l"} },
+      { "word": "ו-AD שווה b", "act": "step", "id": "v", "step": "arrow", "args": {"key": "b", "from": "A", "to": "D", "label": "\\underline{b}", "side": "l"} },
+      { "word": "M היא אמצע", "act": "step", "id": "v", "step": "seg", "args": {"key": "ac", "from": "A", "to": "C", "dashed": true} },
+      { "word": "M היא אמצע", "act": "step", "id": "v", "step": "ticks", "args": {"from": "A", "to": "C", "n": 2} },
+      { "word": "M היא אמצע", "act": "step", "id": "v", "step": "points", "args": {"names": ["M"], "role": "accent", "pos": {"M": "n"}} }
+    ]},
+    { "line": "AC זה a ועוד b, ו-M באמצע", "do": [
+      { "word": "אז AM זה", "act": "step", "id": "v", "step": "arrow", "args": {"key": "am", "from": "A", "to": "M", "role": "result"} },
+      { "word": "אז AM זה", "act": "solve", "id": "s", "tex": "\\underline{AM} = \\tfrac12\\underline{a} + \\tfrac12\\underline{b}", "role": "result" }
+    ]},
+    { "line": "נכון. ומה זה BM?", "do": [
+
+    ]},
+    { "line": "BM שווה BA ועוד AM", "do": [
+      { "word": "BM שווה BA", "act": "step", "id": "v", "step": "arrow", "args": {"key": "ba", "from": "B", "to": "A", "label": "-\\underline{a}", "side": "l", "role": "accent"} },
+      { "word": "BM שווה BA", "act": "solve", "id": "b", "tex": "\\underline{BM} = \\underline{BA} + \\underline{AM}" },
+      { "word": "מינוס a ועוד חצי a", "act": "solve", "id": "b", "tex": "= -\\underline{a} + \\tfrac12\\underline{a} + \\tfrac12\\underline{b}" },
+      { "word": "זה מינוס חצי a", "act": "solve", "id": "b", "tex": "= -\\tfrac12\\underline{a} + \\tfrac12\\underline{b}", "role": "result" },
+      { "word": "זה מינוס חצי a", "act": "step", "id": "v", "step": "arrow", "args": {"key": "bm", "from": "B", "to": "M", "role": "result"} }
+    ]},
+    { "line": "וזה בדיוק חצי מ-BD", "do": [
+      { "word": "חצי מ-BD", "act": "step", "id": "v", "step": "seg", "args": {"key": "bd", "from": "B", "to": "D", "dashed": true} },
+      { "word": "חצי מ-BD", "act": "tex", "id": "half", "tex": "\\underline{BM} = \\tfrac12\\,\\underline{BD}", "role": "accent" },
+      { "word": "M היא גם אמצע BD", "act": "step", "id": "v", "step": "ticks", "args": {"from": "B", "to": "D", "n": 2} },
+      { "word": "האלכסונים במקבילית חוצים", "act": "text", "id": "diag", "text": "האלכסונים חוצים זה את זה", "role": "accent" }
+    ]},
+    { "line": "מה זה וקטור מקום?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "וקטורי מקום" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,8], "y": [0,6]} }
+    ]},
+    { "line": "קובעים נקודת ייחוס O", "do": [
+      { "word": "נקודת ייחוס O", "act": "step", "id": "v", "step": "points", "args": {"pts": {"O": [0.5,0.5]}, "pos": {"O": "sw"}, "role": "muted"} },
+      { "word": "וקטור המקום של נקודה P", "act": "step", "id": "v", "step": "points", "args": {"pts": {"P": [5,4]}, "pos": {"P": "ne"}} },
+      { "word": "הוא החץ מ-O ל-P", "act": "step", "id": "v", "step": "arrow", "args": {"key": "op", "from": "O", "to": "P", "label": "\\underline{OP}", "side": "l", "role": "data"} },
+      { "word": "הוא החץ מ-O ל-P", "act": "text", "id": "def", "text": "וקטור המקום של $P$: החץ מ-$O$ ל-$P$" },
+      { "word": "כל נקודה הופכת לווקטור", "act": "step", "id": "v", "step": "points", "args": {"pts": {"Q": [7,1.5], "R": [2,5]}, "pos": {"Q": "e", "R": "n"}} },
+      { "word": "כל נקודה הופכת לווקטור", "act": "step", "id": "v", "step": "arrow", "args": {"key": "oq", "from": "O", "to": "Q", "role": "muted", "delay": 0.3} },
+      { "word": "כל נקודה הופכת לווקטור", "act": "step", "id": "v", "step": "arrow", "args": {"key": "or", "from": "O", "to": "R", "role": "muted", "delay": 0.6} },
+      { "word": "כל חישוב על נקודות", "act": "text", "id": "calc", "text": "חישוב על נקודות: חישוב על וקטורים", "role": "accent" }
+    ]},
+    { "line": "והנוסחה החשובה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [0,8], "y": [0,5.6]} },
+      { "act": "step", "id": "v", "step": "def", "args": {"pts": {"A": [1,2], "B": [7,5], "P": [3,3]}} },
+      { "act": "step", "id": "v", "step": "points", "args": {"pts": {"O": [0,0]}, "pos": {"O": "sw"}, "role": "muted"} },
+      { "word": "נקודה P על הקטע AB", "act": "step", "id": "v", "step": "seg", "args": {"key": "ap", "from": "A", "to": "P", "label": "m", "side": "l", "role": "accent"} },
+      { "word": "נקודה P על הקטע AB", "act": "step", "id": "v", "step": "seg", "args": {"key": "pb", "from": "P", "to": "B", "label": "n", "side": "l", "role": "data"} },
+      { "word": "נקודה P על הקטע AB", "act": "step", "id": "v", "step": "points", "args": {"names": ["A", "P", "B"], "pos": {"A": "w", "P": "se", "B": "e"}} },
+      { "word": "ביחס AP ל-PB", "act": "tex", "id": "ratio", "tex": "AP : PB = m : n", "role": "data" },
+      { "word": "וקטור המקום של P שווה", "act": "step", "id": "v", "step": "arrow", "args": {"key": "op", "from": "O", "to": "P", "role": "result"} },
+      { "word": "וקטור המקום של P שווה", "act": "tex", "id": "sec", "tex": "\\underline{OP} = \\dfrac{[[n\\,\\underline{OA}]] [[+ m\\,\\underline{OB}]]}{[[m + n]]}", "role": "data", "big": true },
+      { "word": "n כפול וקטור המקום של A", "act": "part", "id": "sec", "n": 1 },
+      { "word": "n כפול וקטור המקום של A", "act": "step", "id": "v", "step": "arrow", "args": {"key": "oa", "from": "O", "to": "A", "role": "muted"} },
+      { "word": "ועוד m כפול", "act": "part", "id": "sec", "n": 2 },
+      { "word": "ועוד m כפול", "act": "step", "id": "v", "step": "arrow", "args": {"key": "ob", "from": "O", "to": "B", "role": "muted"} },
+      { "word": "חלקי m ועוד n", "act": "part", "id": "sec", "n": 3 }
+    ]},
+    { "line": "רגע, למה n ליד A", "do": [
+      { "word": "n ליד A", "act": "mark", "id": "sec", "role": "omer", "n": 1 },
+      { "word": "ו-m ליד B", "act": "mark", "id": "sec", "role": "omer", "n": 2 }
+    ]},
+    { "line": "כי המשקל של כל קצה", "do": [
+      { "word": "המשקל של כל קצה", "act": "step", "id": "v", "step": "color", "args": {"keys": ["pb", "A"], "role": "result"} },
+      { "word": "הוא החלק הרחוק ממנו", "act": "text", "id": "w", "text": "המשקל של קצה: החלק הרחוק ממנו", "role": "accent" },
+      { "word": "הוא החלק הרחוק ממנו", "act": "mark", "id": "sec", "role": "accent", "n": 1 },
+      { "word": "אם P קרובה ל-A", "act": "text", "id": "near", "text": "$P$ קרובה ל-$A$: $m$ קטן, ל-$A$ משקל גדול", "role": "muted" },
+      { "word": "אמצע הקטע", "act": "tex", "id": "mid", "tex": "m = n = 1:\\;\\; \\underline{OM} = \\dfrac{\\underline{OA} + \\underline{OB}}{2}", "role": "accent" }
+    ]},
+    { "line": "דוגמה. A היא (1, 2)", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [-0.5,8], "y": [-0.5,6], "grid": true} },
+      { "act": "step", "id": "v", "step": "grid" },
+      { "word": "A היא (1, 2)", "act": "step", "id": "v", "step": "points", "args": {"pts": {"A": [1,2]}, "pos": {"A": "nw"}} },
+      { "word": "B היא (7, 5)", "act": "step", "id": "v", "step": "points", "args": {"pts": {"B": [7,5]}, "pos": {"B": "ne"}} },
+      { "word": "B היא (7, 5)", "act": "step", "id": "v", "step": "seg", "args": {"key": "ab", "from": "A", "to": "B", "role": "muted"} },
+      { "word": "P על AB", "act": "solve", "id": "s", "tex": "A(1, 2),\\;\\; B(7, 5),\\;\\; AP : PB = 1 : 2", "role": "data" },
+      { "word": "שווה 1 ל-2", "act": "step", "id": "v", "step": "ticks", "args": {"from": "A", "to": "B", "n": 3} },
+      { "word": "אז m שווה 1", "act": "solve", "id": "s", "tex": "m = 1,\\;\\; n = 2" },
+      { "word": "2 כפול (1, 2)", "act": "solve", "id": "s", "tex": "\\underline{OP} = \\dfrac{2\\,(1, 2) + 1\\,(7, 5)}{3}" },
+      { "word": "כלומר (9, 9) חלקי 3", "act": "solve", "id": "s", "tex": "= \\dfrac{(9, 9)}{3} = (3, 3)", "role": "result" },
+      { "word": "שזה (3, 3)", "act": "step", "id": "v", "step": "points", "args": {"pts": {"P": [3,3]}, "pos": {"P": "nw"}, "role": "result"} }
+    ]},
+    { "line": "ובדיקה: AP זה (2, 1)", "do": [
+      { "word": "AP זה (2, 1)", "act": "step", "id": "v", "step": "arrow", "args": {"key": "ap", "from": "A", "to": "P", "label": "(2, 1)", "side": "r", "role": "accent"} },
+      { "word": "ו-PB זה (4, 2)", "act": "step", "id": "v", "step": "arrow", "args": {"key": "pb", "from": "P", "to": "B", "label": "(4, 2)", "side": "r", "role": "accent"} },
+      { "word": "באמת פי 2", "act": "solve", "id": "s", "tex": "\\underline{AP} = (2, 1),\\;\\; \\underline{PB} = (4, 2)\\;\\checkmark", "role": "accent" }
+    ]},
+    { "line": "אפשר גם בלי הנוסחה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [-0.5,8], "y": [-0.5,6], "grid": true} },
+      { "act": "step", "id": "v", "step": "grid" },
+      { "act": "step", "id": "v", "step": "points", "args": {"pts": {"A": [1,2], "B": [7,5]}, "pos": {"A": "nw", "B": "ne"}} },
+      { "act": "text", "id": "way", "text": "בלי הנוסחה:", "role": "muted" },
+      { "word": "AP הוא שליש מ-AB", "act": "step", "id": "v", "step": "ticks", "args": {"from": "A", "to": "B", "n": 3} },
+      { "word": "AP הוא שליש מ-AB", "act": "solve", "id": "s", "tex": "\\underline{AP} = \\tfrac13\\,\\underline{AB}" },
+      { "word": "AB הוא (6, 3)", "act": "step", "id": "v", "step": "arrow", "args": {"key": "ab", "from": "A", "to": "B", "label": "(6, 3)", "side": "l", "role": "data"} },
+      { "word": "שליש זה (2, 1)", "act": "solve", "id": "s", "tex": "\\underline{AP} = \\tfrac13\\,(6, 3) = (2, 1)" },
+      { "word": "שליש זה (2, 1)", "act": "step", "id": "v", "step": "arrow", "args": {"key": "ap", "from": "A", "to": [3,3], "label": "(2, 1)", "side": "r", "role": "accent"} },
+      { "word": "ומוסיפים ל-A", "act": "solve", "id": "s", "tex": "P = (1, 2) + (2, 1) = (3, 3)", "role": "result" },
+      { "word": "ומוסיפים ל-A", "act": "step", "id": "v", "step": "points", "args": {"pts": {"P": [3,3]}, "pos": {"P": "se"}, "role": "result"} }
+    ]},
+    { "line": "ואיך מוכיחים שמרובע", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "מרובע הוא מקבילית?" },
+      { "act": "scene", "id": "v", "scene": "vecPlane", "props": {"x": [-0.5,7], "y": [-0.5,5], "grid": true} },
+      { "act": "step", "id": "v", "step": "grid" }
+    ]},
+    { "line": "מראים שהווקטור AB שווה", "do": [
+      { "word": "מראים שהווקטור AB שווה", "act": "tex", "id": "eq", "tex": "\\underline{AB} = \\underline{DC}", "role": "data", "big": true },
+      { "word": "שתי צלעות מקבילות ושוות", "act": "text", "id": "why", "text": "שתי צלעות מקבילות ושוות: מקבילית" },
+      { "word": "רק חיסור", "act": "text", "id": "only", "text": "בלי משפטים בגאומטריה, רק חיסור", "role": "muted" }
+    ]},
+    { "line": "דוגמה: A היא (0, 0)", "do": [
+      { "word": "A היא (0, 0)", "act": "step", "id": "v", "step": "points", "args": {"pts": {"A": [0,0]}, "pos": {"A": "sw"}} },
+      { "word": "B היא (4, 1)", "act": "step", "id": "v", "step": "points", "args": {"pts": {"B": [4,1]}, "pos": {"B": "se"}} },
+      { "word": "C היא (6, 4)", "act": "step", "id": "v", "step": "points", "args": {"pts": {"C": [6,4]}, "pos": {"C": "ne"}} },
+      { "word": "D היא (2, 3)", "act": "step", "id": "v", "step": "points", "args": {"pts": {"D": [2,3]}, "pos": {"D": "nw"}} },
+      { "word": "D היא (2, 3)", "act": "step", "id": "v", "step": "path", "args": {"pts": ["A", "B", "C", "D"], "closed": true} },
+      { "word": "AB הוא (4, 1)", "act": "step", "id": "v", "step": "arrow", "args": {"key": "ab", "from": "A", "to": "B", "label": "(4, 1)", "side": "l"} },
+      { "word": "AB הוא (4, 1)", "act": "solve", "id": "s", "tex": "\\underline{AB} = (4, 1)" },
+      { "word": "DC הוא (6 פחות 2", "act": "solve", "id": "s", "tex": "\\underline{DC} = (6 - 2,\\; 4 - 3) = (4, 1)" },
+      { "word": "כלומר (4, 1)", "act": "step", "id": "v", "step": "arrow", "args": {"key": "dc", "from": "D", "to": "C", "label": "(4, 1)", "side": "l"} },
+      { "word": "שווים", "act": "step", "id": "v", "step": "arrow", "args": {"key": "copy", "from": "A", "to": "B", "role": "result"} },
+      { "word": "שווים", "act": "step", "id": "v", "step": "arrow", "args": {"key": "copy", "from": "D", "to": "C", "role": "result"} },
+      { "word": "אז ABCD מקבילית", "act": "text", "id": "done", "text": "שווים: $ABCD$ מקבילית", "role": "result" }
+    ]},
+    { "line": "ומה עם הוכחת משפטים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "הוכחת משפטים בווקטורים?", "role": "muted" }
+    ]},
+    { "line": "בשאלון 572 לא תידרשו", "do": [
+      { "word": "לא תידרשו", "act": "text", "id": "no", "text": "בשאלון 572: לא מוכיחים משפט גאומטרי בווקטורים" },
+      { "word": "לחשב ולנמק", "act": "text", "id": "yes", "text": "כן: לחשב ולנמק", "role": "accent" },
+      { "word": "להביע וקטורים", "act": "text", "id": "y1", "text": "להביע וקטורים" },
+      { "word": "לבדוק אם נקודות על ישר אחד", "act": "text", "id": "y2", "text": "לבדוק אם נקודות על ישר אחד" },
+      { "word": "למצוא יחס", "act": "text", "id": "y3", "text": "למצוא יחס" }
+    ]}
+  ]
+}

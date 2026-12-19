@@ -1,0 +1,116 @@
+{
+  "id": "6d-1",
+  "subchapter": "6ד",
+  "title": "e ו-ln: תכונות, משוואות ונגזרות",
+  "sections": ["פתיחה", "תכונות e בחזקת x", "תכונות ln x", "פתרון משוואות", "הנגזרות"],
+  "beats": [
+    { "line": "e. המספר המסתורי", "do": [
+      { "act": "title", "text": "פונקציות מעריכיות ולוגריתמיות", "sub": "תת-פרק 6ד" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-2.6, 2.2], "y": [-0.6, 5.6], "yTicks": [1] } },
+      { "word": "2.718", "act": "tex", "id": "e", "tex": "e \\approx 2.718", "role": "data", "big": true }
+    ]},
+    { "line": "והסיבה שהוא כל כך מיוחד", "do": [
+      { "word": "e בחזקת x היא", "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "e^x", "label": "e^x", "at": [1.15, 4.6] } },
+      { "word": "שווה לה עצמה", "act": "tex", "id": "d", "tex": "(e^x)' = e^x", "role": "result", "big": true },
+      { "word": "בכל נקודה", "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": -2.2, "to": 0.5, "dur": 2.2, "color": false, "len": 300 } },
+      { "word": "השיפוע שווה לגובה", "act": "step", "id": "g", "step": "segment", "args": { "a": [0.5, 0], "b": [0.5, 1.6487], "role": "accent", "width": 4, "label": "e^{x_0}", "at": [0.05, 0.85] } },
+      { "word": "השיפוע שווה לגובה", "act": "step", "id": "g", "step": "segment", "args": { "a": [0.5, 1.6487], "b": [1.5, 1.6487], "role": "muted", "width": 2.4, "label": "1", "at": [1, 1.3], "delay": 0.6 } },
+      { "word": "השיפוע שווה לגובה", "act": "step", "id": "g", "step": "segment", "args": { "a": [1.5, 1.6487], "b": [1.5, 3.2974], "role": "accent", "width": 4, "label": "e^{x_0}", "at": [1.95, 2.45], "delay": 1 } },
+      { "word": "השיפוע שווה לגובה", "act": "text", "id": "h", "text": "בכל נקודה: השיפוע = הגובה", "role": "accent" }
+    ]},
+
+    { "line": "שלוש תכונות. אחת", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "שלוש תכונות" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-4.2, 2.2], "y": [-1, 5.6] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "e^x", "label": "e^x", "at": [1.15, 4.6] } },
+      { "word": "תמיד חיובית", "act": "text", "id": "p1", "text": "1. תמיד חיובית: $e^x > 0$", "role": "data" },
+      { "word": "תמיד חיובית", "act": "step", "id": "g", "step": "area", "args": { "on": "f", "from": -4.2, "to": 1.7, "role": "data" } },
+      { "word": "תמיד עולה", "act": "text", "id": "p2", "text": "2. תמיד עולה", "role": "accent" },
+      { "word": "תמיד עולה", "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": -3.5, "to": 1.2, "dur": 2.4, "len": 200 } },
+      { "word": "היא שואפת לאפס", "act": "step", "id": "g", "step": "glow", "args": { "on": "f", "from": -4.2, "to": -2, "role": "result" } },
+      { "word": "אסימפטוטה אופקית שמאלה", "act": "text", "id": "p3", "text": "3. אסימפטוטה $y = 0$ שמאלה", "role": "result" },
+      { "word": "אסימפטוטה אופקית שמאלה", "act": "step", "id": "g", "step": "label", "args": { "tex": "y = 0", "at": [-3.3, 0.45], "role": "result", "size": 24 } }
+    ]},
+    { "line": "כי כשמשווים נגזרת לאפס", "do": [
+      { "word": "e בחזקת x כפול סוגריים", "act": "tex", "id": "z", "tex": "e^x \\cdot (\\ldots) = 0", "role": "data" },
+      { "word": "רק הסוגריים", "act": "text", "id": "only", "text": "מחלקים ב-$e^x$: רק הסוגריים מתאפסים", "role": "result" }
+    ]},
+
+    { "line": "ln x הוא הלוגריתם", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "הלוגריתם הטבעי" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-1.8, 5.4], "y": [-2.6, 4], "xTicks": [1, ["e", "e"]], "yTicks": [1] } },
+      { "act": "tex", "id": "def", "tex": "\\ln x = \\log_e x", "role": "data", "big": true },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "l", "f": "ln(x)", "from": 0.01, "role": "data", "label": "\\ln x", "at": [4.7, 1.95] } },
+      { "word": "הפונקציה ההפוכה", "act": "step", "id": "g", "step": "curve", "args": { "id": "ex", "f": "e^x", "role": "muted", "dashed": true, "label": "e^x", "at": [0.75, 3.6] } },
+      { "word": "הפונקציה ההפוכה", "act": "step", "id": "g", "step": "curve", "args": { "id": "id", "f": "x", "role": "muted", "dashed": true, "delay": 0.4 } },
+      { "word": "רק x חיובי", "act": "text", "id": "dom", "text": "תחום: $x > 0$", "role": "accent" },
+      { "word": "רק x חיובי", "act": "step", "id": "g", "step": "segment", "args": { "a": [0, 0], "b": [5.4, 0], "role": "accent", "width": 6 } },
+      { "word": "חותך את ציר x ב-1", "act": "step", "id": "g", "step": "point", "args": { "x": 1, "y": 0, "role": "result" } },
+      { "word": "אסימפטוטה אנכית", "act": "step", "id": "g", "step": "glow", "args": { "on": "l", "from": 0.08, "to": 0.5, "role": "error" } },
+      { "word": "אסימפטוטה אנכית", "act": "text", "id": "as", "text": "אסימפטוטה: $x = 0$", "role": "error" },
+      { "word": "ln של 1 שווה אפס", "act": "text", "id": "v", "text": "$\\ln 1 = 0$, $\\ln e = 1$", "role": "result" },
+      { "word": "ו-ln של e שווה 1", "act": "step", "id": "g", "step": "point", "args": { "on": "l", "x": "e", "role": "result", "label": "(e,\\, 1)", "dx": 6, "dy": 28 } }
+    ]},
+    { "line": "וחוקי הלוגריתמים", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "חוקי הלוגריתמים" },
+      { "word": "ln של מכפלה", "act": "tex", "id": "l1", "tex": "\\ln(ab) = \\ln a + \\ln b", "role": "data", "big": true },
+      { "word": "ln של מנה", "act": "tex", "id": "l2", "tex": "\\ln\\dfrac{a}{b} = \\ln a - \\ln b", "role": "data", "big": true },
+      { "word": "ו-ln של חזקה", "act": "tex", "id": "l3", "tex": "\\ln(a^n) = n\\ln a", "role": "data", "big": true },
+      { "word": "ואזהרה", "act": "mistake", "id": "w", "tex": "\\ln(a + b) = \\ln a + \\ln b" },
+      { "word": "הוא לא סכום", "act": "cross", "id": "w" },
+      { "word": "טעות קלאסית", "act": "fix", "id": "w", "tex": "\\ln(a + b) \\neq \\ln a + \\ln b" }
+    ]},
+
+    { "line": "איך פותרים משוואה עם e?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "פתרון משוואות" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-1.6, 2], "y": [-0.7, 4.2], "yTicks": [2, 3] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "e^x", "label": "e^x", "at": [0.95, 3.7] } }
+    ]},
+    { "line": "הסוג הנפוץ", "do": [
+      { "word": "e בחזקת 2x", "act": "solve", "id": "s", "tex": "e^{2x} - 5e^x + 6 = 0", "role": "data" },
+      { "word": "מציבים t", "act": "try", "hint": "הציבו $t = e^x$; אז $e^{2x} = t^2$" },
+      { "word": "מציבים t", "act": "solve", "id": "s", "tex": "t = e^x:\\;\\; t^2 - 5t + 6 = 0" },
+      { "word": "פתרונות 2 ו-3", "act": "solve", "id": "s", "tex": "t = 2,\\;\\; t = 3" },
+      { "word": "פתרונות 2 ו-3", "act": "step", "id": "g", "step": "hline", "args": { "y": 2, "role": "result" } },
+      { "word": "פתרונות 2 ו-3", "act": "step", "id": "g", "step": "hline", "args": { "y": 3, "role": "result", "delay": 0.3 } },
+      { "word": "אז x שווה ln 2", "act": "solve", "id": "s", "tex": "x = \\ln 2,\\;\\; x = \\ln 3", "role": "result" },
+      { "word": "אז x שווה ln 2", "act": "step", "id": "g", "step": "segment", "args": { "a": ["ln(2)", 2], "b": ["ln(2)", 0], "role": "result", "dashed": true, "width": 2, "label": "\\ln 2", "at": ["ln(2) - 0.3", -0.35] } },
+      { "word": "אז x שווה ln 2", "act": "step", "id": "g", "step": "segment", "args": { "a": ["ln(3)", 3], "b": ["ln(3)", 0], "role": "result", "dashed": true, "width": 2, "label": "\\ln 3", "at": ["ln(3) + 0.3", -0.35], "delay": 0.4 } },
+      { "word": "אז x שווה ln 2", "act": "step", "id": "g", "step": "point", "args": { "x": "ln(2)", "y": 0, "delay": 0.6 } },
+      { "word": "אז x שווה ln 2", "act": "step", "id": "g", "step": "point", "args": { "x": "ln(3)", "y": 0, "delay": 0.9 } }
+    ]},
+    { "line": "ומשוואה עם ln", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-2, 5], "y": [-2.6, 2.6], "xTicks": [[-1, "-1"], 2, 3] } },
+      { "act": "solve", "id": "s", "tex": "\\ln x + \\ln(x - 2) = \\ln 3", "role": "data" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "ln(x) + ln(x-2)", "from": 2.001, "role": "data" } },
+      { "act": "step", "id": "g", "step": "hline", "args": { "y": "ln(3)", "role": "muted", "label": "\\ln 3", "at": [-1.6, 1.45] } },
+      { "word": "מאחדים", "act": "solve", "id": "s", "tex": "\\ln\\big(x(x - 2)\\big) = \\ln 3" },
+      { "word": "x בריבוע פחות 2x", "act": "solve", "id": "s", "tex": "x^2 - 2x - 3 = 0" },
+      { "word": "x שווה 3 או", "act": "solve", "id": "s", "tex": "x = 3,\\;\\; x = -1" },
+      { "word": "x שווה 3 או", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": 3, "role": "result" } },
+      { "word": "מינוס 1", "act": "step", "id": "g", "step": "point", "args": { "x": -1, "y": "ln(3)", "role": "error", "hollow": true } }
+    ]},
+    { "line": "אבל מינוס 1 לא בתחום", "do": [
+      { "act": "step", "id": "g", "step": "segment", "args": { "a": [2, 0], "b": [5, 0], "role": "accent", "width": 6, "label": "x > 2", "at": [3.9, -0.4] } }
+    ]},
+    { "line": "בדיוק. בודקים במשוואה המקורית", "do": [
+      { "word": "ופוסלים", "act": "text", "id": "no", "text": "$x = -1$: נפסל", "role": "error" },
+      { "word": "רק x שווה 3", "act": "solve", "id": "s", "tex": "x = 3", "role": "result" }
+    ]},
+
+    { "line": "e בחזקת g: הנגזרת", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "הנגזרות" },
+      { "act": "tex", "id": "e", "tex": "(e^{g})' = g'\\cdot e^{g}", "role": "data", "big": true },
+      { "word": "למשל e בחזקת 3x", "act": "solve", "id": "s1", "tex": "(e^{3x})' = 3e^{3x}", "role": "result" },
+      { "word": "ln של g: הנגזרת", "act": "tex", "id": "l", "tex": "(\\ln g)' = \\dfrac{g'}{g}", "role": "data" },
+      { "word": "למשל ln של x בריבוע", "act": "solve", "id": "s2", "tex": "\\big(\\ln(x^2 + 1)\\big)' = \\dfrac{2x}{x^2 + 1}", "role": "result" },
+      { "word": "ובסיס אחר", "act": "tex", "id": "a", "tex": "(a^x)' = a^x \\ln a", "role": "data" }
+    ]}
+  ]
+}

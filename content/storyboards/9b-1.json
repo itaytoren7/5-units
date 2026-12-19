@@ -1,0 +1,83 @@
+{
+  "id": "9b-1",
+  "subchapter": "9ב",
+  "title": "מספרים במרחב: נקודות, אורך ומרחק",
+  "sections": ["פתיחה", "מערכת צירים במרחב", "אורך ומרחק"],
+  "beats": [
+    { "line": "בתת-פרק הקודם עבדנו", "do": [
+      { "act": "title", "text": "הצגה אלגברית ומכפלה סקלרית", "sub": "תת-פרק 9ב" }
+    ]},
+    { "line": "היום מספרים, ובמרחב", "do": [
+      { "word": "זה הלב של שאלה 2", "act": "text", "id": "q2", "text": "הלב של שאלה 2 בשאלון 572", "role": "muted" },
+      { "word": "כל קודקוד הופך", "act": "text", "id": "v", "text": "כל קודקוד: שלושה מספרים" },
+      { "word": "הכלי המרכזי", "act": "text", "id": "tool", "text": "הכלי המרכזי: המכפלה הסקלרית", "role": "accent" }
+    ]},
+    { "line": "איך נראית מערכת צירים במרחב?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "vecSpace", "props": {"x": [0,3], "y": [0,4.2], "z": [0,6.6], "az": 42, "el": 18} }
+    ]},
+    { "line": "שלושה צירים שניצבים", "do": [
+      { "word": "שלושה צירים", "act": "step", "id": "s", "step": "axes" },
+      { "word": "שלושה צירים", "act": "text", "id": "ax", "text": "שלושה צירים ניצבים: $x$, $y$, $z$" },
+      { "word": "שניצבים זה לזה", "act": "step", "id": "s", "step": "right", "args": {"at": [0,0,0], "a": [1,0,0], "b": [0,1,0]} },
+      { "word": "שניצבים זה לזה", "act": "step", "id": "s", "step": "right", "args": {"at": [0,0,0], "a": [0,1,0], "b": [0,0,1], "delay": 0.3} },
+      { "word": "שניצבים זה לזה", "act": "step", "id": "s", "step": "right", "args": {"at": [0,0,0], "a": [1,0,0], "b": [0,0,1], "delay": 0.6} },
+      { "word": "למשל (2, 3, 6)", "act": "step", "id": "s", "step": "walk", "args": {"pts": [[0,0,0],[2,0,0],[2,3,0],[2,3,6]], "labels": ["2", "3", "6"], "sides": ["r", "r", "r"]} },
+      { "word": "למשל (2, 3, 6)", "act": "step", "id": "s", "step": "dot", "args": {"key": "p", "at": [2,3,6], "label": "(2, 3, 6)", "pos": "e", "delay": 2.2} },
+      { "word": "למשל (2, 3, 6)", "act": "tex", "id": "p", "tex": "(2, 3, 6)", "role": "data", "big": true },
+      { "word": "וווקטור המקום", "act": "step", "id": "s", "step": "arrow", "args": {"key": "op", "from": [0,0,0], "to": [2,3,6], "role": "result"} },
+      { "word": "אז מעכשיו נקודה", "act": "text", "id": "same", "text": "נקודה = וקטור המקום שלה", "role": "accent" }
+    ]},
+    { "line": "כל הפעולות הן רכיב-רכיב", "do": [
+      { "act": "clear" },
+      { "word": "כל הפעולות הן רכיב-רכיב", "act": "text", "id": "h", "text": "הכול רכיב-רכיב", "role": "accent" },
+      { "word": "מחברים x עם x", "act": "tex", "id": "sum", "tex": "\\underline{a} + \\underline{b} = (a_1 + b_1,\\; a_2 + b_2,\\; a_3 + b_3)", "role": "data" },
+      { "word": "כפל בסקלר כופל", "act": "tex", "id": "k", "tex": "k\\,\\underline{a} = (k a_1,\\; k a_2,\\; k a_3)", "role": "data" },
+      { "word": "והווקטור AB", "act": "tex", "id": "ab", "tex": "\\underline{AB} = (x_B - x_A,\\; y_B - y_A,\\; z_B - z_A)", "role": "data" },
+      { "word": "ההפרשים של השיעורים", "act": "text", "id": "end", "text": "סוף פחות התחלה, בכל שיעור", "role": "muted" }
+    ]},
+    { "line": "דוגמה?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "vecSpace", "props": {"x": [0,3.5], "y": [0,5.5], "z": [0,9.5], "az": 40} },
+      { "act": "step", "id": "s", "step": "axes" }
+    ]},
+    { "line": "A היא (1, 2, 3)", "do": [
+      { "word": "A היא (1, 2, 3)", "act": "step", "id": "s", "step": "points", "args": {"pts": {"A": [1,2,3]}, "labels": {"A": "A(1, 2, 3)"}, "pos": {"A": "w"}} },
+      { "word": "B היא (3, 5, 9)", "act": "step", "id": "s", "step": "points", "args": {"pts": {"B": [3,5,9]}, "labels": {"B": "B(3, 5, 9)"}, "pos": {"B": "e"}} },
+      { "word": "B היא (3, 5, 9)", "act": "solve", "id": "s1", "tex": "A(1, 2, 3),\\;\\; B(3, 5, 9)", "role": "data" },
+      { "word": "הווקטור AB הוא", "act": "step", "id": "s", "step": "arrow", "args": {"key": "ab", "from": "A", "to": "B", "role": "data"} },
+      { "word": "הווקטור AB הוא", "act": "solve", "id": "s1", "tex": "\\underline{AB} = (3 - 1,\\; 5 - 2,\\; 9 - 3)" },
+      { "word": "כלומר (2, 3, 6)", "act": "solve", "id": "s1", "tex": "= (2, 3, 6)", "role": "result" },
+      { "word": "ואמצע הקטע AB", "act": "step", "id": "s", "step": "dot", "args": {"key": "m", "at": [2,3.5,6], "label": "M", "pos": "se"} },
+      { "word": "ממוצע כל שיעור", "act": "solve", "id": "s1", "tex": "M = (2,\\; 3.5,\\; 6)", "role": "result" }
+    ]},
+    { "line": "ואורך של וקטור?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "אורך ומרחק" },
+      { "act": "scene", "id": "s", "scene": "vecSpace", "props": {"x": [0,2.5], "y": [0,3.5], "z": [0,6.5]} },
+      { "act": "step", "id": "s", "step": "box", "args": {"size": [2,3,6], "role": "muted", "labels": false} }
+    ]},
+    { "line": "פיתגורס פעמיים", "do": [
+      { "word": "פיתגורס", "act": "step", "id": "s", "step": "seg", "args": {"key": "d1", "from": [0,0,0], "to": [2,3,0], "role": "accent"} },
+      { "word": "פיתגורס", "act": "step", "id": "s", "step": "right", "args": {"at": [2,0,0], "a": [0,0,0], "b": [2,3,0], "delay": 0.4} },
+      { "word": "פעמיים", "act": "step", "id": "s", "step": "seg", "args": {"key": "d2", "from": [0,0,0], "to": [2,3,6], "role": "result"} },
+      { "word": "פעמיים", "act": "step", "id": "s", "step": "right", "args": {"at": [2,3,0], "a": [0,0,0], "b": [2,3,6], "delay": 0.4} },
+      { "word": "אורך הווקטור", "act": "tex", "id": "len", "tex": "|\\underline{a}| = \\sqrt{[[a_1^2]] [[+ a_2^2]] [[+ a_3^2]]}", "role": "data", "big": true },
+      { "word": "השורש של a-1 בריבוע", "act": "part", "id": "len", "n": 1 },
+      { "word": "ועוד a-2 בריבוע", "act": "part", "id": "len", "n": 2 },
+      { "word": "ועוד a-3 בריבוע", "act": "part", "id": "len", "n": 3 }
+    ]},
+    { "line": "האורך של (2, 3, 6)", "do": [
+      { "word": "האורך של (2, 3, 6)", "act": "solve", "id": "L", "tex": "|(2, 3, 6)| = \\sqrt{4 + 9 + 36}" },
+      { "word": "השורש הוא 7", "act": "solve", "id": "L", "tex": "= \\sqrt{49} = 7", "role": "result" },
+      { "word": "השורש הוא 7", "act": "step", "id": "s", "step": "seg", "args": {"key": "d2", "from": [0,0,0], "to": [2,3,6], "role": "result", "label": "7", "side": "l", "at": 0.6} },
+      { "word": "המרחק בין A ל-B", "act": "text", "id": "ab", "text": "המרחק בין $A$ ל-$B$: $7$", "role": "result" }
+    ]},
+    { "line": "אז מרחק בין שתי נקודות", "do": [
+      { "word": "זה פשוט אורך הווקטור", "act": "text", "id": "d", "text": "מרחק בין נקודות = אורך הווקטור ביניהן", "role": "accent" }
+    ]},
+    { "line": "בדיוק. אין נוסחה חדשה", "do": [
+      { "word": "מחסרים", "act": "text", "id": "how", "text": "מחסרים, מעלים בריבוע, מחברים, שורש", "role": "muted" }
+    ]}
+  ]
+}

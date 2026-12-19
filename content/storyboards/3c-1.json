@@ -1,0 +1,149 @@
+{
+  "id": "3c-1",
+  "subchapter": "3ג",
+  "title": "מיתרים נחתכים, חותכים ומשיק",
+  "sections": ["פתיחה", "משפט 1: שני מיתרים נחתכים", "משפט 2: שני חותכים מנקודה חיצונית", "משפט 3: משיק וחותך"],
+  "beats": [
+    { "line": "בתת-פרק הקודם דיברנו", "do": [
+      { "act": "title", "text": "יחסים במעגל והמשולש הישר-זווית", "sub": "תת-פרק 3ג" }
+    ]},
+    { "line": "שלושה משפטים שנראים שונים", "do": [
+      { "word": "שלושה משפטים", "act": "text", "id": "a", "text": "שלושה משפטים, רעיון אחד", "role": "muted" },
+      { "word": "המשולש הישר-זווית", "act": "text", "id": "b", "text": "ואחר כך: המשולש הישר-זווית", "role": "muted" }
+    ]},
+
+    { "line": "שני מיתרים, AB ו-CD", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "x", "scene": "chordsCross" },
+      { "act": "text", "id": "q", "text": "משפט 1: שני מיתרים נחתכים", "role": "muted" },
+      { "word": "AB ו-CD", "act": "step", "id": "x", "step": "show", "args": { "items": "AB A B" } },
+      { "word": "ו-CD", "act": "step", "id": "x", "step": "show", "args": { "items": "CD C D", "delay": 0.3 } },
+      { "word": "בנקודה E", "act": "step", "id": "x", "step": "show", "args": { "items": "E" } },
+      { "word": "מכפלת הקטעים של מיתר אחד", "act": "step", "id": "x", "step": "show", "args": { "items": "AE EB", "gap": 0.4 } },
+      { "word": "של השני", "act": "step", "id": "x", "step": "show", "args": { "items": "CE ED", "gap": 0.4 } },
+      { "word": "AE כפול EB", "act": "tex", "id": "th", "tex": "[[AE \\cdot EB]] [[= CE \\cdot ED]]", "big": true },
+      { "word": "AE כפול EB", "act": "part", "id": "th", "n": 1 },
+      { "word": "AE כפול EB", "act": "mark", "id": "th", "n": 1, "role": "data" },
+      { "word": "CE כפול ED", "act": "part", "id": "th", "n": 2 },
+      { "word": "CE כפול ED", "act": "mark", "id": "th", "n": 2, "role": "accent" }
+    ]},
+    { "line": "מדמיון, כמו שלמדנו", "do": [
+      { "word": "מחברים A עם C", "act": "step", "id": "x", "step": "show", "args": { "items": "AC" } },
+      { "word": "ו-B עם D", "act": "step", "id": "x", "step": "show", "args": { "items": "BD" } },
+      { "word": "המשולשים AEC ו-DEB", "act": "step", "id": "x", "step": "show", "args": { "items": "fAEC fDEB", "gap": 0.5 } },
+      { "word": "המשולשים AEC ו-DEB", "act": "tex", "id": "sim", "tex": "\\triangle AEC \\sim \\triangle DEB", "role": "accent" },
+      { "word": "קודקודיות", "act": "step", "id": "x", "step": "show", "args": { "items": "aE1 aE2", "gap": 0.3 } },
+      { "word": "וזווית CAB", "act": "step", "id": "x", "step": "show", "args": { "items": "aA" } },
+      { "word": "לזווית CDB", "act": "step", "id": "x", "step": "show", "args": { "items": "aD" } },
+      { "word": "על הקשת CB", "act": "step", "id": "x", "step": "show", "args": { "items": "arcCB" } },
+      { "word": "פרופורציה", "act": "tex", "id": "pr", "tex": "\\dfrac{AE}{DE} = \\dfrac{CE}{BE}", "role": "data" },
+      { "word": "כופלים בצלב", "act": "mark", "id": "th", "role": "result" }
+    ]},
+    { "line": "וזה חשוב: לפעמים בבגרות", "do": [
+      { "word": "בדיוק את ההוכחה הזו", "act": "text", "id": "imp", "text": "בבגרות מבקשים לפעמים בדיוק את ההוכחה הזו", "role": "accent" }
+    ]},
+    { "line": "AE שווה 4, EB שווה 6", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "x2", "scene": "chordsCross" },
+      { "act": "step", "id": "x2", "step": "show", "args": { "items": "AB CD A B C D E AE EB CE ED", "gap": 0.04 } },
+      { "act": "tex", "id": "th", "tex": "AE \\cdot EB = CE \\cdot ED", "role": "data" },
+      { "act": "step", "id": "x2", "step": "show", "args": { "items": "l4" } },
+      { "act": "solve", "id": "s", "tex": "AE = 4,\\;\\; EB = 6,\\;\\; CE = 3", "role": "data" },
+      { "word": "EB שווה 6", "act": "step", "id": "x2", "step": "show", "args": { "items": "l6" } },
+      { "word": "CE שווה 3", "act": "step", "id": "x2", "step": "show", "args": { "items": "l3 lq", "gap": 0.4 } },
+      { "word": "4 כפול 6", "act": "solve", "id": "s", "tex": "4 \\cdot 6 = 3 \\cdot ED" },
+      { "word": "שזה 24", "act": "solve", "id": "s", "tex": "24 = 3 \\cdot ED" },
+      { "word": "ו-ED שווה 8", "act": "step", "id": "x2", "step": "hide", "args": { "items": "lq" } },
+      { "word": "ו-ED שווה 8", "act": "step", "id": "x2", "step": "show", "args": { "items": "l8" } },
+      { "word": "ו-ED שווה 8", "act": "solve", "id": "s", "tex": "ED = 8", "role": "result" }
+    ]},
+
+    { "line": "עכשיו הנקודה P נמצאת מחוץ", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "y", "scene": "twoSecants" },
+      { "act": "text", "id": "q", "text": "משפט 2: שני חותכים מנקודה חיצונית", "role": "muted" },
+      { "word": "ב-A", "act": "step", "id": "y", "step": "show", "args": { "items": "PA A" } },
+      { "word": "ואז ב-B", "act": "step", "id": "y", "step": "show", "args": { "items": "AB B" } },
+      { "word": "והשני ב-C", "act": "step", "id": "y", "step": "show", "args": { "items": "PC C" } },
+      { "word": "ואז ב-D", "act": "step", "id": "y", "step": "show", "args": { "items": "CD D" } },
+      { "word": "PA כפול PB", "act": "tex", "id": "th", "tex": "[[PA \\cdot PB]] [[= PC \\cdot PD]]", "big": true },
+      { "word": "PA כפול PB", "act": "part", "id": "th", "n": 1 },
+      { "word": "PA כפול PB", "act": "step", "id": "y", "step": "show", "args": { "items": "dPB" } },
+      { "word": "PC כפול PD", "act": "part", "id": "th", "n": 2 },
+      { "word": "PC כפול PD", "act": "step", "id": "y", "step": "show", "args": { "items": "dPD" } }
+    ]},
+    { "line": "כלומר החלק החיצוני כפול החותך כולו", "do": [
+      { "word": "החלק החיצוני", "act": "step", "id": "y", "step": "hi", "args": { "items": "PA PC", "role": "data" } },
+      { "word": "החותך כולו", "act": "step", "id": "y", "step": "hi", "args": { "items": "dPB dPD", "role": "accent" } },
+      { "word": "החותך כולו", "act": "text", "id": "rule", "text": "החלק החיצוני כפול החותך כולו", "role": "accent" }
+    ]},
+    { "line": "בדיוק, וזו הנקודה שבה טועים", "do": [
+      { "word": "לא החלק החיצוני", "act": "mistake", "id": "m", "tex": "PA \\cdot AB" },
+      { "word": "לא החלק החיצוני", "act": "step", "id": "y", "step": "hi", "args": { "items": "AB", "role": "omer" } },
+      { "word": "כפול החלק הפנימי", "act": "cross", "id": "m" },
+      { "word": "אלא החלק החיצוני", "act": "fix", "id": "m", "tex": "PA \\cdot PB" },
+      { "word": "אלא החלק החיצוני", "act": "step", "id": "y", "step": "plain", "args": { "items": "AB" } },
+      { "word": "דוגמה", "act": "clear" },
+      { "word": "דוגמה", "act": "scene", "id": "y2", "scene": "twoSecants" },
+      { "word": "דוגמה", "act": "step", "id": "y2", "step": "show", "args": { "items": "A B C D PA AB PC CD", "gap": 0.05 } },
+      { "word": "דוגמה", "act": "tex", "id": "th", "tex": "PA \\cdot PB = PC \\cdot PD", "role": "data" },
+      { "word": "PA שווה 3", "act": "step", "id": "y2", "step": "show", "args": { "items": "l3" } },
+      { "word": "PA שווה 3", "act": "solve", "id": "s", "tex": "PA = 3,\\;\\; AB = 5", "role": "data" },
+      { "word": "AB שווה 5", "act": "step", "id": "y2", "step": "show", "args": { "items": "l5" } },
+      { "word": "PB שווה 8", "act": "step", "id": "y2", "step": "show", "args": { "items": "dPB" } },
+      { "word": "PB שווה 8", "act": "solve", "id": "s", "tex": "PB = 3 + 5 = 8" },
+      { "word": "3 כפול 8", "act": "solve", "id": "s", "tex": "PA \\cdot PB = 3 \\cdot 8 = 24" },
+      { "word": "PC שווה 4", "act": "step", "id": "y2", "step": "show", "args": { "items": "l4" } },
+      { "word": "PD שווה 6", "act": "step", "id": "y2", "step": "show", "args": { "items": "dPD" } },
+      { "word": "PD שווה 6", "act": "solve", "id": "s", "tex": "4 \\cdot PD = 24 \\;\\Rightarrow\\; PD = 6", "role": "result" },
+      { "word": "CD שווה 2", "act": "step", "id": "y2", "step": "show", "args": { "items": "l2" } },
+      { "word": "CD שווה 2", "act": "solve", "id": "s", "tex": "CD = 6 - 4 = 2", "role": "result" }
+    ]},
+
+    { "line": "ומה קורה אם אחד החותכים הופך למשיק", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "z", "scene": "tangentSecant" },
+      { "act": "text", "id": "q", "text": "משפט 3: משיק וחותך", "role": "muted" },
+      { "act": "step", "id": "z", "step": "show", "args": { "items": "PB A B PA", "gap": 0.15 } },
+      { "word": "הופך למשיק", "act": "step", "id": "z", "step": "show", "args": { "items": "g1 g1a g1b g2 g2a g2b g3 g3a g3b", "gap": 0.35 } },
+      { "word": "מתמזגות", "act": "step", "id": "z", "step": "dim", "args": { "items": "g1 g2 g3" } },
+      { "word": "T.", "act": "step", "id": "z", "step": "hide", "args": { "items": "g1a g1b g2a g2b g3a g3b" } },
+      { "word": "T.", "act": "step", "id": "z", "step": "show", "args": { "items": "PT T" } },
+      { "word": "PT בריבוע", "act": "step", "id": "z", "step": "hide", "args": { "items": "g1 g2 g3" } },
+      { "word": "PT בריבוע", "act": "tex", "id": "th", "tex": "[[PT^2]] [[= PA \\cdot PB]]", "big": true },
+      { "word": "PT בריבוע", "act": "part", "id": "th", "n": 1 },
+      { "word": "PA כפול PB", "act": "part", "id": "th", "n": 2 },
+      { "word": "PA כפול PB", "act": "step", "id": "z", "step": "show", "args": { "items": "dPB" } }
+    ]},
+    { "line": "אז המשיק בריבוע שווה חיצוני", "do": [
+      { "act": "text", "id": "rule", "text": "המשיק בריבוע שווה חיצוני כפול הכול", "role": "accent" }
+    ]},
+    { "line": "כן. דוגמה: PT שווה 6", "do": [
+      { "word": "PT שווה 6", "act": "step", "id": "z", "step": "hide", "args": { "items": "dPB" } },
+      { "word": "PT שווה 6", "act": "step", "id": "z", "step": "show", "args": { "items": "l6" } },
+      { "word": "PT שווה 6", "act": "solve", "id": "s", "tex": "PT = 6,\\;\\; PA = 4", "role": "data" },
+      { "word": "PA שווה 4", "act": "step", "id": "z", "step": "show", "args": { "items": "l4" } },
+      { "word": "36 שווה", "act": "solve", "id": "s", "tex": "36 = 4 \\cdot PB" },
+      { "word": "PB שווה 9", "act": "step", "id": "z", "step": "show", "args": { "items": "l9" } },
+      { "word": "PB שווה 9", "act": "solve", "id": "s", "tex": "PB = 9", "role": "result" },
+      { "word": "AB שווה 5", "act": "step", "id": "z", "step": "show", "args": { "items": "l5" } },
+      { "word": "AB שווה 5", "act": "solve", "id": "s", "tex": "AB = 9 - 4 = 5", "role": "result" }
+    ]},
+    { "line": "וגם זה מוכח בדמיון?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "z2", "scene": "tangentSecant" },
+      { "act": "step", "id": "z2", "step": "show", "args": { "items": "PB A B PA PT T", "gap": 0.05 } },
+      { "act": "tex", "id": "th", "tex": "PT^2 = PA \\cdot PB", "role": "data" }
+    ]},
+    { "line": "המשולשים PTA ו-PBT דומים", "do": [
+      { "word": "PTA", "act": "step", "id": "z2", "step": "show", "args": { "items": "TA fPTA" } },
+      { "word": "ו-PBT", "act": "step", "id": "z2", "step": "show", "args": { "items": "TB fPBT" } },
+      { "word": "ו-PBT", "act": "tex", "id": "sim", "tex": "\\triangle PTA \\sim \\triangle PBT", "role": "accent" },
+      { "word": "זווית P משותפת", "act": "step", "id": "z2", "step": "show", "args": { "items": "aP" } },
+      { "word": "והזווית בין המשיק למיתר", "act": "step", "id": "z2", "step": "show", "args": { "items": "aT" } },
+      { "word": "לזווית ההיקפית TBA", "act": "step", "id": "z2", "step": "show", "args": { "items": "aB" } },
+      { "word": "מתת-הפרק הקודם", "act": "text", "id": "prev", "text": "משיק ומיתר: מתת-פרק 3ב", "role": "muted" },
+      { "word": "רואים איך הכול מתחבר", "act": "tex", "id": "pr", "tex": "\\dfrac{PT}{PB} = \\dfrac{PA}{PT} \\;\\Rightarrow\\; PT^2 = PA \\cdot PB", "role": "result" }
+    ]}
+  ]
+}

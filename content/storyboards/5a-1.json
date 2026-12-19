@@ -1,0 +1,119 @@
+{
+  "id": "5a-1",
+  "subchapter": "5א",
+  "title": "המספר i, חזקות, חיבור, כפל וצמוד",
+  "sections": ["פתיחה", "חזקות של i", "הצגה אלגברית", "חיבור וכפל", "הצמוד"],
+  "beats": [
+    { "line": "מספרים מרוכבים. תמיד אמרו לנו", "do": [
+      { "act": "title", "text": "מספרים מרוכבים", "sub": "פרק 5" },
+      { "word": "שורש ממספר שלילי", "act": "text", "id": "q", "text": "שורש של מספר שלילי? $\\sqrt{-1}$", "role": "muted" }
+    ]},
+    { "line": "פתאום מרחיבים את עולם המספרים", "do": [
+      { "act": "title", "text": "הצגה אלגברית ופעולות", "sub": "תת-פרק 5א" },
+      { "word": "אין מספר שבריבוע", "act": "text", "id": "none", "text": "בממשיים: אין מספר שבריבוע נותן $-1$", "role": "muted" },
+      { "word": "ומגדירים", "act": "tex", "id": "i", "tex": "i^2 = -1", "role": "result", "big": true },
+      { "word": "כל חוקי האלגברה", "act": "text", "id": "rules", "text": "וכל חוקי האלגברה ממשיכים לעבוד", "role": "accent" }
+    ]},
+
+    { "line": "אז מה זה i בשלישית?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "חזקות של $i$", "role": "muted" },
+      { "act": "scene", "id": "c", "scene": "iCycle" },
+      { "act": "step", "id": "c", "step": "power", "args": { "upto": 2 } }
+    ]},
+    { "line": "i בריבוע כפול i, כלומר מינוס i", "do": [
+      { "act": "solve", "id": "p", "tex": "i^3 = i^2 \\cdot i = -i" },
+      { "act": "step", "id": "c", "step": "power", "args": { "upto": 3 } },
+      { "word": "ו-i ברביעית", "act": "solve", "id": "p", "tex": "i^4 = i^2 \\cdot i^2 = (-1)(-1) = 1" },
+      { "word": "ו-i ברביעית", "act": "step", "id": "c", "step": "power", "args": { "upto": 4 } },
+      { "word": "במחזור של 4", "act": "step", "id": "c", "step": "cycle" },
+      { "word": "במחזור של 4", "act": "solve", "id": "p", "tex": "i,\\; -1,\\; -i,\\; 1,\\; i,\\; \\ldots", "role": "accent" }
+    ]},
+    { "line": "אז אם שואלים מה זה i בחזקת 2027?", "do": [
+      { "word": "i בחזקת 2027", "act": "tex", "id": "q", "tex": "i^{2027} = \\;?", "role": "data" },
+      { "end": true, "act": "try", "hint": "מה השארית של $2027$ בחלוקה ב-$4$?" }
+    ]},
+    { "line": "מחלקים את 2027 ב-4", "do": [
+      { "act": "solve", "id": "s", "tex": "2027 = 4 \\cdot 506 + 3" },
+      { "word": "השארית היא 3", "act": "step", "id": "c", "step": "land", "args": { "rem": 3 } },
+      { "word": "כלומר מינוס i", "act": "solve", "id": "s", "tex": "i^{2027} = i^3 = -i", "role": "result" }
+    ]},
+
+    { "line": "מספר מרוכב נכתב", "do": [
+      { "act": "clear" },
+      { "word": "z שווה a ועוד bi", "act": "tex", "id": "z", "tex": "z = [[a]] + [[b]]\\,i", "role": "text", "big": true },
+      { "word": "z שווה a ועוד bi", "act": "part", "id": "z", "n": 1 },
+      { "word": "z שווה a ועוד bi", "act": "part", "id": "z", "n": 2 },
+      { "word": "a נקרא החלק הממשי", "act": "mark", "id": "z", "n": 1, "role": "data" },
+      { "word": "a נקרא החלק הממשי", "act": "text", "id": "re", "text": "$a$: החלק הממשי", "role": "data" },
+      { "word": "ו-b החלק המדומה", "act": "mark", "id": "z", "n": 2, "role": "accent" },
+      { "word": "ו-b החלק המדומה", "act": "text", "id": "im", "text": "$b$: החלק המדומה", "role": "accent" },
+      { "word": "b עצמו ממשי", "act": "text", "id": "note", "text": "$b$ עצמו ממשי, בלי ה-$i$", "role": "result" }
+    ]},
+    { "line": "ומה זה", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "z", "tex": "z = a + bi", "role": "data" }
+    ]},
+    { "line": "מספר שהחלק הממשי שלו אפס", "do": [
+      { "act": "text", "id": "pure", "text": "מדומה טהור: $a = 0$, כמו $3i$" },
+      { "word": "ומספר ממשי", "act": "text", "id": "real", "text": "ממשי: $b = 0$" },
+      { "word": "שאלה נפוצה", "act": "text", "id": "q", "text": "„לאיזה ערך של הפרמטר המספר ממשי?”", "role": "muted" },
+      { "word": "תשווה את החלק המדומה לאפס", "act": "text", "id": "a", "text": "משווים את החלק המדומה לאפס", "role": "accent" }
+    ]},
+
+    { "line": "איך מחברים?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "חיבור", "role": "muted" }
+    ]},
+    { "line": "ממשי עם ממשי, מדומה עם מדומה", "do": [
+      { "act": "text", "id": "re", "text": "ממשי עם ממשי", "role": "data" },
+      { "word": "מדומה עם מדומה", "act": "text", "id": "im", "text": "מדומה עם מדומה", "role": "accent" },
+      { "word": "מדומה עם מדומה", "act": "tex", "id": "sum", "tex": "([[2]] + [[3i]]) + ([[1]] [[- 4i]]) = [[3]] [[-\\, i]]", "role": "text", "big": true },
+      { "word": "2 ועוד 3i", "act": "part", "id": "sum", "n": 1 },
+      { "word": "2 ועוד 3i", "act": "part", "id": "sum", "n": 2 },
+      { "word": "ועוד 1 פחות 4i", "act": "part", "id": "sum", "n": 3 },
+      { "word": "ועוד 1 פחות 4i", "act": "part", "id": "sum", "n": 4 },
+      { "word": "ועוד 1 פחות 4i", "act": "mark", "id": "sum", "n": 1, "role": "data" },
+      { "word": "ועוד 1 פחות 4i", "act": "mark", "id": "sum", "n": 3, "role": "data" },
+      { "word": "ועוד 1 פחות 4i", "act": "mark", "id": "sum", "n": 2, "role": "accent" },
+      { "word": "ועוד 1 פחות 4i", "act": "mark", "id": "sum", "n": 4, "role": "accent" },
+      { "word": "שווה 3 פחות i", "act": "part", "id": "sum", "n": 5 },
+      { "word": "שווה 3 פחות i", "act": "mark", "id": "sum", "n": 5, "role": "data" },
+      { "word": "פחות i.", "act": "part", "id": "sum", "n": 6 },
+      { "word": "פחות i.", "act": "mark", "id": "sum", "n": 6, "role": "accent" }
+    ]},
+    { "line": "וכפל?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "כפל", "role": "muted" },
+      { "act": "tex", "id": "prod", "tex": "(2 + 3i)(1 - 4i)", "role": "data", "big": true },
+      { "act": "scene", "id": "g", "scene": "foilGrid", "props": { "rows": ["2", "3i"], "cols": ["1", "-4i"], "cells": ["2", "-8i", "3i", "-12i^2"] } }
+    ]},
+    { "line": "פותחים סוגריים כמו באלגברה רגילה", "do": [
+      { "act": "text", "id": "how", "text": "פותחים סוגריים, ובסוף $i^2 = -1$" },
+      { "word": "4i: 2", "act": "step", "id": "g", "step": "cell", "args": { "n": 1 } },
+      { "word": "פחות 8i", "act": "step", "id": "g", "step": "cell", "args": { "n": 2 } },
+      { "word": "ועוד 3i", "act": "step", "id": "g", "step": "cell", "args": { "n": 3 } },
+      { "word": "פחות 12 i בריבוע", "act": "step", "id": "g", "step": "cell", "args": { "n": 4 } },
+      { "word": "הוא פלוס 12", "act": "step", "id": "g", "step": "flip", "args": { "n": 4, "tex": "+12" } },
+      { "word": "בסך הכול", "act": "step", "id": "g", "step": "sum", "args": { "tex": "= 14 - 5i" } },
+      { "word": "בסך הכול", "act": "solve", "id": "r", "tex": "(2 + 3i)(1 - 4i) = 14 - 5i", "role": "result" }
+    ]},
+
+    { "line": "מה זה צמוד?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "הצמוד", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "foilGrid" }
+    ]},
+    { "line": "הצמוד של a ועוד bi", "do": [
+      { "act": "tex", "id": "bar", "tex": "\\bar z = a - bi", "role": "result", "big": true },
+      { "word": "z ועוד הצמוד שלו", "act": "tex", "id": "plus", "tex": "z + \\bar z = 2a", "role": "data" },
+      { "word": "ו-z כפול הצמוד שלו", "act": "step", "id": "g", "step": "set", "args": { "rows": ["a", "bi"], "cols": ["a", "-bi"], "cells": ["a^2", "-abi", "abi", "-b^2i^2"] } },
+      { "word": "ו-z כפול הצמוד שלו", "act": "step", "id": "g", "step": "cell", "args": { "upto": 4, "gap": 0.35 } },
+      { "word": "a בריבוע ועוד b בריבוע", "act": "step", "id": "g", "step": "cancel", "args": { "cells": [2, 3] } },
+      { "word": "a בריבוע ועוד b בריבוע", "act": "step", "id": "g", "step": "flip", "args": { "n": 4, "tex": "+b^2" } },
+      { "word": "גם ממשי", "act": "step", "id": "g", "step": "sum", "args": { "tex": "= a^2 + b^2" } },
+      { "word": "גם ממשי", "act": "tex", "id": "times", "tex": "z\\,\\bar z = a^2 + b^2", "role": "data" },
+      { "word": "ותמיד חיובי", "act": "text", "id": "pos", "text": "ממשי, ותמיד חיובי", "role": "accent" }
+    ]}
+  ]
+}
