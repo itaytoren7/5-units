@@ -8,6 +8,7 @@ import { questionnaireList } from '../lib/questionnaires';
 import { STORAGE_KEY } from '../state/defaults';
 import { exportState, parseImportedState } from '../state/storage';
 import { importSetsFromBackup, loadSets } from '../sets/storage';
+import { importJournal, importJournalFromBackup, isJournalFile, loadJournal } from '../journal/storage';
 import { useStore } from '../state/store';
 import { examSessions } from '@/data/syllabus';
 
@@ -18,7 +19,7 @@ export function SettingsPage() {
   const fileInput = useRef<HTMLInputElement>(null);
 
   const download = () => {
-    const blob = new Blob([exportState(state, { motivation: motivation.state, coach: motivation.coach, sets: loadSets() })], { type: 'application/json' });
+    const blob = new Blob([exportState(state, { motivation: motivation.state, coach: motivation.coach, sets: loadSets(), journal: loadJournal() })], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -34,9 +35,17 @@ export function SettingsPage() {
     reader.onload = () => {
       try {
         const text = String(reader.result);
+        // The journal's own file (journal page) also has version: 1; it must not replace the main state.
+        if (isJournalFile(text)) {
+          const result = importJournal(text);
+          notify(result ? `זה קובץ של יומן התרגול: יובאו ${result.added} חדשות, ${result.updated} מעודכנות` : 'קובץ הגיבוי אינו תקין');
+          if (fileInput.current) fileInput.current.value = '';
+          return;
+        }
         actions.importState(parseImportedState(text));
         motivation.importFromBackup(text);
         importSetsFromBackup(text);
+        importJournalFromBackup(text);
         notify('הגיבוי נטען בהצלחה');
       } catch (error) {
         notify(error instanceof Error ? error.message : 'קובץ הגיבוי אינו תקין');

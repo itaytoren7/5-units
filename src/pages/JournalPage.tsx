@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BookOpenCheck, ChefHat, NotebookPen } from 'lucide-react';
 import { Button, Card, EmptyState, PageHeader } from '../components/ui';
 import { EntryDialog, type EntryDialogMode } from '../journal/EntryDialog';
+import { BackupCard } from '../journal/BackupCard';
 import { EntryList } from '../journal/EntryList';
 import { InsightsPanel } from '../journal/InsightsPanel';
 import { completeModeFor } from '../journal/JournalSetBridge';
@@ -55,6 +56,10 @@ export function JournalPage() {
           <EntryList entries={all} onEdit={(entry) => setMode({ kind: 'edit', entryId: entry.id })} />
         </div>
       )}
+
+      <div className="mt-5">
+        <BackupCard />
+      </div>
 
       <EntryDialog mode={mode} onClose={() => setMode(null)} />
     </>
