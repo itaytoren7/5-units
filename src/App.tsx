@@ -25,6 +25,7 @@ const SetPlayer = lazy(() => import('./pages/SetPlayer').then((module) => ({ def
 const FormulaSheetPage = lazy(() => import('./pages/FormulaSheetPage').then((module) => ({ default: module.FormulaSheetPage })));
 const PodcastPage = lazy(() => import('./pages/PodcastPage').then((module) => ({ default: module.PodcastPage })));
 const JournalPage = lazy(() => import('./pages/JournalPage').then((module) => ({ default: module.JournalPage })));
+const RecipePage = lazy(() => import('./pages/RecipePage').then((module) => ({ default: module.RecipePage })));
 
 function Loading() {
   return (
@@ -61,6 +62,7 @@ export default function App() {
           <Route path="/more" element={<MorePage />} />
           <Route path="/design-preview" element={<DesignPreview />} />
           <Route path="/journal" element={<JournalPage />} />
+          <Route path="/journal/recipe" element={<RecipePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

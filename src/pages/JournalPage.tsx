@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpenCheck, NotebookPen } from 'lucide-react';
+import { BookOpenCheck, ChefHat, NotebookPen } from 'lucide-react';
 import { Button, Card, EmptyState, PageHeader } from '../components/ui';
 import { EntryDialog, type EntryDialogMode } from '../journal/EntryDialog';
 import { EntryList } from '../journal/EntryList';
@@ -27,6 +27,9 @@ export function JournalPage() {
             </Button>
             <Button icon={<BookOpenCheck size={18} />} onClick={() => setMode({ kind: 'external' })}>
               תרגול חיצוני
+            </Button>
+            <Button variant="ghost" to="/journal/recipe" icon={<ChefHat size={18} />}>
+              המתכון שלי
             </Button>
           </>
         }
