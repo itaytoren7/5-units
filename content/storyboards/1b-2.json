@@ -1,0 +1,98 @@
+{
+  "id": "1b-2",
+  "subchapter": "1ב",
+  "title": "תכונות, וסדרה הנדסית אינסופית מתכנסת",
+  "sections": ["תכונות שימושיות", "סדרה הנדסית אינסופית מתכנסת"],
+  "beats": [
+    { "line": "גם פה יש טריק", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "תכונות שימושיות" }
+    ]},
+    { "line": "ריבוע של כל איבר שווה", "do": [
+      { "word": "ריבוע של כל איבר", "act": "tex", "id": "mid", "tex": "a_n^2 = a_{n-1}\\,a_{n+1}", "role": "data", "big": true },
+      { "word": "x פחות 2", "act": "solve", "id": "p", "tex": "x-2,\\quad x+1,\\quad x+7", "role": "data" },
+      { "word": "מצא את x", "act": "text", "id": "ask", "text": "מצא את $x$" },
+      { "end": true, "act": "try", "hint": "$(x+1)^2 = (x-2)(x+7)$" }
+    ]},
+    { "line": "אז x ועוד 1 בריבוע", "do": [
+      { "act": "solve", "id": "p", "tex": "(x+1)^2 = (x-2)(x+7)" }
+    ]},
+    { "line": "פותחים סוגריים", "do": [
+      { "word": "משמאל", "act": "solve", "id": "p", "tex": "x^2 + 2x + 1 = x^2 + 5x - 14" },
+      { "word": "ונשאר 3x", "act": "solve", "id": "p", "tex": "3x = 15" },
+      { "word": "אז x שווה 5", "act": "solve", "id": "p", "tex": "x = 5", "role": "result" },
+      { "word": "3, 6, 12", "act": "solve", "id": "p", "tex": "3,\\quad 6,\\quad 12", "role": "result" }
+    ]},
+    { "line": "ועוד שלוש תכונות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r", "scene": "termRow", "props": { "count": 8, "ratio": "q" } },
+      { "word": "אחת", "act": "text", "id": "p1", "text": "1. מקומות אי-זוגיים או זוגיים: מנה $q^2$" },
+      { "word": "האי-זוגיים", "act": "step", "id": "r", "step": "every", "args": { "k": 2, "start": 1 } },
+      { "word": "בזוגיים", "act": "step", "id": "r", "step": "every", "args": { "k": 2, "start": 2 } },
+      { "word": "שתיים", "act": "text", "id": "p2", "text": "2. ריבועים: איבר ראשון $a_1^2$, מנה $q^2$" },
+      { "word": "מעלים כל איבר בריבוע", "act": "step", "id": "r", "step": "label", "args": { "tex": "a_{#}^2", "ratio": "q^2" } },
+      { "word": "שלוש", "act": "text", "id": "p3", "text": "3. הופכיים: מנה $\\tfrac1q$" },
+      { "word": "1 חלקי כל איבר", "act": "step", "id": "r", "step": "label", "args": { "tex": "\\dfrac{1}{a_{#}}", "ratio": "1/q" } }
+    ]},
+
+    { "line": "ועכשיו הדבר שמבלבל אותי", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סדרה הנדסית אינסופית" },
+      { "word": "איך סכום של אינסוף", "act": "text", "id": "q", "text": "סכום של אינסוף מספרים, ויוצא מספר סופי?", "role": "muted" }
+    ]},
+    { "line": "תדמיין שאתה הולך לקיר", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "w", "scene": "halves" },
+      { "word": "לקיר", "act": "step", "id": "w", "step": "wall" },
+      { "word": "לקיר", "act": "tex", "id": "sum", "tex": "[[1]] [[+ \\tfrac12]] [[+ \\tfrac14]] [[+ \\tfrac18]] [[+ \\cdots]] [[\\to 2]]", "role": "data", "big": true },
+      { "word": "בצעד הראשון", "act": "step", "id": "w", "step": "steps", "args": { "upto": 1 } },
+      { "word": "מטר. בצעד", "act": "part", "id": "sum", "n": 1 },
+      { "word": "בצעד השני", "act": "step", "id": "w", "step": "steps", "args": { "upto": 2 } },
+      { "word": "חצי מטר", "act": "part", "id": "sum", "n": 2 },
+      { "word": "ואז רבע", "act": "step", "id": "w", "step": "steps", "args": { "upto": 3 } },
+      { "word": "ואז רבע", "act": "part", "id": "sum", "n": 3 },
+      { "word": "ושמינית", "act": "step", "id": "w", "step": "steps", "args": { "upto": 4 } },
+      { "word": "ושמינית", "act": "part", "id": "sum", "n": 4 },
+      { "word": "אינסוף צעדים", "act": "step", "id": "w", "step": "more" },
+      { "word": "אינסוף צעדים", "act": "part", "id": "sum", "n": 5 },
+      { "word": "לא עובר את הקיר", "act": "text", "id": "never", "text": "אף פעם לא עוברים את הקיר", "role": "muted" },
+      { "word": "הסכום מתקרב", "act": "step", "id": "w", "step": "reach" },
+      { "word": "הסכום מתקרב", "act": "part", "id": "sum", "n": 6 },
+      { "word": "הסכום מתקרב", "act": "mark", "id": "sum", "n": 6, "role": "result" }
+    ]},
+    { "line": "אז מתי זה עובד?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "termBars" }
+    ]},
+    { "line": "כשהערך המוחלט של q קטן מ-1", "do": [
+      { "act": "tex", "id": "cond", "tex": "0 < |q| < 1", "role": "accent", "big": true },
+      { "word": "הולכים לאפס", "act": "step", "id": "b", "step": "bars", "args": { "values": [1, 0.5, 0.25, 0.125, 0.0625], "labels": ["1", "\\tfrac12", "\\tfrac14", "\\tfrac18", "\\tfrac1{16}"], "ratio": "\\times \\tfrac12", "caption": "$q = \\tfrac12$" } },
+      { "word": "והסכום מתקרב", "act": "tex", "id": "S", "tex": "S = \\dfrac{[[a_1]]}{[[1 - q]]}", "role": "data", "big": true },
+      { "word": "a-1 חלקי", "act": "part", "id": "S", "n": 1 },
+      { "word": "1 פחות q", "act": "part", "id": "S", "n": 2 },
+      { "word": "בדוגמה של הקיר", "act": "solve", "id": "w", "tex": "S = \\dfrac{1}{1 - \\frac12} = 2", "role": "result" }
+    ]},
+    { "line": "ואם q שווה 2?", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "q2", "tex": "q = 2", "role": "omer", "big": true },
+      { "act": "scene", "id": "b", "scene": "termBars" }
+    ]},
+    { "line": "אז הסכום גדל בלי גבול", "do": [
+      { "act": "step", "id": "b", "step": "bars", "args": { "values": [1, 2, 4, 8, 16], "ratio": "\\times 2", "caption": "$q = 2$" } },
+      { "word": "ואין סכום", "act": "text", "id": "none", "text": "הסכום גדל בלי גבול: אין סכום", "role": "error" },
+      { "word": "כותבים במפורש", "act": "text", "id": "say", "text": "בבגרות כותבים: „הסדרה מתכנסת כי $|q| < 1$”", "role": "accent" }
+    ]},
+    { "line": "שימוש חמוד", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "שבר עשרוני מחזורי", "role": "muted" },
+      { "word": "0.777", "act": "tex", "id": "dec", "tex": "0.777\\ldots = [[0.7]] [[+ 0.07]] [[+ 0.007]] [[+ \\cdots]]", "role": "data", "big": true },
+      { "word": "זה 0.7", "act": "part", "id": "dec", "n": 1 },
+      { "word": "ועוד 0.07", "act": "part", "id": "dec", "n": 2 },
+      { "word": "ועוד 0.007", "act": "part", "id": "dec", "n": 3 },
+      { "word": "סדרה הנדסית עם", "act": "part", "id": "dec", "n": 4 },
+      { "word": "איבר ראשון 0.7", "act": "solve", "id": "s", "tex": "a_1 = 0.7,\\quad q = 0.1", "role": "data" },
+      { "word": "0.7 חלקי 0.9", "act": "solve", "id": "s", "tex": "S = \\dfrac{0.7}{1 - 0.1} = \\dfrac{0.7}{0.9}" },
+      { "word": "שבע תשיעיות", "act": "solve", "id": "s", "tex": "0.777\\ldots = \\dfrac{7}{9}", "role": "result" }
+    ]}
+  ]
+}

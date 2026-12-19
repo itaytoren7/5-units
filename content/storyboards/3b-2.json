@@ -1,0 +1,125 @@
+{
+  "id": "3b-2",
+  "subchapter": "3ב",
+  "title": "משיקים, מרובע חוסם, מעגלים במשולש, טעויות וסיכום",
+  "sections": ["משיקים", "מרובע חוסם מעגל", "מעגל חוסם ומעגל חסום במשולש", "אסטרטגיה לשאלות מעגל", "טעויות נפוצות", "סיכום", "דף נוסחאות – 3ב"],
+  "beats": [
+    { "line": "ומשיקים?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "משיקים" }
+    ]},
+    { "line": "שלושה משפטים. אחד: המשיק מאונך", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "t", "scene": "twoTangents" },
+      { "word": "המשיק מאונך", "act": "step", "id": "t", "step": "show", "args": { "items": "PA A" } },
+      { "word": "המשיק מאונך", "act": "text", "id": "t1", "text": "1. משיק $\\perp$ רדיוס בנקודת ההשקה", "role": "data" },
+      { "word": "לרדיוס", "act": "step", "id": "t", "step": "show", "args": { "items": "OA" } },
+      { "word": "בנקודת ההשקה", "act": "step", "id": "t", "step": "show", "args": { "items": "rA" } },
+      { "word": "מעבירים רדיוס", "act": "step", "id": "t", "step": "hi", "args": { "items": "OA", "role": "data" } },
+      { "word": "ומסמנים 90 מעלות", "act": "step", "id": "t", "step": "hi", "args": { "items": "rA", "role": "result" } },
+      { "word": "שתיים: שני משיקים", "act": "step", "id": "t", "step": "plain", "args": { "items": "OA rA" } },
+      { "word": "שתיים: שני משיקים", "act": "step", "id": "t", "step": "show", "args": { "items": "PB B OB rB", "gap": 0.2 } },
+      { "word": "שווים באורכם", "act": "step", "id": "t", "step": "show", "args": { "items": "tPA tPB", "gap": 0.3 } },
+      { "word": "שווים באורכם", "act": "text", "id": "t2", "text": "2. שני משיקים מנקודה: $PA = PB$", "role": "data" },
+      { "word": "והקו מהנקודה למרכז", "act": "step", "id": "t", "step": "show", "args": { "items": "PO" } },
+      { "word": "חוצה את הזווית", "act": "step", "id": "t", "step": "show", "args": { "items": "aP1 aP2", "gap": 0.3 } },
+      { "word": "חוצה את הזווית", "act": "text", "id": "t3", "text": "$PO$ חוצה את הזווית $APB$", "role": "accent" }
+    ]},
+    { "line": "שלוש, והפחות מוכר", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c", "scene": "tangentChord" },
+      { "act": "text", "id": "t", "text": "3. משיק ומיתר", "role": "data" },
+      { "word": "הזווית בין משיק למיתר", "act": "step", "id": "c", "step": "show", "args": { "items": "B AB" } },
+      { "word": "שיוצא מנקודת ההשקה", "act": "step", "id": "c", "step": "show", "args": { "items": "aT0" } },
+      { "word": "לזווית ההיקפית", "act": "step", "id": "c", "step": "show", "args": { "items": "C CA CB aC0", "gap": 0.2 } },
+      { "word": "על הקשת שביניהם", "act": "step", "id": "c", "step": "show", "args": { "items": "arcAB" } },
+      { "word": "מהצד השני של המיתר", "act": "step", "id": "c", "step": "hi", "args": { "items": "C aC0", "role": "accent" } },
+      { "word": "מהצד השני של המיתר", "act": "text", "id": "t3", "text": "הזווית בין משיק למיתר שווה להיקפית על הקשת שביניהם", "role": "accent" }
+    ]},
+    { "line": "משיק בנקודה A, ומיתר AB", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c2", "scene": "tangentChord" },
+      { "act": "step", "id": "c2", "step": "show", "args": { "items": "B AB" } },
+      { "word": "היא 70 מעלות", "act": "step", "id": "c2", "step": "show", "args": { "items": "aT" } },
+      { "word": "היא 70 מעלות", "act": "solve", "id": "s", "text": "הזווית בין המשיק למיתר: $70^\\circ$", "role": "data" },
+      { "word": "כל זווית היקפית ACB", "act": "step", "id": "c2", "step": "show", "args": { "items": "C CA CB arcAB", "gap": 0.15 } },
+      { "word": "שווה 70", "act": "step", "id": "c2", "step": "show", "args": { "items": "aC" } },
+      { "word": "שווה 70", "act": "solve", "id": "s", "tex": "\\angle ACB = 70^\\circ", "role": "result" },
+      { "word": "והזווית המרכזית", "act": "step", "id": "c2", "step": "show", "args": { "items": "O OA OB", "gap": 0.15 } },
+      { "word": "שווה 140", "act": "step", "id": "c2", "step": "show", "args": { "items": "aO" } },
+      { "word": "שווה 140", "act": "solve", "id": "s", "tex": "\\angle AOB = 2 \\cdot 70^\\circ = 140^\\circ", "role": "result" }
+    ]},
+
+    { "line": "ומה ההבדל בין", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "q", "scene": "tangentialQuad" },
+      { "act": "text", "id": "qq", "text": "„חסום” או „חוסם”?", "role": "muted" }
+    ]},
+    { "line": "מי שבחוץ חוסם", "do": [
+      { "act": "text", "id": "rule", "text": "מי שבחוץ חוסם, מי שבפנים חסום", "role": "accent" },
+      { "word": "מרובע חוסם מעגל", "act": "step", "id": "q", "step": "show", "args": { "items": "AB BC CD DA A B C D", "gap": 0.12 } },
+      { "word": "ונוגע בכל ארבע הצלעות", "act": "step", "id": "q", "step": "show", "args": { "items": "T1 T2 T3 T4", "gap": 0.2 } },
+      { "word": "סכום שתי צלעות נגדיות", "act": "tex", "id": "th", "tex": "[[AB + CD]] [[= BC + AD]]", "role": "data", "big": true },
+      { "word": "סכום שתי צלעות נגדיות", "act": "part", "id": "th", "n": 1 },
+      { "word": "סכום שתי צלעות נגדיות", "act": "step", "id": "q", "step": "hi", "args": { "items": "AB CD", "role": "data" } },
+      { "word": "הצלעות האחרות", "act": "part", "id": "th", "n": 2 },
+      { "word": "הצלעות האחרות", "act": "step", "id": "q", "step": "hi", "args": { "items": "BC DA", "role": "accent" } }
+    ]},
+    { "line": "משני משיקים שווים", "do": [
+      { "act": "step", "id": "q", "step": "plain", "args": { "items": "*" } },
+      { "word": "מכל קודקוד", "act": "step", "id": "q", "step": "show", "args": { "items": "xa xb lxa lxb ya yb lya lyb za zb lza lzb wa wb lwa lwb", "gap": 0.15 } },
+      { "word": "כל זוג צלעות נגדיות", "act": "tex", "id": "sum", "tex": "(x+y) + (z+w) = (y+z) + (w+x)", "role": "result" }
+    ]},
+
+    { "line": "מרכז המעגל החוסם משולש", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "o", "scene": "triCenters" },
+      { "word": "האנכים האמצעיים", "act": "step", "id": "o", "step": "show", "args": { "items": "ob1 om1 ot1a ot1b ob2 om2 ot2a ot2b ob3 om3 ot3a ot3b", "gap": 0.1 } },
+      { "word": "האנכים האמצעיים", "act": "text", "id": "c1", "text": "מעגל חוסם: מפגש האנכים האמצעיים", "role": "result" },
+      { "word": "מכל הקודקודים", "act": "step", "id": "o", "step": "show", "args": { "items": "O oA oB oC oc", "gap": 0.2 } },
+      { "word": "מרכז המעגל החסום", "act": "step", "id": "o", "step": "hide", "args": { "items": "o* O" } },
+      { "word": "חוצי הזוויות", "act": "step", "id": "o", "step": "show", "args": { "items": "ib1 ia1 ia1b ib2 ia2 ia2b ib3 ia3 ia3b", "gap": 0.12 } },
+      { "word": "חוצי הזוויות", "act": "text", "id": "c2", "text": "מעגל חסום: מפגש חוצי הזוויות", "role": "result" },
+      { "word": "מכל הצלעות", "act": "step", "id": "o", "step": "show", "args": { "items": "I ir1 iq1 ir2 iq2 ir3 iq3 ic", "gap": 0.15 } }
+    ]},
+
+    { "line": "אז איך ניגשים לשאלת מעגל שלמה?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "אסטרטגיה לשאלות מעגל" }
+    ]},
+    { "line": "שלושה הרגלים", "do": [
+      { "word": "אחד", "act": "text", "id": "h1", "text": "1. צובעים בצבע אחד זוויות על אותה קשת" },
+      { "word": "שתיים", "act": "text", "id": "h2", "text": "2. משיק: מעבירים רדיוס לנקודת ההשקה" },
+      { "word": "שלוש", "act": "text", "id": "h3", "text": "3. קוטר: מחפשים היקפית עליו, $90^\\circ$" },
+      { "word": "ואם אין", "act": "text", "id": "h4", "text": "ואם אין, מעבירים אחת", "role": "accent" }
+    ]},
+
+    { "line": "אחת: לקחת זווית היקפית", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "\\angle ADB = \\angle ACB" },
+      { "word": "ולשכוח", "act": "cross", "id": "e1" },
+      { "word": "180 פחות", "act": "fix", "id": "e1", "tex": "\\angle ADB = 180^\\circ - \\angle ACB" },
+      { "word": "שתיים", "act": "text", "id": "e2", "text": "חוסם: בחוץ. חסום: בפנים.", "role": "accent" },
+      { "word": "שלוש", "act": "text", "id": "e3", "text": "„חסום במעגל” צריך הוכחה, למשל זוויות נגדיות", "role": "accent" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "\\angle ACB = 2\\,\\angle AOB" },
+      { "word": "לשכוח שזווית", "act": "cross", "id": "e4" },
+      { "word": "חצי מהמרכזית", "act": "fix", "id": "e4", "tex": "\\angle ACB = \\tfrac12\\,\\angle AOB" }
+    ]},
+
+    { "line": "היקפית שווה חצי מרכזית", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "tex", "id": "b1", "tex": "\\angle ACB = \\tfrac12\\,\\angle AOB", "role": "data" },
+      { "word": "על אותה קשת", "act": "text", "id": "b2", "text": "על אותה קשת: היקפיות שוות" },
+      { "word": "על קוטר", "act": "text", "id": "b3", "text": "על קוטר: $90^\\circ$" },
+      { "word": "משיק מאונך", "act": "text", "id": "b4", "text": "משיק $\\perp$ רדיוס, שני משיקים שווים" },
+      { "word": "מרובע חסום", "act": "tex", "id": "b5", "tex": "\\angle A + \\angle C = 180^\\circ", "role": "data" },
+      { "word": "מרובע חוסם", "act": "tex", "id": "b6", "tex": "AB + CD = BC + AD", "role": "data" }
+    ]},
+    { "line": "ובתת-פרק הבא: יחסים במעגל", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

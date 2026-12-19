@@ -1,0 +1,84 @@
+/* Widgets for the sequences and probability boards (1ג–2ג). App tokens only. */
+
+/* Pitfalls with Hebrew text: no strike-through (it hurts reading), just the red colour. */
+.sp-pitfalls { display: flex; flex-direction: column; gap: 0.35rem; }
+.sp-pitfall > div { padding: 0.3rem 0.65rem; gap: 0.15rem 0.9rem; }
+.sp-wrong { color: var(--red); }
+
+/* Two-way table */
+.sp-table { border-collapse: separate; border-spacing: 4px; margin-inline: auto; font-variant-numeric: tabular-nums; }
+.sp-table th, .sp-table td { padding: 0.2em 0.55em; border-radius: 8px; text-align: center; min-width: 3.4em; transition: background 300ms ease, opacity 300ms ease, color 300ms ease; }
+.sp-table th { font-weight: 700; color: var(--muted); font-size: 0.85em; white-space: nowrap; }
+.sp-table td { background: var(--surface-2); font-weight: 700; }
+.sp-table td[data-margin='true'] { background: var(--surface-3); }
+.sp-table [data-hl='key'] { background: var(--primary-soft); color: var(--primary); box-shadow: inset 0 0 0 1.5px var(--primary); }
+.sp-table [data-hl='accent'] { background: var(--orange-soft); color: var(--orange); }
+.sp-table [data-hl='good'] { background: var(--green-soft); color: var(--green); }
+.sp-table [data-dim='true'] { opacity: 0.28; }
+.sp-table td[data-empty='true'] { color: var(--muted); font-weight: 500; }
+.sp-cell-new { display: inline-block; animation: sp-pop 420ms var(--pod-out) both; }
+@keyframes sp-pop { from { transform: scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Horizontal split bars (shares of a whole) */
+.sp-bars { display: flex; flex-direction: column; gap: 0.45rem; width: 100%; max-width: 30em; margin-inline: auto; }
+.sp-bar-row { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); align-items: center; gap: 0.5rem; font-size: 0.85em; }
+.sp-bar-name { font-weight: 700; color: var(--muted); }
+.sp-bar { display: flex; height: 1.9em; border-radius: 8px; overflow: hidden; direction: ltr; background: var(--surface-2); }
+.sp-bar > span { display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 0.85em; white-space: nowrap; overflow: hidden; transition: flex-basis 600ms var(--pod-out); }
+
+/* Turn chips (who throws, hit or miss) */
+.sp-turns { display: flex; flex-direction: column; gap: 0.35rem; align-items: stretch; width: fit-content; margin-inline: auto; }
+.sp-turn-row { display: flex; align-items: center; gap: 0.3rem; direction: ltr; justify-content: flex-start; }
+.sp-chip { min-width: 2.4em; padding: 0.1em 0.35em; border-radius: 8px; text-align: center; font-weight: 700; font-size: 0.85em; }
+.sp-chip[data-tone='hit'] { background: var(--green-soft); color: var(--green); }
+.sp-chip[data-tone='miss'] { background: var(--red-soft); color: var(--red); }
+.sp-turn-eq { margin-inline-start: 0.5rem; color: var(--muted); font-size: 0.9em; }
+.sp-turn-row[data-current='true'] .sp-turn-eq { color: var(--text); }
+
+/* Little legend dots */
+.sp-legend { display: flex; gap: 0.9rem; justify-content: center; font-size: 0.8em; color: var(--muted); }
+.sp-legend i { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 999px; margin-inline-end: 0.3em; vertical-align: -0.05em; }
+
+/* A formula line that must not wrap; on phones it shrinks a little instead. */
+.sp-line { white-space: nowrap; }
+@container (max-width: 420px) { .sp-line { font-size: 0.84em; } .vz-big.sp-line { font-size: 1.2em; } }
+
+/* A row of short stage names with arrows between them (בסיס ← הנחה ← צעד). */
+.sp-pills { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.35rem 0.5rem; font-weight: 700; }
+.sp-pills > span[data-pill] { padding: 0.2em 0.75em; border-radius: 999px; background: var(--primary-soft); color: var(--primary); border: 1.5px solid var(--primary); }
+.sp-pills > span[data-pill='accent'] { background: var(--orange-soft); color: var(--orange); border-color: var(--orange); }
+.sp-pills > span[data-pill='good'] { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+.sp-pills > i { font-style: normal; color: var(--muted); }
+
+/* A pinned fact above a derivation (the claim, the hypothesis). */
+.sp-pins { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 0.6rem; }
+.sp-pin { display: inline-flex; align-items: baseline; gap: 0.4em; padding: 0.2em 0.7em; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); white-space: nowrap; }
+.sp-pin > b { font-size: 0.85em; color: var(--muted); }
+.sp-pin[data-tone='key'] { background: var(--primary-soft); border-color: var(--primary); }
+.sp-pin[data-tone='accent'] { background: var(--orange-soft); border-color: var(--orange); }
+@container (max-width: 420px) { .sp-pin { font-size: 0.86em; } }
+
+/* A fraction written in words (Hebrew stays out of KaTeX). */
+.sp-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.3; margin-inline: 0.3em; font-size: 0.9em; }
+.sp-frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 0.35em 0.1em; }
+.sp-frac > span:last-child { padding: 0.1em 0.35em 0; }
+
+/* Balls in a bag. */
+.sp-balls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; direction: ltr; }
+.sp-balls > i { width: 1.15em; height: 1.15em; border-radius: 999px; background: var(--red); transition: opacity 300ms ease, background 300ms ease; }
+.sp-balls > i[data-c='b'] { background: var(--primary); }
+.sp-balls > i[data-gone='true'] { background: transparent; box-shadow: inset 0 0 0 2px var(--muted); opacity: 0.6; }
+
+/* Two chips (one round of throws) that can be ringed together. */
+.sp-pair { display: inline-flex; gap: 0.3rem; padding: 2px; border-radius: 10px; transition: box-shadow 300ms ease; }
+.sp-pair[data-lit='true'] { box-shadow: 0 0 0 2px var(--orange); }
+
+/* Only on wide boards (a side picture that would crowd a phone). */
+@container (max-width: 519px) { .sp-wide-only { display: none !important; } }
+
+/* Cards that follow a formula left to right (the formula's order), with Hebrew inside each card. */
+.sp-ltr { direction: ltr; }
+.sp-ltr .vz-card { direction: rtl; }
+
+/* Bigger chips and bars when the board has room. */
+@container (min-width: 520px) { .sp-bars { font-size: 1.15em; } .sp-turns { font-size: 1.2em; } }

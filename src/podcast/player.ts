@@ -15,6 +15,8 @@ export interface Player {
   toggle: () => void;
   seek: (seconds: number) => void;
   skip: (delta: number) => void;
+  /** The audio clock right now, for drawings that move every frame. */
+  readTime: () => number;
 }
 
 const SKIP_SECONDS = 15;
@@ -224,7 +226,9 @@ export function usePlayer(rate: PlaybackRate, albumOf?: (episode: Episode) => st
     seek(audio.currentTime + delta);
   }, [seek]);
 
-  return { episode, playing, waiting, time, duration, error, play, toggle, seek, skip };
+  const readTime = useCallback(() => audioRef.current?.currentTime ?? 0, []);
+
+  return { episode, playing, waiting, time, duration, error, play, toggle, seek, skip, readTime };
 }
 
 export { SKIP_SECONDS };

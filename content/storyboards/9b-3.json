@@ -1,0 +1,108 @@
+{
+  "id": "9b-3",
+  "subchapter": "9ב",
+  "title": "תיבה במערכת צירים: דוגמה בסגנון בגרות",
+  "sections": ["דוגמה בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 9ב"],
+  "beats": [
+    { "line": "תיבה ABCD A תג", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "vecSpace", "props": {"x": [0,2.6], "y": [0,3.6], "z": [0,6.6]} },
+      { "word": "תיבה ABCD", "act": "step", "id": "s", "step": "box", "args": {"size": [2,3,6], "names": ["A", "B", "C", "D", "A'", "B'", "C'", "D'"], "pos": {"A": "w", "B": "sw", "C": "se", "D": "e", "A'": "nw", "B'": "w", "C'": "e", "D'": "ne"}} },
+      { "word": "AB שווה 2", "act": "tex", "id": "g", "tex": "AB = 2,\\;\\; AD = 3,\\;\\; AA' = 6", "role": "data" },
+      { "word": "סעיף א", "act": "text", "id": "qa", "text": "א. שיעורי $C'$ ו-$B'$, ואורך האלכסון $AC'$" },
+      { "end": true, "act": "try", "hint": "$A$ בראשית: כל שיעור הוא אורך לאורך ציר" }
+    ]},
+    { "line": "B היא (2, 0, 0)", "do": [
+      { "word": "ו-C היא (2, 3, 0)", "act": "solve", "id": "s1", "tex": "B(2, 0, 0),\\;\\; D(0, 3, 0),\\;\\; C(2, 3, 0)" },
+      { "word": "C תג היא (2, 3, 6)", "act": "solve", "id": "s1", "tex": "C'(2, 3, 6),\\;\\; B'(2, 0, 6)", "role": "result" },
+      { "word": "C תג היא (2, 3, 6)", "act": "step", "id": "s", "step": "color", "args": {"keys": ["C'", "B'"], "role": "result"} }
+    ]},
+    { "line": "והווקטור AC תג הוא (2, 3, 6)", "do": [
+      { "word": "והווקטור AC תג", "act": "step", "id": "s", "step": "arrow", "args": {"key": "ac", "from": "A", "to": "C'", "role": "result"} },
+      { "word": "והווקטור AC תג", "act": "solve", "id": "s1", "tex": "\\underline{AC'} = (2, 3, 6)" },
+      { "word": "שורש 49, כלומר 7", "act": "solve", "id": "s1", "tex": "|\\underline{AC'}| = \\sqrt{4 + 9 + 36} = 7", "role": "result" }
+    ]},
+    { "line": "סעיף ב: חשבו את הזווית בין האלכסונים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "vecSpace", "props": {"x": [0,2.6], "y": [0,3.6], "z": [0,6.6]} },
+      { "act": "step", "id": "s", "step": "box", "args": {"size": [2,3,6], "names": ["A", "B", "C", "D", "A'", "B'", "C'", "D'"], "pos": {"A": "w", "B": "sw", "C": "se", "D": "e", "A'": "nw", "B'": "w", "C'": "e", "D'": "ne"}} },
+      { "act": "step", "id": "s", "step": "arrow", "args": {"key": "ac", "from": "A", "to": "C'", "role": "data"} },
+      { "act": "text", "id": "qb", "text": "ב. הזווית בין $AC'$ ל-$BD'$" }
+    ]},
+    { "line": "BD תג זה D תג פחות B", "do": [
+      { "word": "BD תג זה", "act": "step", "id": "s", "step": "arrow", "args": {"key": "bd", "from": "B", "to": "D'", "role": "accent"} },
+      { "word": "כלומר (מינוס 2, 3, 6)", "act": "solve", "id": "s1", "tex": "\\underline{BD'} = D' - B = (-2, 3, 6)" },
+      { "word": "שוב 7", "act": "solve", "id": "s1", "tex": "|\\underline{BD'}| = \\sqrt{4 + 9 + 36} = 7" }
+    ]},
+    { "line": "כל אלכסוני התיבה שווים", "do": [
+      { "word": "סכום 41", "act": "solve", "id": "s1", "tex": "\\underline{AC'}\\cdot\\underline{BD'} = -4 + 9 + 36 = 41" },
+      { "word": "קוסינוס הזווית שווה 41", "act": "solve", "id": "s1", "tex": "\\cos\\alpha = \\tfrac{41}{49} \\approx 0.837" },
+      { "word": "והזווית בערך 33.2", "act": "step", "id": "s", "step": "angle", "args": {"at": [1,1.5,3], "a": "C'", "b": "D'", "label": "33.2^\\circ", "r": 60, "pos": "w"} },
+      { "word": "והזווית בערך 33.2", "act": "solve", "id": "s1", "tex": "\\alpha \\approx 33.2^\\circ", "role": "result" }
+    ]},
+    { "line": "סעיף ג: חשבו את הזווית בין הישרים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "vecSpace", "props": {"x": [0,2.6], "y": [0,3.6], "z": [0,6.6]} },
+      { "act": "step", "id": "s", "step": "box", "args": {"size": [2,3,6], "names": ["A", "B", "C", "D", "A'", "B'", "C'", "D'"], "pos": {"A": "w", "B": "sw", "C": "se", "D": "e", "A'": "nw", "B'": "w", "C'": "e", "D'": "ne"}} },
+      { "act": "step", "id": "s", "step": "arrow", "args": {"key": "ac", "from": "A", "to": "C'", "role": "data"} },
+      { "word": "הישרים A תג C", "act": "step", "id": "s", "step": "arrow", "args": {"key": "apc", "from": "A'", "to": "C", "role": "accent"} },
+      { "act": "text", "id": "qc", "text": "ג. הזווית בין הישרים $A'C$ ו-$AC'$" }
+    ]},
+    { "line": "A תג C זה C פחות A תג", "do": [
+      { "word": "(2, 3, 0) פחות (0, 0, 6)", "act": "solve", "id": "s1", "tex": "\\underline{A'C} = (2, 3, 0) - (0, 0, 6) = (2, 3, -6)" },
+      { "word": "זה מינוס 23", "act": "solve", "id": "s1", "tex": "\\underline{A'C}\\cdot\\underline{AC'} = 4 + 9 - 36 = -23" }
+    ]},
+    { "line": "ופה הנקודה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "vecSpace", "props": {"x": [0,2.6], "y": [0,3.6], "z": [0,6.6]} },
+      { "act": "step", "id": "s", "step": "box", "args": {"size": [2,3,6], "names": ["A", "B", "C", "D", "A'", "B'", "C'", "D'"], "pos": {"A": "w", "B": "sw", "C": "se", "D": "e", "A'": "nw", "B'": "w", "C'": "e", "D'": "ne"}} },
+      { "act": "step", "id": "s", "step": "arrow", "args": {"key": "ac", "from": "A", "to": "C'", "role": "data"} },
+      { "act": "step", "id": "s", "step": "arrow", "args": {"key": "apc", "from": "A'", "to": "C", "role": "accent"} },
+      { "act": "tex", "id": "dp", "tex": "\\underline{A'C}\\cdot\\underline{AC'} = -23", "role": "data" },
+      { "word": "בערך 118 מעלות", "act": "step", "id": "s", "step": "angle", "args": {"key": "obt", "at": [1,1.5,3], "a": "C'", "b": "C", "label": "118^\\circ", "r": 40, "pos": "e", "role": "error"} },
+      { "word": "בערך 118 מעלות", "act": "solve", "id": "s1", "tex": "\\cos\\alpha = -\\tfrac{23}{49},\\;\\; \\alpha \\approx 118^\\circ" },
+      { "word": "לכל היותר 90 מעלות", "act": "text", "id": "max", "text": "בין ישרים: לכל היותר $90^\\circ$", "role": "accent" },
+      { "word": "אז לוקחים ערך מוחלט", "act": "solve", "id": "s1", "tex": "\\cos\\alpha = \\tfrac{|-23|}{49} \\approx 0.469" },
+      { "word": "בערך 62 מעלות", "act": "step", "id": "s", "step": "angle", "args": {"key": "acute", "at": [1,1.5,3], "a": "C'", "b": "A'", "label": "62^\\circ", "r": 40, "pos": "w", "role": "result"} },
+      { "word": "בערך 62 מעלות", "act": "solve", "id": "s1", "tex": "\\alpha \\approx 62^\\circ", "role": "result" }
+    ]},
+    { "line": "אז 118 ו-62 הן באמת", "do": [
+      { "word": "זווית ומשלימתה", "act": "text", "id": "sup", "text": "$118^\\circ + 62^\\circ = 180^\\circ$", "role": "accent" }
+    ]},
+    { "line": "שני הישרים יוצרים שתי זוויות", "do": [
+
+    ]},
+    { "line": "טעויות?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" }
+    ]},
+    { "line": "אחת: לחשב מכפלה סקלרית ולקבל וקטור", "do": [
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "(1, 2, 2)\\cdot(2, -1, 2) = (2, -2, 4)" },
+      { "word": "התוצאה היא מספר אחד", "act": "cross", "id": "e1" },
+      { "word": "אם כתבתם שלשה", "act": "fix", "id": "e1", "tex": "(1, 2, 2)\\cdot(2, -1, 2) = 2 - 2 + 4 = 4" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\cos\\alpha = -\\tfrac{23}{49} \\;\\Rightarrow\\; 118^\\circ" },
+      { "word": "לשכוח את הערך המוחלט", "act": "cross", "id": "e2" },
+      { "word": "ולהגיש זווית קהה", "act": "fix", "id": "e2", "tex": "\\cos\\alpha = \\tfrac{|-23|}{49} \\;\\Rightarrow\\; 62^\\circ" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "\\underline{a}\\cdot\\underline{b} = 0 \\;\\Rightarrow\\; \\underline{a} = \\underline{0}" },
+      { "word": "מכפלה אפס אומרת", "act": "cross", "id": "e3" },
+      { "word": "ניצבות, לא אפס", "act": "fix", "id": "e3", "tex": "\\underline{a}\\cdot\\underline{b} = 0 \\;\\Rightarrow\\; \\underline{a} \\perp \\underline{b}" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "\\underline{a} = \\dfrac{6}{\\underline{b}}" },
+      { "word": "אין פעולה כזאת", "act": "cross", "id": "e4" },
+      { "word": "מבודדים את הקוסינוס", "act": "fix", "id": "e4", "tex": "\\cos\\alpha = \\dfrac{\\underline{a}\\cdot\\underline{b}}{|\\underline{a}|\\,|\\underline{b}|}" }
+    ]},
+    { "line": "במרחב כל נקודה היא שלשה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "word": "כל נקודה היא שלשה", "act": "text", "id": "s1", "text": "נקודה: שלשה. כל פעולה: רכיב-רכיב" },
+      { "word": "אורך הוא שורש", "act": "tex", "id": "s2", "tex": "|\\underline{a}| = \\sqrt{a_1^2 + a_2^2 + a_3^2}", "role": "data" },
+      { "word": "רכיב ברכיב ומחברים", "act": "tex", "id": "s3", "tex": "\\underline{a}\\cdot\\underline{b} = a_1b_1 + a_2b_2 + a_3b_3", "role": "data" },
+      { "word": "קוסינוס הזווית שווה", "act": "tex", "id": "s4", "tex": "\\cos\\alpha = \\dfrac{\\underline{a}\\cdot\\underline{b}}{|\\underline{a}|\\,|\\underline{b}|}", "role": "data" },
+      { "word": "ניצבות פירושה", "act": "tex", "id": "s5", "tex": "\\underline{a} \\perp \\underline{b} \\iff \\underline{a}\\cdot\\underline{b} = 0", "role": "result" },
+      { "word": "ו-a כפול a", "act": "tex", "id": "s6", "tex": "\\underline{a}\\cdot\\underline{a} = |\\underline{a}|^2", "role": "data" }
+    ]},
+    { "line": "ובתת-פרק הבא: ישרים ומישורים", "do": [
+      { "act": "clear", "end": true },
+      { "act": "sheet", "end": true }
+    ]}
+  ]
+}

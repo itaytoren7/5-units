@@ -1,0 +1,54 @@
+{
+  "id": "1c-3",
+  "subchapter": "1ג",
+  "title": "מסכום לאיבר, טעויות וסיכום",
+  "sections": ["סוג 4: מסוכום לאיבר", "טעויות נפוצות", "סיכום", "דף נוסחאות – 1ג"],
+  "beats": [
+    { "line": "והסוג הרביעי?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סוג 4: מסכום לאיבר" }
+    ]},
+    { "line": "נותנים נוסחה לסכום S-n", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r", "scene": "termRow", "props": { "count": 6 } },
+      { "act": "text", "id": "g", "text": "נתון $S_n$: מוצאים את $a_n$" },
+      { "word": "הכלי הוא שוב", "act": "tex", "id": "f", "tex": "a_n = S_n - S_{n-1}", "role": "data", "big": true },
+      { "word": "הכלי הוא שוב", "act": "step", "id": "r", "step": "difference", "args": { "total": 6, "minus": 5 } },
+      { "word": "מ-n שווה 2", "act": "text", "id": "n2", "text": "רק עבור $n \\ge 2$", "role": "accent" },
+      { "word": "ואת a-1", "act": "tex", "id": "a1", "tex": "a_1 = S_1", "role": "result", "big": true }
+    ]},
+
+    { "line": "אחת: \"להוכיח\"", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "b_2 - b_1 = b_3 - b_2" },
+      { "word": "חישוב שלושה", "act": "cross", "id": "e1" },
+      { "word": "שתיים", "act": "fix", "id": "e1", "tex": "b_{n+1} - b_n" },
+      { "word": "למשל 2n", "act": "mistake", "id": "e2", "tex": "a_{n+1} - a_n = 2n" },
+      { "word": "ולהכריז", "act": "cross", "id": "e2" },
+      { "word": "ההפרש לא קבוע", "act": "fix", "id": "e2", "tex": "2n:\\;\\; 2,\\, 4,\\, 6, \\ldots" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "a_2 = a_1 + 4" },
+      { "word": "לשכוח", "act": "cross", "id": "e3" },
+      { "word": "מתוך כלל הנסיגה", "act": "fix", "id": "e3", "tex": "a_2 + a_1 = 7 \\;\\Rightarrow\\; a_2 = 5" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "a_1, a_3, \\ldots, a_{21}:\\;\\; 10" },
+      { "word": "לטעות בספירה", "act": "cross", "id": "e4" },
+      { "word": "יש 11 אי-זוגיים", "act": "fix", "id": "e4", "tex": "a_1, a_3, \\ldots, a_{21}:\\;\\; 11" }
+    ]},
+
+    { "line": "אז ארבעה מתכונים", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "כן. הוכחת סוג סדרה", "do": [
+      { "word": "הוכחת סוג סדרה", "act": "text", "id": "s1", "text": "1. סוג סדרה: הפרש או מנה שלא תלויים ב-$n$" },
+      { "word": "סדרה חדשה", "act": "text", "id": "s2", "text": "2. סדרה חדשה: מציבים ומסדרים עד שהיא חוזרת" },
+      { "word": "שזורות", "act": "text", "id": "s3", "text": "3. שזורות: הכלל שוב עבור $n+1$, ומחסירים או מחלקים" },
+      { "word": "ומסכום לאיבר", "act": "text", "id": "s4", "text": "4. מסכום לאיבר:" },
+      { "word": "ומסכום לאיבר", "act": "tex", "id": "s4t", "tex": "a_n = S_n - S_{n-1}", "role": "data" }
+    ]},
+    { "line": "ובתת-פרק הבא: אינדוקציה", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

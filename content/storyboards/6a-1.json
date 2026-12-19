@@ -1,0 +1,102 @@
+{
+  "id": "6a-1",
+  "subchapter": "6א",
+  "title": "מה הנגזרת מודדת, וכללי הגזירה",
+  "sections": ["פתיחה", "מה הנגזרת מודדת", "כללי הבסיס", "מכפלה ומנה"],
+  "beats": [
+    { "line": "הגענו לחדו״א", "do": [
+      { "act": "title", "text": "חשבון דיפרנציאלי ואינטגרלי", "sub": "פרק 6" }
+    ]},
+    { "line": "והחשוב ביותר. בשני השאלונים", "do": [
+      { "act": "title", "text": "נגזרות – כללי גזירה ומשיקים", "sub": "תת-פרק 6א" },
+      { "word": "לגזור בלי טעויות", "act": "text", "id": "one", "text": "הכול נשען על דבר אחד: לגזור בלי טעויות", "role": "muted" }
+    ]},
+
+    { "line": "נתחיל מהשאלה הפילוסופית", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-3, 3], "y": [-3, 3.4] } },
+      { "word": "מה זו נגזרת", "act": "text", "id": "q", "text": "מה זו נגזרת?", "role": "muted" }
+    ]},
+    { "line": "קצב השינוי של הפונקציה", "do": [
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "0.3x^3 - 1.6x + 0.4", "label": "f(x)", "at": [2.2, 2.7] } },
+      { "word": "השיפוע של המשיק", "act": "step", "id": "g", "step": "tangent", "args": { "on": "f", "x": -2.2, "role": "data", "len": 200 } },
+      { "word": "השיפוע של המשיק", "act": "text", "id": "def", "text": "$f'(x_0)$: שיפוע המשיק בנקודה", "role": "data" },
+      { "word": "אם הנגזרת חיובית", "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": -2.2, "to": -1.75, "dur": 1.6 } },
+      { "word": "עולה שם", "act": "text", "id": "up", "text": "$f' > 0$: הפונקציה עולה", "role": "accent" },
+      { "word": "אם שלילית", "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": -0.8, "to": 0.7, "dur": 1.8 } },
+      { "word": "יורדת", "act": "text", "id": "down", "text": "$f' < 0$: הפונקציה יורדת", "role": "error" },
+      { "word": "ואם אפס", "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": 0.7, "to": "sqrt(16/9)", "dur": 1.2 } },
+      { "word": "המשיק אופקי", "act": "text", "id": "zero", "text": "$f' = 0$: משיק אופקי", "role": "result" },
+      { "word": "נקודות קיצון", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "-sqrt(16/9)", "role": "result" } },
+      { "word": "נקודות קיצון", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": "sqrt(16/9)", "role": "result" } }
+    ]},
+    { "line": "בדיוק. אם הפונקציה היא המרחק", "do": [
+      { "word": "הנגזרת היא המהירות", "act": "text", "id": "car", "text": "כמו במכונית: הנגזרת של המרחק היא המהירות", "role": "muted" }
+    ]},
+
+    { "line": "נגזרת של קבוע היא אפס", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "כללי הבסיס" },
+      { "act": "scene", "id": "p", "scene": "calcPlot", "props": { "x": [-3, 3], "y": [-2.4, 2.4], "axes": false } },
+      { "act": "tex", "id": "c", "tex": "(c)' = 0", "role": "data" },
+      { "word": "x בחזקת n היא", "act": "tex", "id": "pow", "tex": "(x^n)' = [[n\\,]][[x^{n-1}]]", "role": "data", "big": true },
+      { "word": "x בחזקת n היא", "act": "step", "id": "p", "step": "label", "args": { "name": "x", "tex": "x", "at": [0.1, 0.6], "size": 96 } },
+      { "word": "x בחזקת n היא", "act": "step", "id": "p", "step": "label", "args": { "name": "e3", "tex": "3", "at": [0.58, 1.1], "size": 52, "role": "data" } },
+      { "word": "n כפול", "act": "part", "id": "pow", "n": 1 },
+      { "word": "בחזקת n פחות 1", "act": "part", "id": "pow", "n": 2 },
+      { "word": "מורידים את החזקה לפנים", "act": "step", "id": "p", "step": "hide", "args": { "names": ["e3"] } },
+      { "word": "מורידים את החזקה לפנים", "act": "step", "id": "p", "step": "label", "args": { "tex": "3", "at": [-0.42, 0.6], "size": 96, "role": "data", "from": [87, -42] } },
+      { "word": "ומורידים ממנה 1", "act": "step", "id": "p", "step": "label", "args": { "tex": "2", "at": [0.58, 1.1], "size": 52, "role": "result" } },
+      { "word": "ומורידים ממנה 1", "act": "step", "id": "p", "step": "label", "args": { "tex": "(x^3)' = 3x^2", "at": [0, -1.0], "size": 44, "role": "result" } },
+      { "word": "קבוע שכופל", "act": "tex", "id": "cf", "tex": "(c\\,f)' = c\\,f'", "role": "data" },
+      { "word": "נגזרת של סכום", "act": "tex", "id": "sum", "tex": "(f + g)' = f' + g'", "role": "data" }
+    ]},
+    { "line": "והכלל הזה עובד גם לשורשים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "שורשים ושברים: כותבים אותם כחזקות", "role": "muted" }
+    ]},
+    { "line": "כן, אם כותבים אותם כחזקות", "do": [
+      { "word": "שורש x הוא", "act": "solve", "id": "r", "tex": "\\sqrt{x} = x^{\\frac12}", "role": "data" },
+      { "word": "והנגזרת שלו", "act": "solve", "id": "r", "tex": "(\\sqrt{x})' = \\tfrac12\\, x^{-\\frac12} = \\dfrac{1}{2\\sqrt{x}}", "role": "result" },
+      { "word": "ו-1 חלקי x הוא", "act": "solve", "id": "r", "tex": "\\dfrac{1}{x} = x^{-1}", "role": "data" },
+      { "word": "והנגזרת שלו היא מינוס", "act": "solve", "id": "r", "tex": "\\left(\\dfrac{1}{x}\\right)' = -x^{-2} = -\\dfrac{1}{x^2}", "role": "result" },
+      { "word": "בעל פה", "act": "text", "id": "memo", "text": "את שתי אלה כדאי לזכור בעל פה", "role": "accent" }
+    ]},
+
+    { "line": "ומכפלה של שתי פונקציות?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "מכפלה ומנה" }
+    ]},
+    { "line": "נגזרת של הראשונה כפול השנייה", "do": [
+      { "act": "tex", "id": "uv", "tex": "(u\\,v)' = [[u'\\,v]] [[\\;+\\; u\\,v']]", "role": "data", "big": true },
+      { "act": "part", "id": "uv", "n": 1 },
+      { "word": "ועוד הראשונה", "act": "part", "id": "uv", "n": 2 },
+      { "word": "x בריבוע כפול סינוס", "act": "solve", "id": "e", "tex": "(x^2 \\sin x)'", "role": "data" },
+      { "word": "2x סינוס x ועוד", "act": "solve", "id": "e", "tex": "= 2x \\sin x + x^2 \\cos x", "role": "result" }
+    ]},
+    { "line": "ומנה: נגזרת המונה", "do": [
+      { "act": "tex", "id": "q", "tex": "\\left(\\dfrac{u}{v}\\right)' = \\dfrac{[[u'\\,v]] [[\\;-\\; u\\,v']]}{[[v^2]]}", "role": "data", "big": true },
+      { "act": "part", "id": "q", "n": 1 },
+      { "word": "פחות המונה", "act": "part", "id": "q", "n": 2 },
+      { "word": "חלקי המכנה בריבוע", "act": "part", "id": "q", "n": 3 },
+      { "word": "הסדר חשוב", "act": "mark", "id": "q", "n": 2, "role": "error" },
+      { "word": "הסדר חשוב", "act": "text", "id": "order", "text": "הסדר חשוב: יש מינוס", "role": "error" }
+    ]},
+    { "line": "דוגמה?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-5, 11], "y": [-7, 11] } }
+    ]},
+    { "line": "2x ועוד 1, חלקי x פחות 3", "do": [
+      { "act": "solve", "id": "s", "tex": "f(x) = \\dfrac{2x+1}{x-3}", "role": "data" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "(2x+1)/(x-3)" } },
+      { "word": "במונה של הנגזרת", "act": "try", "hint": "כלל המנה: $u = 2x+1$, $v = x-3$" },
+      { "word": "במונה של הנגזרת", "act": "solve", "id": "s", "tex": "2(x-3) - (2x+1)\\cdot 1" },
+      { "word": "זה 2x פחות 6", "act": "solve", "id": "s", "tex": "= 2x - 6 - 2x - 1 = -7" },
+      { "word": "הנגזרת: מינוס 7", "act": "solve", "id": "s", "tex": "f'(x) = \\dfrac{-7}{(x-3)^2}", "role": "result" },
+      { "word": "תמיד שלילית", "act": "step", "id": "g", "step": "vline", "args": { "x": 3, "role": "muted", "label": "x = 3", "at": [1.5, 10.2] } },
+      { "word": "תמיד שלילית", "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": -4.5, "to": 1.6, "dur": 2.2 } },
+      { "word": "הפונקציה יורדת", "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": 4.1, "to": 10.5, "dur": 2.2 } },
+      { "word": "הפונקציה יורדת", "act": "text", "id": "neg", "text": "$f'(x) < 0$ תמיד: יורדת בכל תחום ההגדרה", "role": "accent" }
+    ]}
+  ]
+}

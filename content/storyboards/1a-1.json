@@ -1,0 +1,113 @@
+{
+  "id": "1a-1",
+  "subchapter": "1א",
+  "title": "מה זו סדרה, והאיבר הכללי",
+  "sections": ["פתיחה", "מה זו סדרה", "ההגדרה והאיבר הכללי"],
+  "beats": [
+    { "line": "ברוכים הבאים", "do": [
+      { "act": "title", "text": "סדרות ואינדוקציה", "sub": "פרק 1" }
+    ]},
+    { "line": "ואני עומר", "do": [
+      { "word": "סדרה חשבונית", "act": "title", "text": "סדרה חשבונית", "sub": "תת-פרק 1א" }
+    ]},
+    { "line": "זה נושא מצוין להתחלה", "do": [
+      { "word": "מעט נוסחאות", "act": "text", "id": "promise", "text": "מעט נוסחאות, ומתי להשתמש בכל אחת", "role": "muted" }
+    ]},
+
+    { "line": "נתחיל מהבסיס", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "מה זו סדרה?" }
+    ]},
+    { "line": "רשימה מסודרת של מספרים", "do": [
+      { "word": "רשימה מסודרת", "act": "scene", "id": "seq", "scene": "slots", "props": { "values": [3, 1, 4, 1, 5] } },
+      { "word": "הראשון", "act": "step", "id": "seq", "step": "places", "args": { "upto": 1 } },
+      { "word": "השני", "act": "step", "id": "seq", "step": "places", "args": { "upto": 2 } },
+      { "word": "השלישי", "act": "step", "id": "seq", "step": "places", "args": { "upto": 3 } },
+      { "word": "במקום ה-n", "act": "step", "id": "seq", "step": "symbol", "args": { "tex": "a_n" } },
+      { "word": "האיבר הכללי", "act": "text", "id": "def", "text": "$a_n$ = האיבר הכללי, האיבר במקום ה-$n$", "role": "accent" }
+    ]},
+    { "line": "ואיך מגדירים סדרה?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "ways", "text": "שתי דרכים להגדיר סדרה", "role": "muted" }
+    ]},
+    { "line": "בשתי דרכים", "do": [
+      { "word": "הראשונה", "act": "text", "id": "way1", "text": "1. נוסחה לאיבר הכללי" },
+      { "word": "a-n שווה", "act": "tex", "id": "f", "tex": "a_n = [[3n]] [[+\\,2]]", "role": "data", "big": true },
+      { "word": "3n", "act": "part", "id": "f", "n": 1 },
+      { "word": "ועוד 2", "act": "part", "id": "f", "n": 2 },
+      { "word": "מציבים", "act": "solve", "id": "s", "tex": "a_{10} = 3\\cdot 10 + 2" },
+      { "word": "32", "act": "solve", "id": "s", "tex": "a_{10} = 32", "role": "result" },
+      { "word": "השנייה", "act": "text", "id": "way2", "text": "2. כלל נסיגה: האיבר הראשון, וקשר בין איבר לבא אחריו" },
+      { "word": "צעד אחרי צעד", "act": "tex", "id": "rec", "tex": "a_1 \\to a_2 \\to a_3 \\to \\cdots", "role": "data" },
+      { "word": "תת-פרק שלם", "act": "text", "id": "later", "text": "בהרחבה בתת-פרק 1ג", "role": "muted" }
+    ]},
+    { "line": "האם המספר 100 הוא איבר בסדרה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "האם 100 הוא איבר בסדרה?" }
+    ]},
+    { "line": "משווים את האיבר הכללי ל-100", "do": [
+      { "word": "נגיד", "act": "solve", "id": "p", "tex": "a_n = 3n + 2", "role": "data" },
+      { "word": "אז 3n", "act": "solve", "id": "p", "tex": "3n + 2 = 100" },
+      { "word": "98 חלקי 3", "act": "solve", "id": "p", "tex": "n = \\tfrac{98}{3} \\approx 32.7", "role": "error" },
+      { "word": "לא מספר טבעי", "act": "scene", "id": "nl", "scene": "numberLine", "props": { "from": 92, "to": 104 } },
+      { "word": "לא מספר טבעי", "act": "step", "id": "nl", "step": "terms", "args": { "values": [95, 98, 101], "labels": ["a_{31}", "a_{32}", "a_{33}"] } },
+      { "word": "100 לא בסדרה", "act": "step", "id": "nl", "step": "between", "args": { "value": 100, "role": "error" } },
+      { "word": "הכלל", "act": "text", "id": "rule", "text": "$n$ שלם וחיובי: הוא מקום ברשימה", "role": "accent" }
+    ]},
+
+    { "line": "אז מה הופך סדרה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "מתי סדרה היא חשבונית?" }
+    ]},
+    { "line": "ההפרש בין כל שני איברים סמוכים קבוע", "do": [
+      { "act": "scene", "id": "nl", "scene": "numberLine", "props": { "from": 0, "to": 22 } },
+      { "word": "ההפרש הזה נקרא d", "act": "text", "id": "dd", "text": "ההפרש הקבוע נקרא $d$", "role": "accent" },
+      { "word": "5, 8, 11, 14", "act": "step", "id": "nl", "step": "terms", "args": { "values": [5, 8, 11, 14] } },
+      { "word": "בכל צעד", "act": "step", "id": "nl", "step": "jumps", "args": { "label": "+3" } },
+      { "word": "d שווה 3", "act": "tex", "id": "d1", "tex": "d = 3", "role": "result" }
+    ]},
+    { "line": "אז הסדרה יורדת", "do": [
+      { "word": "יורדת", "act": "step", "id": "nl", "step": "reset" },
+      { "word": "20, 17, 14", "act": "step", "id": "nl", "step": "terms", "args": { "values": [20, 17, 14] } },
+      { "word": "17", "act": "step", "id": "nl", "step": "jumps", "args": { "label": "−3" } },
+      { "word": "17", "act": "tex", "id": "d2", "tex": "d = -3 < 0", "role": "result" },
+      { "word": "d שווה אפס", "act": "step", "id": "nl", "step": "stack", "args": { "value": 7, "count": 4 } },
+      { "word": "d שווה אפס", "act": "tex", "id": "d3", "tex": "d = 0", "role": "result" },
+      { "word": "סדרה קבועה", "act": "text", "id": "const", "text": "סדרה קבועה", "role": "muted" }
+    ]},
+    { "line": "והנוסחה לאיבר הכללי?", "do": [
+      { "act": "clear" }
+    ]},
+    { "line": "a-n שווה a-1 ועוד n פחות 1", "do": [
+      { "act": "tex", "id": "an", "tex": "a_n = [[a_1]] [[+]] [[(n-1)]][[\\,d]]", "role": "data", "big": true },
+      { "word": "a-1", "act": "part", "id": "an", "n": 1 },
+      { "word": "ועוד", "act": "part", "id": "an", "n": 2 },
+      { "word": "n פחות 1", "act": "part", "id": "an", "n": 3 },
+      { "word": "כפול d", "act": "part", "id": "an", "n": 4 },
+      { "word": "ההיגיון", "act": "scene", "id": "nl", "scene": "numberLine", "props": { "symbolic": true, "terms": 5 } },
+      { "word": "מהאיבר הראשון", "act": "step", "id": "nl", "step": "term", "args": { "index": 1 } },
+      { "word": "n פחות 1 קפיצות", "act": "step", "id": "nl", "step": "jumps", "args": { "label": "d" } },
+      { "word": "n פחות 1 קפיצות", "act": "mark", "id": "an", "n": 3, "role": "accent" },
+      { "word": "בגודל d", "act": "mark", "id": "an", "n": 4, "role": "accent" },
+      { "word": "לאיבר הראשון לא קופצים", "act": "step", "id": "nl", "step": "count", "args": { "index": 1 } },
+      { "word": "לשני קופצים", "act": "step", "id": "nl", "step": "count", "args": { "index": 2 } },
+      { "word": "וכן הלאה", "act": "step", "id": "nl", "step": "count", "args": { "index": 5 } }
+    ]},
+    { "line": "שני איברים שהם לא הראשון", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "נתונים שני איברים, אף אחד מהם לא הראשון" }
+    ]},
+    { "line": "יש קיצור מצוין", "do": [
+      { "word": "ההפרש בין", "act": "tex", "id": "mk", "tex": "a_m - a_k = [[(m-k)]][[\\,d]]", "role": "data", "big": true },
+      { "word": "m פחות k", "act": "part", "id": "mk", "n": 1 },
+      { "word": "כפול d", "act": "part", "id": "mk", "n": 2 },
+      { "word": "האיבר השלישי", "act": "scene", "id": "nl", "scene": "numberLine", "props": { "from": 0, "to": 30 } },
+      { "word": "האיבר השלישי", "act": "step", "id": "nl", "step": "point", "args": { "value": 7, "label": "a_3" } },
+      { "word": "העשירי", "act": "step", "id": "nl", "step": "point", "args": { "value": 28, "label": "a_{10}" } },
+      { "word": "7 קפיצות", "act": "step", "id": "nl", "step": "jumps", "args": { "from": 7, "to": 28, "count": 7 } },
+      { "word": "7d", "act": "solve", "id": "s", "tex": "7d = 28 - 7 = 21" },
+      { "word": "d שווה 3", "act": "solve", "id": "s", "tex": "d = 3", "role": "result" },
+      { "word": "a-1 שווה 1", "act": "solve", "id": "s", "tex": "a_1 = 7 - 2\\cdot 3 = 1", "role": "result" }
+    ]}
+  ]
+}

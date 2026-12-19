@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { questionnaireList } from '../lib/questionnaires';
-import { activeCueIndex, sanitizeCaptions } from './captions';
+import { activeCueIndex, sanitizeCaptions, voiceLevel, voiceShape } from './captions';
 import { episodeAssetUrl, episodeLabel, episodeSlug, formatClock, formatTotal, groupEpisodes, parseEpisodeId, podcastAnchorByTopic, chapterInfo } from './catalog';
 import { resumePosition, sanitizePodcastState } from './storage';
 
@@ -100,6 +100,35 @@ describe('captions', () => {
   });
 });
 
+describe('voice levels', () => {
+  it('keeps valid levels and blends between frames', () => {
+    const file = sanitizeCaptions({ cues: [], voice: { fps: 10, levels: '0909' } })!;
+    expect(file.voice).toEqual({ fps: 10, levels: '0909' });
+    expect(voiceLevel(file.voice, 0)).toBe(0);
+    expect(voiceLevel(file.voice, 0.1)).toBe(1);
+    expect(voiceLevel(file.voice, 0.05)).toBeCloseTo(0.5);
+    expect(voiceLevel(file.voice, 5)).toBe(0);
+    expect(voiceLevel(undefined, 1)).toBe(0);
+    expect(sanitizeCaptions({ cues: [], voice: { fps: 10, levels: 'x9' } })!.voice).toBeUndefined();
+  });
+
+  it('reads the mouth shapes, four digits a frame, and falls back to loudness without them', () => {
+    const file = sanitizeCaptions({ cues: [], voice: { fps: 10, levels: '09', shapes: '00009090' } })!;
+    expect(file.voice?.shapes).toBe('00009090');
+    expect(voiceShape(file.voice, 0.1)).toEqual({ open: 1, wide: 0, round: 1, teeth: 0 });
+    const half = voiceShape(file.voice, 0.05);
+    expect(half.open).toBeCloseTo(0.5);
+    expect(half.round).toBeCloseTo(0.5);
+    expect(half.wide).toBe(0);
+    expect(voiceShape(file.voice, 7).open).toBe(0);
+    // a shapes track of the wrong length is ignored, and the jaw then follows the loudness alone
+    const plain = sanitizeCaptions({ cues: [], voice: { fps: 10, levels: '09', shapes: '0000' } })!;
+    expect(plain.voice?.shapes).toBeUndefined();
+    expect(voiceShape(plain.voice, 0.1)).toEqual({ open: 1, wide: 0, round: 0, teeth: 0 });
+    expect(voiceShape(undefined, 0).open).toBe(0);
+  });
+});
+
 describe('storage', () => {
   it('sanitizes stored state', () => {
     const state = sanitizePodcastState({ rate: 1.25, captions: false, progress: { '1א': { position: 40, duration: 300 }, bad: { position: 'x' } } });
@@ -107,6 +136,8 @@ describe('storage', () => {
     expect(state.captions).toBe(false);
     expect(Object.keys(state.progress)).toEqual(['1א']);
     expect(sanitizePodcastState({ rate: 3 }).rate).toBe(1);
+    expect(sanitizePodcastState({}).hosts).toBe(true);
+    expect(sanitizePodcastState({ hosts: false }).hosts).toBe(false);
   });
 
   it('resumes only when meaningfully into an unfinished episode', () => {

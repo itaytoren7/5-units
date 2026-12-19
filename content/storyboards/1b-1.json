@@ -1,0 +1,106 @@
+{
+  "id": "1b-1",
+  "subchapter": "1ב",
+  "title": "מה זו סדרה הנדסית, האיבר הכללי והסכום",
+  "sections": ["פתיחה", "איך נראית סדרה הנדסית לפי q", "האיבר הכללי והסכום"],
+  "beats": [
+    { "line": "חוזרים לסדרות", "do": [
+      { "act": "title", "text": "סדרה הנדסית", "sub": "תת-פרק 1ב" },
+      { "word": "הוספנו בכל צעד", "act": "text", "id": "was", "text": "חשבונית: בכל צעד מוסיפים $d$", "role": "muted" }
+    ]},
+    { "line": "היום כופלים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "now", "text": "הנדסית: בכל צעד כופלים" },
+      { "word": "המנה בין כל איבר", "act": "tex", "id": "def", "tex": "\\dfrac{a_{n+1}}{a_n} = q", "role": "data", "big": true },
+      { "word": "למשל 3, 6, 12, 24", "act": "scene", "id": "b", "scene": "termBars" },
+      { "word": "למשל 3, 6, 12, 24", "act": "step", "id": "b", "step": "bars", "args": { "values": [3, 6, 12, 24], "ratio": "\\times 2" } },
+      { "word": "q שווה 2", "act": "tex", "id": "q2", "tex": "q = 2", "role": "result" }
+    ]},
+    { "line": "האיבר הראשון לא אפס", "do": [
+      { "word": "האיבר הראשון לא אפס", "act": "tex", "id": "rules", "tex": "[[a_1 \\neq 0]],\\qquad [[q \\neq 0]]", "role": "accent" },
+      { "word": "האיבר הראשון לא אפס", "act": "part", "id": "rules", "n": 1 },
+      { "word": "והמנה לא אפס", "act": "part", "id": "rules", "n": 2 }
+    ]},
+
+    { "line": "מה קורה לסדרה עבור ערכים שונים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "b", "scene": "termBars" }
+    ]},
+    { "line": "בוא נחשוב עם איבר ראשון חיובי", "do": [
+      { "act": "text", "id": "pos", "text": "$a_1 > 0$", "role": "muted" },
+      { "word": "אם q גדול מ-1", "act": "text", "id": "c1", "text": "$q > 1$: עולה, ומהר" },
+      { "word": "2, 6, 18, 54", "act": "step", "id": "b", "step": "bars", "args": { "values": [2, 6, 18, 54], "ratio": "\\times 3", "caption": "$q = 3$" } },
+      { "word": "אם q בין 0 ל-1", "act": "text", "id": "c2", "text": "$0 < q < 1$: יורדת לאפס" },
+      { "word": "16, 8, 4, 2, 1", "act": "step", "id": "b", "step": "bars", "args": { "values": [16, 8, 4, 2, 1], "ratio": "\\times \\tfrac12", "caption": "$q = \\tfrac12$" } },
+      { "word": "אם q שווה 1", "act": "text", "id": "c3", "text": "$q = 1$: קבועה" },
+      { "word": "כל האיברים שווים", "act": "step", "id": "b", "step": "bars", "args": { "values": [5, 5, 5, 5, 5], "ratio": "\\times 1", "caption": "$q = 1$" } },
+      { "word": "ואם q שלילי", "act": "text", "id": "c4", "text": "$q < 0$: הסימנים מתחלפים" },
+      { "word": "1, מינוס 2", "act": "step", "id": "b", "step": "bars", "args": { "values": [1, -2, 4, -8], "ratio": "\\times (-2)", "caption": "$q = -2$" } }
+    ]},
+    { "line": "כלומר q שלילי זה תמיד", "do": [
+      { "word": "פלוס, מינוס", "act": "step", "id": "b", "step": "signs" }
+    ]},
+    { "line": "וזה עוזר לבדוק את עצמך", "do": [
+      { "word": "במקומות הזוגיים", "act": "step", "id": "b", "step": "even" },
+      { "word": "סימן הפוך", "act": "text", "id": "chk", "text": "במקומות הזוגיים: סימן הפוך ל-$a_1$", "role": "accent" }
+    ]},
+
+    { "line": "הנוסחה לאיבר הכללי?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r", "scene": "termRow", "props": { "count": 6, "ratio": "q" } }
+    ]},
+    { "line": "a-n שווה a-1 כפול q בחזקת n פחות 1. אותו", "do": [
+      { "act": "tex", "id": "an", "tex": "a_n = [[a_1]]\\,[[q^{\\,n-1}]]", "role": "data", "big": true },
+      { "word": "a-1 כפול", "act": "part", "id": "an", "n": 1 },
+      { "word": "q בחזקת", "act": "part", "id": "an", "n": 2 },
+      { "word": "n פחות 1 צעדים", "act": "step", "id": "r", "step": "every", "args": { "k": 1, "start": 1 } },
+      { "word": "n פחות 1 צעדים", "act": "text", "id": "steps", "text": "$n-1$ צעדים, בכל צעד $\\times\\, q$", "role": "accent" },
+      { "word": "במקום להוסיף d", "act": "text", "id": "vs", "text": "(בחשבונית: $+\\,d$)", "role": "muted" }
+    ]},
+    { "line": "ואם נותנים לי שני איברים באמצע?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "r2", "scene": "termRow", "props": { "count": 6, "ratio": "q" } }
+    ]},
+    { "line": "מחלקים. האיבר במקום m", "do": [
+      { "word": "האיבר במקום m", "act": "tex", "id": "ratio", "tex": "\\dfrac{a_m}{a_k} = q^{\\,m-k}", "role": "data", "big": true },
+      { "word": "אם האיבר השני", "act": "step", "id": "r2", "step": "every", "args": { "k": 3, "start": 2 } },
+      { "word": "אם האיבר השני", "act": "solve", "id": "s", "tex": "a_2 = 6,\\quad a_5 = 162", "role": "data" },
+      { "word": "q בשלישית", "act": "solve", "id": "s", "tex": "q^3 = \\dfrac{162}{6} = 27" },
+      { "word": "ו-q שווה 3", "act": "solve", "id": "s", "tex": "q = 3", "role": "result" },
+      { "word": "האיבר הראשון הוא 2", "act": "solve", "id": "s", "tex": "a_1 = \\dfrac{6}{3} = 2", "role": "result" }
+    ]},
+    { "line": "והסכום?", "do": [
+      { "act": "clear" }
+    ]},
+    { "line": "S-n שווה a-1 כפול סוגריים", "do": [
+      { "act": "tex", "id": "S", "tex": "S_n = \\dfrac{[[a_1]]\\,[[(q^n - 1)]]}{[[q - 1]]}", "role": "data", "big": true },
+      { "word": "a-1 כפול", "act": "part", "id": "S", "n": 1 },
+      { "word": "q בחזקת n", "act": "part", "id": "S", "n": 2 },
+      { "word": "חלקי q פחות 1", "act": "part", "id": "S", "n": 3 },
+      { "word": "תקף רק", "act": "text", "id": "when", "text": "רק כש-$q \\neq 1$", "role": "accent" },
+      { "word": "אם q שווה 1", "act": "tex", "id": "S1", "tex": "q = 1:\\quad S_n = n\\,a_1", "role": "muted" }
+    ]},
+    { "line": "מאיפה הנוסחה הזאת באה?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sh", "scene": "shiftSum" }
+    ]},
+    { "line": "טריק יפה", "do": [
+      { "word": "כותבים את הסכום", "act": "step", "id": "sh", "step": "sum" },
+      { "word": "כותבים את הסכום", "act": "text", "id": "t1", "text": "1. כותבים את $S$" },
+      { "word": "כפול q", "act": "step", "id": "sh", "step": "times" },
+      { "word": "כפול q", "act": "text", "id": "t2", "text": "2. כופלים ב-$q$: הכול זז מקום אחד" },
+      { "word": "בשתי השורות", "act": "step", "id": "sh", "step": "cancel" },
+      { "word": "מחסירים", "act": "text", "id": "t3", "text": "3. מחסירים: כמעט הכול מתקזז" },
+      { "word": "ונשארים רק", "act": "step", "id": "sh", "step": "result" },
+      { "word": "משם מקבלים", "act": "tex", "id": "res", "tex": "S_n = \\dfrac{a_1(q^n - 1)}{q - 1}", "role": "result" },
+      { "word": "q בחזקת n ולא", "act": "text", "id": "why", "text": "$q^n$ בא מהאיבר $a_1q^n$ שנשאר", "role": "accent" }
+    ]},
+    { "line": "דוגמה: a-1 שווה 3", "do": [
+      { "act": "clear" },
+      { "act": "solve", "id": "e", "tex": "a_1 = 3,\\quad q = 2,\\quad n = 6", "role": "data" },
+      { "word": "3 כפול 2 בשישית", "act": "solve", "id": "e", "tex": "S_6 = \\dfrac{3\\,(2^6 - 1)}{2 - 1}" },
+      { "word": "3 כפול 63", "act": "solve", "id": "e", "tex": "S_6 = 3 \\cdot 63 = 189", "role": "result" },
+      { "word": "ובדיקה בראש", "act": "solve", "id": "e", "tex": "3 + 6 + 12 + 24 + 48 + 96 = 189", "role": "accent" }
+    ]}
+  ]
+}

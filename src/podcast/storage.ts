@@ -18,11 +18,15 @@ export interface PodcastState {
   version: 1;
   rate: PlaybackRate;
   captions: boolean;
+  /** The board (scenes drawn with the audio), where an episode has one. */
+  visuals: boolean;
+  /** Yael and Omer drawn as two characters who talk along with the audio. */
+  hosts: boolean;
   progress: Record<string, EpisodeProgress>;
 }
 
 export function defaultPodcastState(): PodcastState {
-  return { version: 1, rate: 1, captions: true, progress: {} };
+  return { version: 1, rate: 1, captions: true, visuals: true, hosts: true, progress: {} };
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -34,6 +38,8 @@ export function sanitizePodcastState(raw: unknown): PodcastState {
   if (!isRecord(raw)) return base;
   const rate = (PLAYBACK_RATES as readonly number[]).includes(raw.rate as number) ? (raw.rate as PlaybackRate) : 1;
   const captions = typeof raw.captions === 'boolean' ? raw.captions : true;
+  const visuals = typeof raw.visuals === 'boolean' ? raw.visuals : true;
+  const hosts = typeof raw.hosts === 'boolean' ? raw.hosts : true;
   const progress: Record<string, EpisodeProgress> = {};
   if (isRecord(raw.progress)) {
     for (const [id, entry] of Object.entries(raw.progress)) {
@@ -47,7 +53,7 @@ export function sanitizePodcastState(raw: unknown): PodcastState {
       progress[id] = record;
     }
   }
-  return { version: 1, rate, captions, progress };
+  return { version: 1, rate, captions, visuals, hosts, progress };
 }
 
 export function loadPodcast(): PodcastState {
@@ -98,6 +104,14 @@ export function setPlaybackRate(rate: PlaybackRate) {
 
 export function setCaptionsEnabled(captions: boolean) {
   updatePodcast((state) => ({ ...state, captions }));
+}
+
+export function setVisualsEnabled(visuals: boolean) {
+  updatePodcast((state) => ({ ...state, visuals }));
+}
+
+export function setHostsEnabled(hosts: boolean) {
+  updatePodcast((state) => ({ ...state, hosts }));
 }
 
 export function savePosition(id: string, position: number, duration?: number) {

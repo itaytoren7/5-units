@@ -1,0 +1,126 @@
+{
+  "id": "7a-2",
+  "subchapter": "7א",
+  "title": "איחורים, הלוך ושוב, מסלול מעגלי וזרם",
+  "sections": ["איחורים, שינויי מהירות והלוך ושוב", "מסלול מעגלי וסירה בזרם"],
+  "beats": [
+    { "line": "עכשיו הסוג שמביא משוואה ריבועית", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "איחורים ושינויי מהירות" },
+      { "word": "אילו הייתה מהירותו", "act": "text", "id": "if", "text": "מהירות גדולה ב-15 קמ״ש: מגיע שעה מוקדם יותר", "role": "data" },
+      { "word": "180 קילומטר", "act": "text", "id": "s", "text": "הדרך: 180 ק״מ", "role": "data" },
+      { "word": "מצאו את מהירותה", "act": "text", "id": "ask", "text": "מצאו את מהירות המכונית" },
+      { "end": true, "act": "try", "hint": "שתי שורות בטבלה: $v$ ו-$v + 15$. מי נוסע יותר זמן?" }
+    ]},
+    { "line": "אז המהירות v, והזמן", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "tb", "scene": "rateTable", "props": { "cols": ["מהירות", "זמן", "דרך"], "rows": ["רגיל", "מהיר"] } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 2, "tex": "180", "role": "data" } },
+      { "word": "המהירות v", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 0, "tex": "v", "role": "data" } },
+      { "word": "180 חלקי v", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 1, "tex": "\\dfrac{180}{v}", "role": "accent" } }
+    ]},
+    { "line": "ובמהירות הגבוהה", "do": [
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 2, "tex": "180", "role": "data" } },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 0, "tex": "v + 15", "role": "data" } },
+      { "word": "180 חלקי v ועוד 15", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 1, "tex": "\\dfrac{180}{v + 15}", "role": "accent" } },
+      { "word": "מי נוסע יותר זמן", "act": "step", "id": "tb", "step": "col", "args": { "c": 1, "role": "accent" } }
+    ]},
+    { "line": "האיטי. אז הזמן האיטי", "do": [
+      { "word": "האיטי.", "act": "step", "id": "tb", "step": "row", "args": { "r": 0, "role": "result" } },
+      { "word": "האיטי.", "act": "step", "id": "tb", "step": "note", "args": { "text": "האיטי נוסע יותר זמן", "role": "result" } },
+      { "word": "הזמן האיטי", "act": "tex", "id": "eq", "tex": "[[\\dfrac{180}{v}]] [[- \\dfrac{180}{v + 15}]] [[= 1]]", "role": "data", "big": true },
+      { "word": "הזמן האיטי", "act": "part", "id": "eq", "n": 1 },
+      { "word": "פחות הזמן המהיר", "act": "part", "id": "eq", "n": 2 },
+      { "word": "שווה 1", "act": "part", "id": "eq", "n": 3 },
+      { "word": "שווה 1", "act": "text", "id": "rule", "text": "האיטי פחות המהיר = ההפרש", "role": "accent" }
+    ]},
+    { "line": "יפה. 180 חלקי v, פחות", "do": [
+      { "act": "clear" },
+      { "act": "solve", "id": "s", "tex": "\\dfrac{180}{v} - \\dfrac{180}{v + 15} = 1", "role": "data" },
+      { "word": "כופלים במכנה המשותף", "act": "solve", "id": "s", "tex": "180(v + 15) - 180v = v(v + 15)" },
+      { "word": "אז v בריבוע", "act": "solve", "id": "s", "tex": "v^2 + 15v - 2700 = 0" }
+    ]},
+    { "line": "דיסקרימיננטה: 225", "do": [
+      { "word": "השורש של זה הוא 105", "act": "solve", "id": "s", "tex": "\\Delta = 11025 = 105^2" }
+    ]},
+    { "line": "נכון. v שווה מינוס 15", "do": [
+      { "act": "solve", "id": "s", "tex": "v = \\dfrac{-15 \\pm 105}{2}" },
+      { "word": "מינוס 60", "act": "solve", "id": "s", "text": "$v = -60$: מהירות שלילית, נפסל", "role": "error" },
+      { "word": "התשובה: 45", "act": "solve", "id": "s", "tex": "v = 45", "role": "result" },
+      { "word": "בדיקה", "act": "solve", "id": "s", "tex": "\\tfrac{180}{45} - \\tfrac{180}{60} = 4 - 3 = 1 \\;\\checkmark", "role": "accent" }
+    ]},
+    { "line": "ומה עם הלוך ושוב?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "tb", "scene": "rateTable", "props": { "cols": ["מהירות", "זמן", "דרך"], "rows": ["הלוך", "חזור"] } }
+    ]},
+    { "line": "אותו רעיון, שתי שורות בטבלה", "do": [
+      { "word": "רוכב עבר 30", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 2, "tex": "30", "role": "data" } },
+      { "word": "במהירות v", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 0, "tex": "v", "role": "data" } },
+      { "word": "וחזר באותה דרך", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 2, "tex": "30", "role": "data" } },
+      { "word": "קטנה ב-5", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 0, "tex": "v - 5", "role": "data" } },
+      { "word": "נמשכה 5 שעות", "act": "step", "id": "tb", "step": "note", "args": { "text": "סך הזמנים: 5 שעות", "role": "data" } },
+      { "word": "המשוואה: 30 חלקי v", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 1, "tex": "\\dfrac{30}{v}", "role": "accent" } },
+      { "word": "המשוואה: 30 חלקי v", "act": "tex", "id": "eq", "tex": "\\dfrac{30}{v} + \\dfrac{30}{v - 5} = 5", "role": "data", "big": true },
+      { "word": "30 חלקי v פחות 5", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 1, "tex": "\\dfrac{30}{v - 5}", "role": "accent" } },
+      { "word": "מקבלים v בריבוע", "act": "solve", "id": "s", "tex": "v^2 - 17v + 30 = 0" },
+      { "word": "ופירוק", "act": "solve", "id": "s", "tex": "(v - 15)(v - 2) = 0" }
+    ]},
+    { "line": "אז v שווה 15 או 2. שניהם חיוביים", "do": [
+      { "word": "שניהם חיוביים", "act": "mistake", "id": "m", "tex": "v = 2 \\;\\checkmark" }
+    ]},
+    { "line": "וזה בדיוק המקום שבו תלמידים נופלים", "do": [
+      { "word": "מהירות החזרה היא 2 פחות 5", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 0, "tex": "2 - 5 = -3", "role": "error" } },
+      { "word": "מינוס 3", "act": "cross", "id": "m" },
+      { "word": "פוסלים את 2", "act": "fix", "id": "m", "tex": "2 - 5 < 0" },
+      { "word": "התשובה 15", "act": "solve", "id": "s", "tex": "v = 15", "role": "result" },
+      { "word": "התשובה 15", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 0, "tex": "15", "role": "result" } },
+      { "word": "התשובה 15", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 0, "tex": "10", "role": "result" } },
+      { "word": "2 שעות הלוך", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 1, "tex": "2", "role": "result" } },
+      { "word": "3 שעות חזור", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 1, "tex": "3", "role": "result" } },
+      { "word": "3 שעות חזור", "act": "step", "id": "tb", "step": "note", "args": { "text": "$2 + 3 = 5$ ✓", "role": "accent" } }
+    ]},
+
+    { "line": "ראיתי שאלות עם מסלול ריצה מעגלי", "do": [
+      { "act": "clear" },
+      { "word": "מסלול ריצה מעגלי", "act": "scene", "id": "tr", "scene": "circleTrack", "props": { "length": 400, "runners": [{ "speed": 6, "role": "data", "label": "v_1 = 6" }, { "speed": 4, "role": "accent", "label": "v_2 = 4" }] } }
+    ]},
+    { "line": "רק המשמעות של", "do": [
+      { "word": "בכיוונים מנוגדים", "act": "step", "id": "tr", "step": "run", "args": { "seconds": 40, "dirs": [1, -1], "dur": 3 } },
+      { "word": "בכיוונים מנוגדים", "act": "text", "id": "opp", "text": "כיוונים מנוגדים: סכום הדרכים הוא הקף" },
+      { "word": "10t שווה 400", "act": "solve", "id": "s1", "tex": "6t + 4t = 400" },
+      { "word": "t שווה 40", "act": "solve", "id": "s1", "tex": "t = 40", "role": "result" },
+      { "word": "t שווה 40", "act": "step", "id": "tr", "step": "label", "args": { "tex": "240 + 160 = 400", "role": "result" } },
+      { "word": "באותו כיוון", "act": "step", "id": "tr", "step": "run", "args": { "seconds": 200, "dirs": [1, 1], "dur": 4.5 } },
+      { "word": "באותו כיוון", "act": "text", "id": "same", "text": "אותו כיוון: ההפרש הוא הקף" },
+      { "word": "2t שווה 400", "act": "solve", "id": "s2", "tex": "6t - 4t = 400" },
+      { "word": "t שווה 200", "act": "solve", "id": "s2", "tex": "t = 200", "role": "result" },
+      { "word": "t שווה 200", "act": "step", "id": "tr", "step": "label", "args": { "tex": "1200 - 800 = 400", "role": "result" } }
+    ]},
+    { "line": "וסירה בנהר?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "rv", "scene": "riverBoat", "props": { "v": 10, "u": 2 } }
+    ]},
+    { "line": "נסמן v את מהירות הסירה", "do": [
+      { "word": "במים עומדים", "act": "step", "id": "rv", "step": "still" },
+      { "word": "u את מהירות הזרם", "act": "step", "id": "rv", "step": "current", "args": { "tex": "u" } },
+      { "word": "עם הזרם המהירות", "act": "step", "id": "rv", "step": "down", "args": { "tex": "v + u" } },
+      { "word": "נגד הזרם", "act": "step", "id": "rv", "step": "up", "args": { "tex": "v - u" } },
+      { "word": "דוגמה", "act": "text", "id": "eg", "text": "24 ק״מ הלוך וחזור, זרם 2, סך הכול 5 שעות", "role": "data" },
+      { "word": "המשוואה: 24", "act": "tex", "id": "eq", "tex": "\\dfrac{24}{[[v + 2]]} + \\dfrac{24}{[[v - 2]]} = 5", "role": "data", "big": true },
+      { "word": "המשוואה: 24", "act": "part", "id": "eq", "n": 1 },
+      { "word": "24 חלקי v פחות 2", "act": "part", "id": "eq", "n": 2 }
+    ]},
+    { "line": "המכנה המשותף הוא v בריבוע פחות 4", "do": [
+      { "word": "המכנה המשותף", "act": "mark", "id": "eq", "n": 1, "role": "accent" },
+      { "word": "המכנה המשותף", "act": "mark", "id": "eq", "n": 2, "role": "accent" }
+    ]},
+    { "line": "נכון, הפרש ריבועים", "do": [
+      { "word": "מקבלים 48v", "act": "solve", "id": "s", "tex": "48v = 5(v^2 - 4)" },
+      { "word": "כלומר 5v בריבוע", "act": "solve", "id": "s", "tex": "5v^2 - 48v - 20 = 0" },
+      { "word": "הדיסקרימיננטה 2704", "act": "solve", "id": "s", "tex": "v = \\dfrac{48 \\pm \\sqrt{2704}}{10} = \\dfrac{48 \\pm 52}{10}" },
+      { "word": "פוסלים את השלילי", "act": "solve", "id": "s", "text": "$v = 10$ (את $-0.4$ פוסלים)", "role": "result" },
+      { "word": "בדיקה", "act": "step", "id": "rv", "step": "times", "args": { "down": "\\tfrac{24}{12} = 2", "up": "\\tfrac{24}{8} = 3" } },
+      { "word": "ביחד 5", "act": "solve", "id": "s", "tex": "2 + 3 = 5 \\;\\checkmark", "role": "accent" }
+    ]}
+  ]
+}

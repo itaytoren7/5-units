@@ -1,0 +1,34 @@
+/* Yael and Omer at the studio desk. The studio has its own light (the lamp), so its colours are
+   fixed and the same in both site themes, like a video would be. */
+
+.hs-stage {
+  position: relative; overflow: hidden; border-radius: 18px; border: 1px solid var(--border);
+  background: #26252c; aspect-ratio: 480 / 320;
+}
+.hs-svg { display: block; width: 100%; height: 100%; }
+
+/* ON AIR: the glow and the letters light up while the audio plays, and the glow breathes a little */
+.hs-onair-glow { opacity: 0; transition: opacity 320ms ease; }
+.hs-onair-text { fill: #4a2523; transition: fill 320ms ease; font-family: 'Helvetica Neue', Arial, sans-serif; }
+[data-part='onAir'][data-on='true'] .hs-onair-glow { opacity: 1; animation: hs-onair-breathe 2.8s ease-in-out 320ms infinite; }
+[data-part='onAir'][data-on='true'] .hs-onair-text { fill: #ff5a4e; }
+@keyframes hs-onair-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
+}
+
+/* a small light on the microphone that is live */
+.hs-mic-light { fill: #3a3e46; transition: fill 200ms ease; }
+[data-part^='mic'][data-on='true'] .hs-mic-light { fill: #ff6b5e; }
+
+/* name plates on the desk's front */
+.hs-plates rect { fill: #3a2a1f; stroke: #5a4433; stroke-width: 0.8; transition: fill 240ms ease, stroke 240ms ease; }
+.hs-plates text { fill: #c9b9a6; transition: fill 240ms ease; }
+.hs-plates [data-on='true'] rect { fill: #6b4a33; stroke: #a27656; }
+.hs-plates [data-on='true'] text { fill: #fff2e3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-onair-glow, .hs-onair-text, .hs-mic-light, .hs-plates rect, .hs-plates text { transition: none; }
+  [data-part='onAir'][data-on='true'] .hs-onair-glow { animation: none; }
+}
+:root[data-motion='reduced'] [data-part='onAir'][data-on='true'] .hs-onair-glow { animation: none; }

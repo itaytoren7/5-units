@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { AlertTriangle, BookOpen, CalendarDays, GraduationCap, Headphones, History, Home, ListChecks, Monitor, Moon, MoreHorizontal, NotebookPen, PencilLine, Settings, Sigma, Sun, Timer, X } from 'lucide-react';
+import { AlertTriangle, BookOpen, CalendarDays, Clapperboard, GraduationCap, Headphones, History, Home, ListChecks, Monitor, Moon, MoreHorizontal, NotebookPen, PencilLine, Settings, Sigma, Sun, Timer, X } from 'lucide-react';
 import { usePageMotion } from '../motion/motion';
 import { useStore } from '../state/store';
 import type { Theme } from '../state/types';
@@ -22,9 +22,11 @@ export const primaryNav: NavEntry[] = [
 ];
 
 const podcastNav: NavEntry = { to: '/podcast', label: 'פודקאסט', description: 'יעל ועומר עוברים על כל נושא, עם כתוביות', icon: Headphones };
+const videosNav: NavEntry = { to: '/videos', label: 'סרטונים', description: 'יעל ועומר ליד לוח, עם רגעים לעצור ולנסות', icon: Clapperboard };
 
 export const secondaryNav: NavEntry[] = [
   podcastNav,
+  videosNav,
   { to: '/sets', label: 'סטים לתרגול', description: 'סטים מדורגים מהקל לבגרות, עם בדיקה והקראה', icon: ListChecks },
   { to: '/planner', label: 'מתכנן למידה', description: 'תוכנית שבועית לפי הזמן שיש לך', icon: CalendarDays },
   { to: '/mistakes', label: 'יומן טעויות', description: 'מה השתבש, איך נכון, ומתי לחזור', icon: AlertTriangle },
@@ -36,9 +38,9 @@ export const secondaryNav: NavEntry[] = [
 
 const sidebarGroups: Array<{ label?: string; items: NavEntry[] }> = [
   { items: [primaryNav[0]] },
-  { label: 'למידה', items: [...primaryNav.slice(1), podcastNav] },
-  { label: 'כלים', items: secondaryNav.slice(1, 7) },
-  { items: [secondaryNav[7]] },
+  { label: 'למידה', items: [...primaryNav.slice(1), podcastNav, videosNav] },
+  { label: 'כלים', items: secondaryNav.slice(2, 8) },
+  { items: [secondaryNav[8]] },
 ];
 
 const themeOptions: Array<{ value: Theme; icon: typeof Sun; label: string }> = [

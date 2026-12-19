@@ -1,0 +1,131 @@
+{
+  "id": "9d-2",
+  "subchapter": "9ד",
+  "title": "מקבילים, ישרים מצטלבים וזווית בין מישורים",
+  "sections": ["ישר מקביל למישור ומישורים מקבילים", "מרחק בין ישרים מצטלבים", "זווית בין שני מישורים"],
+  "beats": [
+    { "line": "ומה עם ישר שמקביל למישור", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[1.6,-1.3,3],[5.6,-1.3,-1],[0.4,1.3,-1],[-3.6,1.3,3],[3.6,2.7,5],[7.6,2.7,1],[2.4,5.3,1],[-1.6,5.3,5]], "margin": 40, "az": -5, "el": 25} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[1.6,-1.3,3],[5.6,-1.3,-1],[0.4,1.3,-1],[-3.6,1.3,3]], "role": "data"} },
+      { "word": "ישר שמקביל", "act": "step", "id": "sc", "step": "line", "args": {"key": "m", "through": [3,4,3], "dir": [-2,1,0], "t": [-1.4,1.3], "label": "\\ell", "side": "r", "at": 0.95, "role": "accent"} }
+    ]},
+    { "line": "שוב אותו רעיון", "do": [
+      { "word": "המרחק קבוע", "act": "step", "id": "sc", "step": "seg", "args": {"key": "d1", "from": [3,4,3], "to": [1,0,1], "label": "d", "side": "r", "role": "result", "dashed": true} },
+      { "word": "המרחק קבוע", "act": "step", "id": "sc", "step": "seg", "args": {"key": "d2", "from": [5,3,3], "to": [3,-1,1], "label": "d", "side": "l", "role": "result", "dashed": true, "delay": 0.5} },
+      { "word": "המרחק קבוע", "act": "text", "id": "a1", "text": "ישר מקביל למישור: המרחק קבוע", "role": "accent" },
+      { "word": "לוקחים נקודה אחת", "act": "step", "id": "sc", "step": "points", "args": {"pts": {"P": [3,4,3]}, "pos": {"P": "e"}} },
+      { "word": "לוקחים נקודה אחת", "act": "text", "id": "a2", "text": "נקודה אחת מהישר, ואז הנוסחה" },
+      { "word": "כפול הנורמל שווה אפס", "act": "tex", "id": "a3", "tex": "\\underline{u}\\cdot\\underline{n} = 0", "role": "accent" },
+      { "word": "כפול הנורמל שווה אפס", "act": "text", "id": "a4", "text": "קודם בודקים שהישר באמת מקביל", "role": "muted" }
+    ]},
+    { "line": "ומישורים מקבילים: לוקחים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[1.6,-1.3,3],[5.6,-1.3,-1],[0.4,1.3,-1],[-3.6,1.3,3],[3.6,2.7,5],[7.6,2.7,1],[2.4,5.3,1],[-1.6,5.3,5]], "margin": 40, "az": -5, "el": 25} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[1.6,-1.3,3],[5.6,-1.3,-1],[0.4,1.3,-1],[-3.6,1.3,3]], "role": "data"} },
+      { "word": "ומישורים מקבילים", "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl2", "pts": [[3.6,2.7,5],[7.6,2.7,1],[2.4,5.3,1],[-1.6,5.3,5]], "role": "accent"} },
+      { "word": "ומישורים מקבילים", "act": "step", "id": "sc", "step": "caption", "args": {"text": "מישורים מקבילים"} },
+      { "word": "נקודה מהאחד", "act": "step", "id": "sc", "step": "seg", "args": {"key": "d1", "from": [2.2,4,3.8], "to": [0.2,0,1.8], "label": "d", "side": "r", "role": "result", "dashed": true} },
+      { "word": "ההפרש של האיברים החופשיים", "act": "tex", "id": "pf", "tex": "d = \\dfrac{[[|D_1 - D_2|]]}{[[|\\underline{n}|]]}", "role": "data", "big": true },
+      { "word": "בערך מוחלט", "act": "part", "id": "pf", "n": 1 },
+      { "word": "חלקי אורך הנורמל", "act": "part", "id": "pf", "n": 2 },
+      { "word": "למשל x ועוד 2y", "act": "solve", "id": "ex", "tex": "x + 2y + z = 2,\\;\\; x + 2y + z = 14", "role": "data" },
+      { "word": "14 פחות 2 זה 12", "act": "solve", "id": "ex", "tex": "d = \\dfrac{|14 - 2|}{\\sqrt6} = \\dfrac{12}{\\sqrt6} = 2\\sqrt6", "role": "result" }
+    ]},
+    { "line": "זה אותו מרחק שקיבלנו קודם", "do": [
+      { "word": "לנקודה (3, 4, 3)", "act": "step", "id": "sc", "step": "points", "args": {"pts": {"P": [3,4,3]}, "labels": {"P": "(3, 4, 3)"}, "pos": {"P": "e"}} }
+    ]},
+    { "line": "כי (3, 4, 3) נמצאת בדיוק", "do": [
+      { "word": "3 ועוד 8 ועוד 3 שווה 14", "act": "solve", "id": "ex", "tex": "3 + 8 + 3 = 14\\;\\checkmark", "role": "accent" },
+      { "word": "פרופורציוניים אבל לא זהים", "act": "text", "id": "warn", "text": "נורמלים לא זהים: קודם משווים, ואז מחסרים", "role": "error" }
+    ]},
+    { "line": "ועכשיו הקשה: שני ישרים מצטלבים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[-0.6,-0.2,-3.8],[2.6,-0.2,-0.6],[2.6,3.2,2.8],[-0.6,3.2,-0.4],[0,-1.3,-0.3],[0,1.8,2.8]], "margin": 45, "az": -50, "el": 30} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "l1", "through": [1,2,0], "dir": [1,0,1], "t": [-1.8,1.8], "label": "\\ell_1", "side": "l", "at": 0.95, "role": "data"} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "l2", "through": [0,0,1], "dir": [0,1,1], "t": [-1.3,1.8], "label": "\\ell_2", "side": "r", "at": 0.95, "role": "accent"} }
+    ]},
+    { "line": "הטריק: מעבירים דרך הישר הראשון", "do": [
+      { "word": "מישור שמקביל לישר השני", "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[-0.6,-0.2,-3.8],[2.6,-0.2,-0.6],[2.6,3.2,2.8],[-0.6,3.2,-0.4]], "role": "muted"} },
+      { "word": "מישור שמקביל לישר השני", "act": "text", "id": "t1", "text": "מישור דרך $\\ell_1$ שמקביל ל-$\\ell_2$" },
+      { "word": "הנורמל של המישור הזה", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "n", "from": [1,2,0], "to": [1.9,2.9,-0.9], "label": "\\underline{n}", "side": "l", "role": "result"} },
+      { "word": "משתי משוואות", "act": "tex", "id": "t2", "tex": "\\underline{n}\\cdot\\underline{u_1} = 0,\\;\\; \\underline{n}\\cdot\\underline{u_2} = 0", "role": "data" },
+      { "word": "נקודה כלשהי מהישר השני", "act": "step", "id": "sc", "step": "points", "args": {"pts": {"Q": [0,0,1]}, "pos": {"Q": "w"}} },
+      { "word": "אל המישור הזה", "act": "step", "id": "sc", "step": "seg", "args": {"key": "d", "from": [0,0,1], "to": [1.333,1.333,-0.333], "label": "d", "side": "r", "role": "result", "dashed": true} },
+      { "word": "אל המישור הזה", "act": "text", "id": "t3", "text": "ואז: מרחק נקודה של $\\ell_2$ מהמישור", "role": "result" }
+    ]},
+    { "line": "דוגמה: l-1 הוא (1, 2, 0)", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[-0.6,-0.2,-3.8],[2.6,-0.2,-0.6],[2.6,3.2,2.8],[-0.6,3.2,-0.4],[0,-1.3,-0.3],[0,1.8,2.8]], "margin": 45, "az": -50, "el": 30} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[-0.6,-0.2,-3.8],[2.6,-0.2,-0.6],[2.6,3.2,2.8],[-0.6,3.2,-0.4]], "role": "muted"} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "l1", "through": [1,2,0], "dir": [1,0,1], "t": [-1.8,1.8], "label": "\\ell_1", "side": "l", "at": 0.95, "role": "data"} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "l2", "through": [0,0,1], "dir": [0,1,1], "t": [-1.3,1.8], "label": "\\ell_2", "side": "r", "at": 0.95, "role": "accent"} },
+      { "word": "l-1 הוא", "act": "tex", "id": "g1", "tex": "\\ell_1:\\;\\; (1, 2, 0) + t\\,(1, 0, 1)", "role": "data" },
+      { "word": "ו-l-2 הוא", "act": "tex", "id": "g2", "tex": "\\ell_2:\\;\\; (0, 0, 1) + s\\,(0, 1, 1)", "role": "data" },
+      { "word": "a ועוד c שווה 0", "act": "solve", "id": "ex", "tex": "a + c = 0,\\;\\; b + c = 0" },
+      { "word": "הנורמל (1, 1, מינוס 1)", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "n", "from": [1,2,0], "to": [1.9,2.9,-0.9], "label": "\\underline{n}", "side": "l", "role": "result"} },
+      { "word": "הנורמל (1, 1, מינוס 1)", "act": "solve", "id": "ex", "tex": "c = -1:\\;\\; \\underline{n} = (1, 1, -1)", "role": "result" }
+    ]},
+    { "line": "המישור דרך (1, 2, 0)", "do": [
+      { "word": "x ועוד y פחות z", "act": "solve", "id": "ex", "tex": "x + y - z + D = 0" },
+      { "word": "D שווה מינוס 3", "act": "solve", "id": "ex", "tex": "1 + 2 - 0 + D = 0,\\;\\; D = -3" }
+    ]},
+    { "line": "המישור x ועוד y פחות z פחות 3", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[-0.6,-0.2,-3.8],[2.6,-0.2,-0.6],[2.6,3.2,2.8],[-0.6,3.2,-0.4],[0,-1.3,-0.3],[0,1.8,2.8]], "margin": 45, "az": -50, "el": 30} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[-0.6,-0.2,-3.8],[2.6,-0.2,-0.6],[2.6,3.2,2.8],[-0.6,3.2,-0.4]], "role": "muted"} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "l1", "through": [1,2,0], "dir": [1,0,1], "t": [-1.8,1.8], "label": "\\ell_1", "side": "l", "at": 0.95, "role": "data"} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "l2", "through": [0,0,1], "dir": [0,1,1], "t": [-1.3,1.8], "label": "\\ell_2", "side": "r", "at": 0.95, "role": "accent"} },
+      { "word": "המישור x", "act": "tex", "id": "pl", "tex": "x + y - z - 3 = 0", "role": "result" },
+      { "word": "והוא מכיל את l-1", "act": "text", "id": "pl2", "text": "מכיל את $\\ell_1$, מקביל ל-$\\ell_2$" },
+      { "word": "המרחק של (0, 0, 1)", "act": "step", "id": "sc", "step": "points", "args": {"pts": {"Q": [0,0,1]}, "labels": {"Q": "(0, 0, 1)"}, "pos": {"Q": "w"}} },
+      { "word": "המרחק של (0, 0, 1)", "act": "step", "id": "sc", "step": "seg", "args": {"key": "d", "from": [0,0,1], "to": [1.333,1.333,-0.333], "label": "d", "side": "r", "role": "result", "dashed": true} },
+      { "word": "ערך מוחלט 4", "act": "solve", "id": "ex", "tex": "d = \\dfrac{|0 + 0 - 1 - 3|}{\\sqrt3} = \\dfrac{4}{\\sqrt3}" },
+      { "word": "בערך 2.31", "act": "solve", "id": "ex", "tex": "d \\approx 2.31", "role": "result" }
+    ]},
+    { "line": "ונשארה הזווית בין מישורים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[3,-0.5,0],[-1,1.5,0],[-1.42,0.66,2.1],[2.58,-1.34,2.1],[4,1.5,0],[0,3.5,0],[-2,-0.5,0],[2,-2.5,0],[1.7,1.9,0.7],[1,0.5,1.6]], "margin": 40, "az": 145, "el": 12} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "fl", "pts": [[4,1.5,0],[0,3.5,0],[-2,-0.5,0],[2,-2.5,0]], "role": "muted"} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "sl", "pts": [[3,-0.5,0],[-1,1.5,0],[-1.42,0.66,2.1],[2.58,-1.34,2.1]], "role": "data"} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "cut", "through": [1,0.5,0], "dir": [-2,1,0], "t": [-1,1], "role": "text"} }
+    ]},
+    { "line": "זאת הזווית בין הנורמלים", "do": [
+      { "word": "זאת הזווית בין הנורמלים", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "n1", "from": [1,0.5,0], "to": [1.7,1.9,0.7], "label": "\\underline{n_1}", "side": "r", "at": 0.9, "role": "data"} },
+      { "word": "זאת הזווית בין הנורמלים", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "n2", "from": [1,0.5,0], "to": [1,0.5,1.6], "label": "\\underline{n_2}", "side": "r", "at": 0.9, "role": "muted", "delay": 0.4} },
+      { "word": "זאת הזווית בין הנורמלים", "act": "step", "id": "sc", "step": "angle", "args": {"key": "an", "at": [1,0.5,0], "a": [1,0.5,1.6], "b": [1.7,1.9,0.7], "label": "\\alpha", "r": 46, "role": "accent", "delay": 0.8} },
+      { "word": "מקבלים את המישורים", "act": "step", "id": "sc", "step": "seg", "args": {"key": "r1", "from": [1,0.5,0], "to": [0.45,-0.6,0], "role": "text"} },
+      { "word": "מקבלים את המישורים", "act": "step", "id": "sc", "step": "seg", "args": {"key": "r2", "from": [1,0.5,0], "to": [0.7,-0.1,1.5], "role": "text"} },
+      { "word": "אז הזווית ביניהם זהה", "act": "step", "id": "sc", "step": "angle", "args": {"key": "ap", "at": [1,0.5,0], "a": [0.45,-0.6,0], "b": [0.7,-0.1,1.5], "label": "\\alpha", "r": 52, "role": "accent"} },
+      { "word": "קוסינוס הזווית", "act": "tex", "id": "fa", "tex": "\\cos\\alpha = \\dfrac{[[|\\underline{n_1}\\cdot\\underline{n_2}|]]}{[[|\\underline{n_1}|\\,|\\underline{n_2}|]]}", "role": "data", "big": true },
+      { "word": "הערך המוחלט של המכפלה", "act": "part", "id": "fa", "n": 1 },
+      { "word": "חלקי מכפלת האורכים", "act": "part", "id": "fa", "n": 2 },
+      { "word": "הערך המוחלט נותן", "act": "text", "id": "acute", "text": "הערך המוחלט: הזווית החדה", "role": "accent" }
+    ]},
+    { "line": "דוגמה: המישור x ועוד 2y", "do": [
+      { "word": "והנורמל שלו (0, 0, 1)", "act": "solve", "id": "ex", "tex": "\\underline{n_1} = (1, 2, 1),\\;\\; \\underline{n_2} = (0, 0, 1)", "role": "data" },
+      { "word": "האורכים שורש 6", "act": "solve", "id": "ex", "tex": "\\underline{n_1}\\cdot\\underline{n_2} = 1,\\;\\; |\\underline{n_1}| = \\sqrt6,\\;\\; |\\underline{n_2}| = 1" },
+      { "word": "בערך 0.408", "act": "solve", "id": "ex", "tex": "\\cos\\alpha = \\tfrac{1}{\\sqrt6} \\approx 0.408" },
+      { "word": "65.9 מעלות", "act": "step", "id": "sc", "step": "angle", "args": {"key": "ap", "at": [1,0.5,0], "a": [0.45,-0.6,0], "b": [0.7,-0.1,1.5], "label": "65.9^\\circ", "r": 52, "role": "result"} },
+      { "word": "65.9 מעלות", "act": "solve", "id": "ex", "tex": "\\alpha \\approx 65.9^\\circ", "role": "result" }
+    ]},
+    { "line": "ואם מבקשים זווית בין פאות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[3,-0.5,0],[-1,1.5,0],[-1.42,0.66,2.1],[2.58,-1.34,2.1],[4,1.5,0],[0,3.5,0],[-2,-0.5,0],[2,-2.5,0],[1.7,1.9,0.7],[1,0.5,1.6]], "margin": 40, "az": 145, "el": 12} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "fl", "pts": [[4,1.5,0],[0,3.5,0],[-2,-0.5,0],[2,-2.5,0]], "role": "muted"} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "sl", "pts": [[3,-0.5,0],[-1,1.5,0],[-1.42,0.66,2.1],[2.58,-1.34,2.1]], "role": "data"} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "cut", "through": [1,0.5,0], "dir": [-2,1,0], "t": [-1,1], "role": "text"} },
+      { "act": "step", "id": "sc", "step": "seg", "args": {"key": "r1", "from": [1,0.5,0], "to": [0.45,-0.6,0], "role": "text"} },
+      { "act": "step", "id": "sc", "step": "seg", "args": {"key": "r2", "from": [1,0.5,0], "to": [0.7,-0.1,1.5], "role": "text"} },
+      { "act": "step", "id": "sc", "step": "angle", "args": {"key": "ap", "at": [1,0.5,0], "a": [0.45,-0.6,0], "b": [0.7,-0.1,1.5], "label": "65.9^\\circ", "r": 52, "role": "result"} },
+      { "word": "והיא קהה", "act": "step", "id": "sc", "step": "seg", "args": {"key": "r3", "from": [1,0.5,0], "to": [1.5,1.5,0], "role": "text"} },
+      { "word": "והיא קהה", "act": "step", "id": "sc", "step": "angle", "args": {"key": "ob", "at": [1,0.5,0], "a": [0.7,-0.1,1.5], "b": [1.5,1.5,0], "label": "114.1^\\circ", "r": 40, "role": "error", "delay": 0.4} }
+    ]},
+    { "line": "הנוסחה נותנת תמיד את הזווית החדה", "do": [
+      { "word": "הנוסחה נותנת תמיד", "act": "text", "id": "o1", "text": "הנוסחה: תמיד הזווית החדה" },
+      { "word": "ומשלימים ל-180", "act": "tex", "id": "o2", "tex": "180^\\circ - 65.9^\\circ = 114.1^\\circ", "role": "error" },
+      { "word": "ומשלימים ל-180", "act": "text", "id": "o3", "text": "רק כשהציור מראה זווית פנימית קהה", "role": "muted" },
+      { "word": "וזו החדה", "act": "text", "id": "o4", "text": "זווית בין מישורים: החדה", "role": "result" }
+    ]}
+  ]
+}

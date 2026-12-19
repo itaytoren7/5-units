@@ -1,0 +1,118 @@
+{
+  "id": "7a-1",
+  "subchapter": "7א",
+  "title": "הטבלה, מפגש והשגה",
+  "sections": ["פתיחה", "הטבלה: דרך שווה מהירות כפול זמן", "מפגש והשגה"],
+  "beats": [
+    { "line": "שאלות מילוליות. אני תמיד", "do": [
+      { "act": "title", "text": "שאלות תנועה", "sub": "תת-פרק 7א" }
+    ]},
+    { "line": "וזה מה שהופך אותן לנוחות", "do": [
+      { "word": "לרוב משוואה ריבועית אחת", "act": "text", "id": "math", "text": "המתמטיקה: לרוב משוואה ריבועית אחת", "role": "muted" },
+      { "word": "כל האתגר", "act": "text", "id": "hard", "text": "האתגר: לתרגם את הסיפור למשוואה", "role": "accent" }
+    ]},
+    { "line": "בשאלון 571 אין יותר שאלה נפרדת", "do": [
+      { "word": "כסעיף קצר בתוך שאלה 1", "act": "text", "id": "where", "text": "בבגרות: סעיף קצר בשאלה 1, עונים על 2 מתוך 4", "role": "muted" },
+      { "word": "10 נקודות", "act": "text", "id": "pts", "text": "לרוב 10 נקודות, קצר וממוקד", "role": "muted" }
+    ]},
+
+    { "line": "הכול מתחיל מקשר אחד", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "svt", "tex": "[[s]] [[= v]] [[\\cdot t]]", "role": "data", "big": true },
+      { "word": "דרך שווה", "act": "part", "id": "svt", "n": 1 },
+      { "word": "מהירות כפול", "act": "part", "id": "svt", "n": 2 },
+      { "word": "כפול זמן", "act": "part", "id": "svt", "n": 3 },
+      { "word": "כפול זמן", "act": "text", "id": "legend", "text": "$s$ דרך, $v$ מהירות, $t$ זמן", "role": "muted" },
+      { "word": "זמן שווה דרך חלקי מהירות", "act": "tex", "id": "other", "tex": "[[t = \\dfrac{s}{v}]] \\qquad [[v = \\dfrac{s}{t}]]", "role": "data" },
+      { "word": "זמן שווה דרך חלקי מהירות", "act": "part", "id": "other", "n": 1 },
+      { "word": "ומהירות שווה דרך חלקי זמן", "act": "part", "id": "other", "n": 2 },
+      { "word": "כל שאלת תנועה היא טבלה", "act": "scene", "id": "tb", "scene": "rateTable", "props": { "cols": ["מהירות", "זמן", "דרך"], "rows": ["גוף א", "גוף ב"] } },
+      { "word": "שורה לכל גוף", "act": "step", "id": "tb", "step": "row", "args": { "r": 0, "role": "accent" } },
+      { "word": "ושלוש עמודות", "act": "step", "id": "tb", "step": "plain" }
+    ]},
+    { "line": "שתי עמודות ממלאים מהנתונים", "do": [
+      { "word": "שתי עמודות", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 0, "tex": "v_1", "role": "data" } },
+      { "word": "שתי עמודות", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 1, "tex": "t_1", "role": "data" } },
+      { "word": "ומהמשתנה", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 0, "tex": "v_2", "role": "data" } },
+      { "word": "ומהמשתנה", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 1, "tex": "t_2", "role": "data" } },
+      { "word": "והעמודה השלישית", "act": "step", "id": "tb", "step": "col", "args": { "c": 2, "role": "accent" } },
+      { "word": "מתקבלת מהקשר", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 2, "tex": "v_1 t_1", "role": "accent" } },
+      { "word": "מתקבלת מהקשר", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 2, "tex": "v_2 t_2", "role": "accent" } },
+      { "word": "ואז המשוואה באה", "act": "step", "id": "tb", "step": "note", "args": { "text": "המשוואה: מהנתון שעוד לא נוצל", "role": "result" } },
+      { "word": "הגיעו יחד", "act": "text", "id": "eg", "text": "״הגיעו יחד״, ״הקדים בשעה״, ״אותה דרך״", "role": "muted" },
+      { "word": "בוא נתחיל", "act": "clear" },
+      { "word": "בוא נתחיל", "act": "scene", "id": "hb", "scene": "hourBar" },
+      { "word": "מכונית נסעה 45 דקות", "act": "text", "id": "q", "text": "מכונית: 45 דקות במהירות 80 קמ״ש", "role": "data" },
+      { "word": "כמה עברה?", "act": "text", "id": "ask", "text": "כמה עברה?" }
+    ]},
+    { "line": "80 כפול 45? לא", "do": [
+      { "word": "80 כפול 45", "act": "mistake", "id": "m", "tex": "80 \\cdot 45" },
+      { "word": "היחידות", "act": "cross", "id": "m" }
+    ]},
+    { "line": "בדיוק הנקודה. מהירות בקילומטר", "do": [
+      { "word": "דורשת זמן בשעות", "act": "text", "id": "hrs", "text": "קמ״ש: הזמן חייב להיות בשעות", "role": "accent" },
+      { "word": "45 דקות הן 0.75 שעה", "act": "step", "id": "hb", "step": "fill", "args": { "minutes": 45, "tex": "\\tfrac{45}{60} = 0.75", "role": "data" } },
+      { "word": "80 כפול 0.75", "act": "fix", "id": "m", "tex": "80 \\cdot 0.75 = 60" },
+      { "word": "20 דקות הן שליש", "act": "step", "id": "hb", "step": "fill", "args": { "minutes": 20, "tex": "\\tfrac{20}{60} = \\tfrac13", "role": "accent" } },
+      { "word": "15 דקות הן רבע", "act": "step", "id": "hb", "step": "fill", "args": { "minutes": 15, "tex": "\\tfrac{15}{60} = \\tfrac14", "role": "accent" } },
+      { "word": "תמיד להמיר", "act": "text", "id": "conv", "text": "ממירים לפני שכותבים משוואה", "role": "result" }
+    ]},
+    { "line": "ואת מה מסמנים ב-x?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "את מה מסמנים ב-$x$?", "role": "muted" }
+    ]},
+    { "line": "לרוב את מה ששואלים", "do": [
+      { "word": "לרוב את מה ששואלים", "act": "text", "id": "rule", "text": "$x$ = מה ששואלים", "role": "accent" },
+      { "word": "מה מהירות המכונית", "act": "text", "id": "eg", "text": "״מה מהירות המכונית?״ ← $x$ היא המהירות" },
+      { "word": "180 חלקי x", "act": "tex", "id": "t", "tex": "t = \\dfrac{180}{x}", "role": "data", "big": true },
+      { "word": "זו בדיוק המשוואה", "act": "text", "id": "ok", "text": "$x$ במכנה: זו בדיוק המשוואה שרוצים לראות", "role": "result" }
+    ]},
+
+    { "line": "שני תרחישים חוזרים", "do": [
+      { "act": "clear" },
+      { "word": "תנועה זה לקראת זה", "act": "text", "id": "h", "text": "מפגש: זה לקראת זה", "role": "muted" },
+      { "word": "שתי ערים במרחק 300", "act": "scene", "id": "road", "scene": "roadTrip", "props": { "length": 300, "tick": 50, "ends": ["עיר א", "עיר ב"] } },
+      { "word": "במהירות 70", "act": "step", "id": "road", "step": "car", "args": { "id": "a", "at": 0, "speed": 70, "dir": 1, "label": "v_1 = 70", "role": "data" } },
+      { "word": "במהירות 80", "act": "step", "id": "road", "step": "car", "args": { "id": "b", "at": 300, "speed": 80, "dir": -1, "label": "v_2 = 80", "role": "accent" } }
+    ]},
+    { "line": "עד המפגש הן ביחד עברו", "do": [
+      { "word": "ביחד עברו", "act": "text", "id": "idea", "text": "ביחד עברו את כל 300 הקילומטרים" }
+    ]},
+    { "line": "נכון, זה הרעיון המרכזי", "do": [
+      { "word": "סכום הדרכים", "act": "tex", "id": "sum", "tex": "s_1 + s_2 = 300", "role": "data", "big": true },
+      { "word": "הזמנים שווים", "act": "text", "id": "same", "text": "יצאו יחד: אותו $t$", "role": "muted" },
+      { "word": "70t ועוד 80t", "act": "solve", "id": "s", "tex": "70t + 80t = 300" },
+      { "word": "70t ועוד 80t", "act": "step", "id": "road", "step": "drive", "args": { "hours": 2, "dur": 3.5, "clock": "2 שעות" } },
+      { "word": "150t שווה 300", "act": "solve", "id": "s", "tex": "150t = 300" },
+      { "word": "ו-t שווה 2", "act": "solve", "id": "s", "tex": "t = 2", "role": "result" },
+      { "word": "70 כפול 2", "act": "step", "id": "road", "step": "dist", "args": { "id": "a", "tex": "70 \\cdot 2 = 140" } },
+      { "word": "70 כפול 2", "act": "step", "id": "road", "step": "dist", "args": { "id": "b", "tex": "80 \\cdot 2 = 160" } },
+      { "word": "140 קילומטר", "act": "step", "id": "road", "step": "mark", "args": { "at": 140, "tex": "140", "role": "result" } },
+      { "word": "140 קילומטר", "act": "solve", "id": "s", "tex": "70 \\cdot 2 = 140", "role": "result" }
+    ]},
+    { "line": "וההשגה?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "השגה: באותו כיוון", "role": "muted" }
+    ]},
+    { "line": "תרחיש שני: תנועה באותו כיוון", "do": [
+      { "word": "רוכב אופניים", "act": "scene", "id": "road", "scene": "roadTrip", "props": { "length": 60, "tick": 10 } },
+      { "word": "במהירות 15", "act": "step", "id": "road", "step": "car", "args": { "id": "c", "at": 0, "speed": 15, "dir": 1, "label": "v_1 = 15", "role": "data" } },
+      { "word": "שעתיים אחריו", "act": "step", "id": "road", "step": "drive", "args": { "hours": 2, "only": ["c"], "dur": 2.5, "clock": "2 שעות" } },
+      { "word": "מאותו מקום", "act": "step", "id": "road", "step": "dist", "args": { "id": "c", "tex": "2 \\cdot 15 = 30" } },
+      { "word": "במהירות 45", "act": "step", "id": "road", "step": "car", "args": { "id": "m", "at": 0, "speed": 45, "dir": 1, "label": "v_2 = 45", "role": "accent" } }
+    ]},
+    { "line": "פה הדרכים שוות", "do": [
+      { "word": "הדרכים שוות", "act": "tex", "id": "eq", "tex": "s_1 = s_2", "role": "data", "big": true }
+    ]},
+    { "line": "נכון. אבל הזמנים שונים", "do": [
+      { "word": "המשוואה: 45t", "act": "solve", "id": "s", "tex": "45t = 15(t + 2)" },
+      { "word": "פותחים", "act": "solve", "id": "s", "tex": "45t = 15t + 30" },
+      { "word": "t שווה 1", "act": "solve", "id": "s", "tex": "t = 1", "role": "result" },
+      { "word": "האופנוע משיג אחרי שעה", "act": "step", "id": "road", "step": "drive", "args": { "hours": 1, "dur": 2.5, "clock": "עוד שעה" } },
+      { "word": "במרחק 45", "act": "step", "id": "road", "step": "dist", "args": { "id": "m", "tex": "45 \\cdot 1 = 45" } },
+      { "word": "במרחק 45", "act": "step", "id": "road", "step": "mark", "args": { "at": 45, "tex": "45", "role": "result" } },
+      { "word": "בדיקה בראש", "act": "step", "id": "road", "step": "dist", "args": { "id": "c", "tex": "30 + 15 = 45" } },
+      { "word": "סוגר 30 קילומטר", "act": "text", "id": "chk", "text": "פער של 30, ונסגרים 30 בכל שעה", "role": "accent" }
+    ]}
+  ]
+}

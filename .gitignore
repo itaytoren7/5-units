@@ -7,3 +7,8 @@ design-shots
 .env
 *.wav
 .parts/
+
+# video build: cached TTS lines
+tools/video/.cache/
+# video previews (boards timed by estimate, no voices)
+public/videos/preview/

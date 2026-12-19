@@ -1,0 +1,49 @@
+/* Widgets for the complex-numbers and calculus boards (5א–6ב). App tokens only. */
+
+/* ---- Sign table ---- */
+.cc-signs { display: grid; align-items: center; justify-content: center; row-gap: 0.15em; column-gap: 0.1em; font-size: 0.95em; max-width: 100%; margin-inline: auto; }
+.cc-signs > span { text-align: center; padding: 0.15em 0.35em; white-space: nowrap; }
+.cc-st-label { color: var(--muted); padding-inline-end: 0.6em !important; border-right: 1.5px solid var(--border-strong); }
+.cc-st-point { font-weight: 700; border-inline: 1px dashed var(--border-strong); }
+.cc-st-point[data-kind='gap'] { color: var(--red); }
+.cc-st-gap { min-width: 1.6em; }
+.cc-st-sign, .cc-st-arrow { font-weight: 800; transition: opacity 300ms ease, transform 380ms var(--pod-out); }
+.cc-st-sign[data-sign='plus'], .cc-st-arrow[data-sign='plus'] { color: var(--green); }
+.cc-st-sign[data-sign='minus'], .cc-st-arrow[data-sign='minus'] { color: var(--red); }
+.cc-st-arrow { font-size: 1.2em; }
+.cc-st-sign[data-show='false'], .cc-st-arrow[data-show='false'], .cc-st-mark[data-show='false'] { opacity: 0; transform: translateY(5px); }
+.cc-st-mark { font-size: 0.78em; font-weight: 700; color: var(--primary); transition: opacity 300ms ease, transform 380ms var(--pod-out); }
+.cc-signs[data-compact='true'] { font-size: 0.82em; }
+@container (max-width: 420px) { .cc-signs { font-size: 0.82em; } .cc-signs > span { padding: 0.12em 0.2em; } }
+
+/* ---- Recipe strip ---- */
+.cc-recipe { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; }
+.cc-recipe-item > span {
+  display: inline-flex; align-items: center; gap: 0.3em; padding: 0.15em 0.6em; border-radius: 999px; font-size: 0.78em; font-weight: 600;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); transition: background 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+.cc-recipe-item > span b { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 999px; background: var(--surface); font-size: 0.9em; }
+.cc-recipe-item > span[data-state='current'] { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+.cc-recipe-item > span[data-state='current'] b { background: var(--primary); color: var(--on-primary); }
+.cc-recipe-item > span[data-state='done'] { color: var(--text); }
+.cc-recipe-item > span[data-state='plain'] { color: var(--text); font-size: 0.9em; }
+
+/* ---- Power drop ---- */
+.cc-power { position: relative; display: inline-block; width: 3.1em; height: 1.4em; font-size: 2.4em; font-family: KaTeX_Main, 'Times New Roman', serif; line-height: 1.4; }
+.cc-power-coef { position: absolute; color: var(--orange); font-weight: 700; line-height: 1.4; }
+.cc-power-base { position: absolute; left: 1.2em; top: 0; font-style: italic; font-family: KaTeX_Math, 'Times New Roman', serif; }
+.cc-power-exp { position: absolute; left: 3.1em; top: -0.5em; font-size: 0.6em; color: var(--primary); transition: color 300ms ease; }
+.cc-power-exp[data-changed='true'] { color: var(--green); }
+
+/* ---- Onion (chain rule) ---- */
+.cc-onion { display: flex; justify-content: center; }
+.cc-onion-outer, .cc-onion-inner { display: flex; flex-direction: column; align-items: center; gap: 0.2em; border-radius: 16px; padding: 0.45em 0.9em 0.6em; transition: background 300ms ease, border-color 300ms ease, opacity 300ms ease; }
+.cc-onion-outer { border: 2px solid var(--orange); background: var(--orange-soft); }
+.cc-onion-inner { border: 2px solid var(--primary); background: var(--primary-soft); margin-top: 0.2em; }
+.cc-onion-name { font-size: 0.72em; font-weight: 700; color: var(--muted); }
+.cc-onion[data-focus='inner'] .cc-onion-outer { background: transparent; border-color: var(--border-strong); }
+.cc-onion[data-focus='outer'] .cc-onion-inner { background: transparent; border-color: var(--border-strong); }
+
+/* ---- Wording mistakes inside cards (no strike-through: Hebrew stays readable) ---- */
+.cc-wrong { color: var(--red); font-weight: 700; }
+.cc-right { color: var(--green); font-weight: 600; font-size: 0.92em; }

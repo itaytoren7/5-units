@@ -1,0 +1,116 @@
+{
+  "id": "9d-1",
+  "subchapter": "9ד",
+  "title": "מרחק נקודה ממישור ומרחק נקודה מישר",
+  "sections": ["פתיחה", "מרחק נקודה ממישור", "מרחק נקודה מישר"],
+  "beats": [
+    { "line": "תת-פרק אחרון בווקטורים", "do": [
+      { "act": "title", "text": "מרחקים וזווית בין מישורים", "sub": "תת-פרק 9ד" }
+    ]},
+    { "line": "מרחקים וזווית בין מישורים. חשוב לדעת", "do": [
+      { "word": "חזרו לחומר", "act": "text", "id": "back", "text": "חזר לבחינת 2027: יכול להופיע בשאלה 2", "role": "accent" },
+      { "word": "מרחק נקודה ממישור", "act": "text", "id": "k1", "text": "1. מרחק נקודה ממישור" },
+      { "word": "מרחק נקודה מישר", "act": "text", "id": "k2", "text": "2. מרחק נקודה מישר" },
+      { "word": "שולטים בכולם", "act": "text", "id": "k3", "text": "כל שאר המרחקים מתגלגלים לשניים האלה", "role": "result" }
+    ]},
+    { "line": "נתחיל מנקודה ומישור", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[1.6,-1.3,3],[5.6,-1.3,-1],[0.4,1.3,-1],[-3.6,1.3,3],[3,4,3]], "margin": 40, "az": -5, "el": 25} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[1.6,-1.3,3],[5.6,-1.3,-1],[0.4,1.3,-1],[-3.6,1.3,3]], "role": "data"} },
+      { "act": "step", "id": "sc", "step": "points", "args": {"pts": {"P": [3,4,3]}, "pos": {"P": "e"}} }
+    ]},
+    { "line": "יש נוסחה. למישור Ax", "do": [
+      { "word": "יש נוסחה", "act": "step", "id": "sc", "step": "seg", "args": {"key": "d", "from": [3,4,3], "to": [1,0,1], "label": "d", "side": "r", "role": "result", "dashed": true} },
+      { "word": "יש נוסחה", "act": "step", "id": "sc", "step": "right", "args": {"at": [1,0,1], "a": [3,4,3], "b": [2,0,0], "delay": 0.6} },
+      { "word": "המרחק הוא", "act": "tex", "id": "fd", "tex": "d = \\dfrac{[[|Ax_0 + By_0 + Cz_0 + D|]]}{[[\\sqrt{A^2 + B^2 + C^2}]]}", "role": "data", "big": true },
+      { "word": "מציבים את הנקודה", "act": "part", "id": "fd", "n": 1 },
+      { "word": "וחלקי אורך הנורמל", "act": "part", "id": "fd", "n": 2 }
+    ]},
+    { "line": "דוגמה: הנקודה (3, 4, 3)", "do": [
+      { "word": "הנקודה (3, 4, 3)", "act": "step", "id": "sc", "step": "points", "args": {"names": ["P"], "labels": {"P": "P(3, 4, 3)"}, "pos": {"P": "e"}} },
+      { "word": "הנקודה (3, 4, 3)", "act": "solve", "id": "ex", "tex": "x + 2y + z - 2 = 0", "role": "data" },
+      { "word": "זה 12", "act": "solve", "id": "ex", "tex": "|3 + 8 + 3 - 2| = 12" },
+      { "word": "הוא שורש 6", "act": "solve", "id": "ex", "tex": "|\\underline{n}| = |(1, 2, 1)| = \\sqrt6" },
+      { "word": "המרחק: 12 חלקי", "act": "solve", "id": "ex", "tex": "d = \\dfrac{12}{\\sqrt6} = 2\\sqrt6 \\approx 4.9", "role": "result" }
+    ]},
+    { "line": "ואם לא זוכרים את הנוסחה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[1.6,-1.3,3],[5.6,-1.3,-1],[0.4,1.3,-1],[-3.6,1.3,3],[3,4,3]], "margin": 40, "az": -5, "el": 25} },
+      { "act": "step", "id": "sc", "step": "plane", "args": {"key": "pl", "pts": [[1.6,-1.3,3],[5.6,-1.3,-1],[0.4,1.3,-1],[-3.6,1.3,3]], "role": "data"} },
+      { "act": "step", "id": "sc", "step": "points", "args": {"pts": {"P": [3,4,3]}, "pos": {"P": "e"}} },
+      { "act": "step", "id": "sc", "step": "points", "args": {"names": ["P"], "labels": {"P": "P(3, 4, 3)"}, "pos": {"P": "e"}} }
+    ]},
+    { "line": "מורידים אנך. מעבירים", "do": [
+      { "word": "ישר בכיוון הנורמל", "act": "step", "id": "sc", "step": "line", "args": {"key": "nl", "through": [3,4,3], "dir": [1,2,1], "t": [-2.5,0.5], "role": "accent", "dashed": true} },
+      { "word": "ישר בכיוון הנורמל", "act": "step", "id": "sc", "step": "arrow", "args": {"key": "n", "from": [3,4,3], "to": [3.6,5.2,3.6], "label": "\\underline{n}", "side": "l", "role": "accent", "delay": 0.4} },
+      { "word": "ועוד t כפול (1, 2, 1)", "act": "solve", "id": "lw", "tex": "(3 + t,\\;\\; 4 + 2t,\\;\\; 3 + t)" },
+      { "word": "מוצאים את החיתוך", "act": "step", "id": "sc", "step": "dot", "args": {"key": "q", "at": [3,4,3], "role": "result"} },
+      { "word": "מוצאים את החיתוך", "act": "solve", "id": "lw", "tex": "(3 + t) + 2(4 + 2t) + (3 + t) - 2 = 0" },
+      { "word": "כלומר 6t", "act": "solve", "id": "lw", "tex": "6t + 12 = 0,\\;\\; t = -2" },
+      { "word": "עקב האנך", "act": "step", "id": "sc", "step": "dot", "args": {"key": "q", "at": [1,0,1], "label": "(1, 0, 1)", "pos": "w", "role": "result"} },
+      { "word": "עקב האנך", "act": "solve", "id": "lw", "tex": "F = (1, 0, 1)", "role": "result" },
+      { "word": "והמרחק הוא אורך", "act": "step", "id": "sc", "step": "seg", "args": {"key": "d", "from": [3,4,3], "to": [1,0,1], "role": "result"} },
+      { "word": "שורש 24", "act": "solve", "id": "lw", "tex": "|\\underline{PF}| = |(-2, -4, -2)| = \\sqrt{24} = 2\\sqrt6", "role": "result" }
+    ]},
+    { "line": "הדרך הארוכה טובה", "do": [
+      { "word": "הדרך הארוכה", "act": "text", "id": "when", "text": "עקב האנך או היטל: הדרך הארוכה. רק מספר: הנוסחה", "role": "accent" }
+    ]},
+    { "line": "ומנקודה לישר? יש נוסחה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[0.7,-0.6,1.4],[3,4,6],[4,1,4],[5,3,6],[3,-1,2]], "margin": 50, "az": -110, "el": 40} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "l", "through": [1,0,2], "dir": [1,2,2], "t": [-0.3,2], "label": "\\ell", "side": "l", "at": 0.95, "role": "data"} },
+      { "act": "step", "id": "sc", "step": "points", "args": {"pts": {"P": [4,1,4]}, "pos": {"P": "e"}} }
+    ]},
+    { "line": "בבגרות עובדים עם שיטה", "do": [
+      { "word": "לוקחים נקודה כללית Q", "act": "text", "id": "m1", "text": "נקודה כללית $Q(t)$ על הישר" },
+      { "word": "לוקחים נקודה כללית Q", "act": "step", "id": "sc", "step": "dot", "args": {"key": "q", "at": [2.9,3.8,5.8], "label": "Q", "pos": "w", "role": "accent"} },
+      { "word": "הווקטור PQ", "act": "step", "id": "sc", "step": "seg", "args": {"key": "pq", "from": [4,1,4], "to": [2.9,3.8,5.8], "role": "muted", "dashed": true} },
+      { "word": "הווקטור PQ", "act": "step", "id": "sc", "step": "dot", "args": {"key": "q", "at": [0.6,-0.8,1.2], "label": "Q", "pos": "w", "role": "accent", "delay": 0.2} },
+      { "word": "הווקטור PQ", "act": "step", "id": "sc", "step": "seg", "args": {"key": "pq", "from": [4,1,4], "to": [0.6,-0.8,1.2], "role": "muted", "dashed": true} },
+      { "word": "המרחק הקצר ביותר הוא האנך", "act": "step", "id": "sc", "step": "dot", "args": {"key": "q", "at": [2,2,4], "label": "Q", "pos": "w", "role": "result"} },
+      { "word": "המרחק הקצר ביותר הוא האנך", "act": "step", "id": "sc", "step": "seg", "args": {"key": "pq", "from": [4,1,4], "to": [2,2,4], "role": "result"} },
+      { "word": "המרחק הקצר ביותר הוא האנך", "act": "step", "id": "sc", "step": "right", "args": {"at": [2,2,4], "a": [4,1,4], "b": [2.6,3.2,5.2], "delay": 0.6} },
+      { "word": "אז PQ כפול וקטור הכיוון", "act": "tex", "id": "m2", "tex": "\\underline{PQ}\\cdot\\underline{u} = 0", "role": "accent" },
+      { "word": "ומחשבים את אורך PQ", "act": "text", "id": "m3", "text": "ואז $d = |\\underline{PQ}|$", "role": "result" }
+    ]},
+    { "line": "דוגמה: P היא (4, 1, 4)", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[0.7,-0.6,1.4],[3,4,6],[4,1,4],[5,3,6],[3,-1,2]], "margin": 50, "az": -110, "el": 40} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "l", "through": [1,0,2], "dir": [1,2,2], "t": [-0.3,2], "label": "\\ell", "side": "l", "at": 0.95, "role": "data"} },
+      { "act": "step", "id": "sc", "step": "points", "args": {"pts": {"P": [4,1,4]}, "pos": {"P": "e"}} },
+      { "act": "step", "id": "sc", "step": "points", "args": {"names": ["P"], "labels": {"P": "P(4, 1, 4)"}, "pos": {"P": "e"}} },
+      { "act": "tex", "id": "g", "tex": "\\ell:\\;\\; (1, 0, 2) + t\\,(1, 2, 2)", "role": "data" },
+      { "word": "Q היא (1 ועוד t", "act": "step", "id": "sc", "step": "dot", "args": {"key": "q", "at": [2.8,3.6,5.6], "label": "Q", "pos": "w", "role": "accent"} },
+      { "word": "Q היא (1 ועוד t", "act": "solve", "id": "ex", "tex": "Q = (1 + t,\\;\\; 2t,\\;\\; 2 + 2t)" },
+      { "word": "PQ שווה Q פחות P", "act": "step", "id": "sc", "step": "seg", "args": {"key": "pq", "from": [4,1,4], "to": [2.8,3.6,5.6], "role": "muted", "dashed": true} },
+      { "word": "PQ שווה Q פחות P", "act": "solve", "id": "ex", "tex": "\\underline{PQ} = (t - 3,\\;\\; 2t - 1,\\;\\; 2t - 2)" }
+    ]},
+    { "line": "מכפלה סקלרית עם (1, 2, 2)", "do": [
+      { "word": "ועוד 4t פחות 4", "act": "solve", "id": "ex", "tex": "(t - 3) + 2(2t - 1) + 2(2t - 2) = 0" },
+      { "word": "זה 9t פחות 9", "act": "solve", "id": "ex", "tex": "9t - 9 = 0,\\;\\; t = 1", "role": "result" },
+      { "word": "t שווה 1", "act": "step", "id": "sc", "step": "dot", "args": {"key": "q", "at": [2,2,4], "label": "Q", "pos": "w", "role": "result"} },
+      { "word": "t שווה 1", "act": "step", "id": "sc", "step": "seg", "args": {"key": "pq", "from": [4,1,4], "to": [2,2,4], "role": "result"} },
+      { "word": "t שווה 1", "act": "step", "id": "sc", "step": "right", "args": {"at": [2,2,4], "a": [4,1,4], "b": [2.6,3.2,5.2], "delay": 0.6} }
+    ]},
+    { "line": "Q היא (2, 2, 4)", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "sc", "scene": "vecSpace", "props": {"fit": [[0.7,-0.6,1.4],[3,4,6],[4,1,4],[5,3,6],[3,-1,2]], "margin": 50, "az": -110, "el": 40} },
+      { "act": "step", "id": "sc", "step": "line", "args": {"key": "l", "through": [1,0,2], "dir": [1,2,2], "t": [-0.3,2], "label": "\\ell", "side": "l", "at": 0.95, "role": "data"} },
+      { "act": "step", "id": "sc", "step": "points", "args": {"pts": {"P": [4,1,4]}, "pos": {"P": "e"}} },
+      { "act": "step", "id": "sc", "step": "dot", "args": {"key": "q", "at": [2,2,4], "label": "Q(2, 2, 4)", "pos": "w", "role": "result"} },
+      { "act": "step", "id": "sc", "step": "seg", "args": {"key": "pq", "from": [4,1,4], "to": [2,2,4], "label": "\\sqrt5", "side": "l", "role": "result"} },
+      { "act": "step", "id": "sc", "step": "right", "args": {"at": [2,2,4], "a": [4,1,4], "b": [2.6,3.2,5.2]} },
+      { "word": "Q היא (2, 2, 4)", "act": "solve", "id": "ex", "tex": "Q = (2, 2, 4)" },
+      { "word": "ו-PQ הוא", "act": "solve", "id": "ex", "tex": "\\underline{PQ} = (-2, 1, 0)" },
+      { "word": "שורש 5, בערך 2.24", "act": "solve", "id": "ex", "tex": "d = |\\underline{PQ}| = \\sqrt5 \\approx 2.24", "role": "result" }
+    ]},
+    { "line": "ושני ישרים מקבילים", "do": [
+      { "word": "ושני ישרים מקבילים", "act": "step", "id": "sc", "step": "line", "args": {"key": "m", "through": [4,1,4], "dir": [1,2,2], "t": [-1,1], "label": "\\ell\\,'", "side": "r", "at": 0.95, "role": "accent"} }
+    ]},
+    { "line": "אותו תרגיל בדיוק", "do": [
+      { "word": "המרחק בין ישרים מקבילים קבוע", "act": "text", "id": "par", "text": "ישרים מקבילים: המרחק קבוע לאורכם", "role": "accent" },
+      { "word": "ומחשבים את המרחק שלה", "act": "step", "id": "sc", "step": "seg", "args": {"key": "pq2", "from": [4.8,2.6,5.6], "to": [2.8,3.6,5.6], "role": "result", "dashed": true} },
+      { "word": "ומחשבים את המרחק שלה", "act": "text", "id": "par2", "text": "נקודה מאחד, מרחק מהשני", "role": "result" }
+    ]}
+  ]
+}

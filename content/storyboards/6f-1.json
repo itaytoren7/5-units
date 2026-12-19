@@ -1,0 +1,113 @@
+{
+  "id": "6f-1",
+  "subchapter": "6ו",
+  "title": "פונקציה קדומה: הדרך אחורה",
+  "sections": ["פתיחה", "פונקציה קדומה", "פונקציה פנימית לינארית", "מציאת פונקציה מתוך הנגזרת"],
+  "beats": [
+    { "line": "תת-הפרק האחרון. אינטגרלים", "do": [
+      { "act": "title", "text": "אינטגרלים – פונקציה קדומה, שטחים ונפחי סיבוב", "sub": "תת-פרק 6ו" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.6, 6.4], "y": [-0.6, 3.6] } }
+    ]},
+    { "line": "וזה מסיים מעגל", "do": [
+      { "word": "התחלנו מפונקציה", "act": "text", "id": "a", "text": "עד עכשיו: $f \\;\\to\\; f'$", "role": "muted" },
+      { "word": "הולכים אחורה", "act": "text", "id": "b", "text": "עכשיו אחורה: $f' \\;\\to\\; f$", "role": "accent" },
+      { "word": "שטחים של צורות מעוקלות", "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "1.6 + 0.8sin(1.2x) + 0.04x^2" } },
+      { "word": "שטחים של צורות מעוקלות", "act": "step", "id": "g", "step": "area", "args": { "on": "f", "from": 0.8, "to": 5.6, "role": "data", "delay": 0.5 } },
+      { "word": "שטחים של צורות מעוקלות", "act": "text", "id": "c", "text": "ושטחים של צורות מעוקלות", "role": "data" }
+    ]},
+
+    { "line": "מה זו פונקציה קדומה?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "פונקציה קדומה" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-2.6, 2.6], "y": [-2.6, 4.8] } }
+    ]},
+    { "line": "F היא פונקציה קדומה של f", "do": [
+      { "act": "tex", "id": "def", "tex": "F'(x) = f(x)", "role": "data", "big": true },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "c0", "f": "x^2/2", "role": "data", "label": "\\tfrac{x^2}{2}", "at": [-2.2, 3.4] } },
+      { "act": "text", "id": "ex", "text": "למשל $f(x) = x$, $F(x) = \\tfrac{x^2}{2}$", "role": "muted" },
+      { "word": "אינסוף כאלה", "act": "step", "id": "g", "step": "curve", "args": { "id": "c1", "f": "x^2/2 + 1", "role": "muted" } },
+      { "word": "אינסוף כאלה", "act": "step", "id": "g", "step": "curve", "args": { "id": "c2", "f": "x^2/2 + 2", "role": "muted", "delay": 0.3 } },
+      { "word": "אינסוף כאלה", "act": "step", "id": "g", "step": "curve", "args": { "id": "c3", "f": "x^2/2 - 1", "role": "muted", "delay": 0.6 } },
+      { "word": "אינסוף כאלה", "act": "step", "id": "g", "step": "curve", "args": { "id": "c4", "f": "x^2/2 - 2", "role": "muted", "delay": 0.9 } },
+      { "word": "כל קבוע C", "act": "text", "id": "c", "text": "$F(x) + C$: אינסוף פונקציות קדומות", "role": "data" },
+      { "word": "הנגזרת של קבוע היא אפס", "act": "step", "id": "g", "step": "tangent", "args": { "on": "c4", "x": 1, "len": 110 } },
+      { "word": "הנגזרת של קבוע היא אפס", "act": "step", "id": "g", "step": "tangent", "args": { "on": "c3", "x": 1, "len": 110, "delay": 0.2 } },
+      { "word": "הנגזרת של קבוע היא אפס", "act": "step", "id": "g", "step": "tangent", "args": { "on": "c0", "x": 1, "len": 110, "delay": 0.4 } },
+      { "word": "הנגזרת של קבוע היא אפס", "act": "step", "id": "g", "step": "tangent", "args": { "on": "c1", "x": 1, "len": 110, "delay": 0.6 } },
+      { "word": "הנגזרת של קבוע היא אפס", "act": "step", "id": "g", "step": "tangent", "args": { "on": "c2", "x": 1, "len": 110, "delay": 0.8 } },
+      { "word": "לא משנה כלום", "act": "text", "id": "same", "text": "$(C)' = 0$: אותו שיפוע בכל אחת", "role": "accent" }
+    ]},
+    { "line": "והכללים?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "הכללים: הפוך מהגזירה" }
+    ]},
+    { "line": "הפוך מהגזירה. x בחזקת n", "do": [
+      { "act": "tex", "id": "p", "tex": "\\int x^n\\,dx = \\dfrac{[[x^{n+1}]]}{[[n+1]]} + C", "role": "data", "big": true },
+      { "word": "מעלים את החזקה ב-1", "act": "part", "id": "p", "n": 1 },
+      { "word": "ומחלקים בחזקה החדשה", "act": "part", "id": "p", "n": 2 },
+      { "word": "חוץ ממינוס 1", "act": "text", "id": "n", "text": "לכל $n$ חוץ מ-$n = -1$", "role": "muted" },
+      { "word": "ln של הערך המוחלט", "act": "tex", "id": "l", "tex": "\\int \\dfrac{1}{x}\\,dx = \\ln|x| + C", "role": "data" }
+    ]},
+    { "line": "e בחזקת x נשארת", "do": [
+      { "act": "tex", "id": "e", "tex": "\\int e^x\\,dx = e^x + C", "role": "data" },
+      { "word": "סינוס x הופך", "act": "tex", "id": "s", "tex": "\\int \\sin x\\,dx = -\\cos x + C", "role": "data" },
+      { "word": "וקוסינוס x הופך", "act": "tex", "id": "c", "tex": "\\int \\cos x\\,dx = \\sin x + C", "role": "data" }
+    ]},
+    { "line": "רגע, מינוס קוסינוס?", "do": [
+      { "act": "mark", "id": "s", "role": "omer" }
+    ]},
+    { "line": "הדרך הבטוחה: תגזור את התשובה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "הדרך הבטוחה: גוזרים את התשובה", "role": "muted" },
+      { "act": "tex", "id": "q", "tex": "\\int \\sin x\\,dx = -\\cos x + C", "role": "data", "big": true },
+      { "word": "מינוס קוסינוס x נגזר", "act": "solve", "id": "d", "tex": "(-\\cos x)' = -(-\\sin x) = \\sin x" },
+      { "word": "עובד", "act": "mark", "id": "q", "role": "result" },
+      { "word": "כל תשובה אפשר לבדוק", "act": "text", "id": "tip", "text": "כל תשובה אפשר לבדוק בגזירה", "role": "accent" }
+    ]},
+
+    { "line": "ומה עם שרשרת?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "פונקציה פנימית לינארית" }
+    ]},
+    { "line": "כשהפונקציה הפנימית לינארית", "do": [
+      { "act": "tex", "id": "r", "tex": "\\int f(ax + b)\\,dx = \\dfrac{F(ax + b)}{[[a]]} + C", "role": "data", "big": true },
+      { "word": "ומחלקים במקדם של x", "act": "part", "id": "r", "n": 1 },
+      { "word": "האינטגרל של 2x ועוד 1 ברביעית", "act": "solve", "id": "s", "tex": "\\int (2x + 1)^4\\,dx = \\dfrac{(2x + 1)^5}{5}\\cdot\\dfrac12" },
+      { "word": "כלומר חלקי 10", "act": "solve", "id": "s", "tex": "= \\dfrac{(2x + 1)^5}{10} + C", "role": "result" },
+      { "word": "קוסינוס 3x הופך", "act": "solve", "id": "s", "tex": "\\int \\cos 3x\\,dx = \\dfrac{\\sin 3x}{3} + C", "role": "result" },
+      { "word": "ו-e בחזקת 2x", "act": "solve", "id": "s", "tex": "\\int e^{2x}\\,dx = \\dfrac{e^{2x}}{2} + C", "role": "result" }
+    ]},
+    { "line": "ואם הפנימית לא לינארית?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "פנימית לא לינארית: מחפשים את הנגזרת שלה בחוץ", "role": "muted" }
+    ]},
+    { "line": "אז מחפשים את התבנית", "do": [
+      { "word": "והמונה הוא הנגזרת של המכנה", "act": "tex", "id": "g", "tex": "\\int \\dfrac{g'(x)}{g(x)}\\,dx = \\ln|g(x)| + C", "role": "data", "big": true },
+      { "word": "למשל 2x חלקי", "act": "solve", "id": "s", "tex": "\\int \\dfrac{2x}{x^2 + 1}\\,dx" },
+      { "word": "האינטגרל הוא ln של המכנה", "act": "solve", "id": "s", "tex": "= \\ln(x^2 + 1) + C", "role": "result" }
+    ]},
+
+    { "line": "שאלה נפוצה: הנגזרת של f", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-1.8, 1.8], "y": [-2.2, 9.4], "xTicks": [1], "yTicks": [5] } },
+      { "act": "solve", "id": "s", "tex": "f'(x) = 6x^2 - 2", "role": "data" },
+      { "word": "עובר בנקודה 1, 5", "act": "text", "id": "pt", "text": "הגרף עובר ב-$(1,\\; 5)$: מצאו את $f$", "role": "data" },
+      { "word": "עובר בנקודה 1, 5", "act": "step", "id": "g", "step": "point", "args": { "x": 1, "y": 5, "label": "(1,\\, 5)", "dx": 44, "dy": 10 } },
+      { "end": true, "act": "try", "hint": "$f(x) = 2x^3 - 2x + C$; הציבו את $(1,\\, 5)$" }
+    ]},
+    { "line": "פונקציה קדומה: 2x בשלישית", "do": [
+      { "act": "solve", "id": "s", "tex": "f(x) = 2x^3 - 2x + C" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "f": "2x^3 - 2x - 1", "role": "muted" } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "f": "2x^3 - 2x + 1", "role": "muted", "delay": 0.3 } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "f": "2x^3 - 2x + 3", "role": "muted", "delay": 0.6 } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "f": "2x^3 - 2x + 7", "role": "muted", "delay": 0.9 } },
+      { "word": "מציב 1", "act": "solve", "id": "s", "tex": "2 - 2 + C = 5" },
+      { "word": "אז C שווה 5", "act": "solve", "id": "s", "tex": "C = 5", "role": "result" },
+      { "word": "אז C שווה 5", "act": "step", "id": "g", "step": "curve", "args": { "f": "2x^3 - 2x + 5", "role": "accent", "label": "C = 5", "at": [-1.1, 7.6] } }
+    ]},
+    { "line": "מדויק. הנקודה נותנת", "do": [
+      { "act": "solve", "id": "s", "tex": "f(x) = 2x^3 - 2x + 5", "role": "result" },
+      { "word": "הנקודה נותנת את ה-C", "act": "text", "id": "t", "text": "הנקודה בוחרת את $C$", "role": "accent" }
+    ]}
+  ]
+}

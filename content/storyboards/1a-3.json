@@ -1,0 +1,91 @@
+{
+  "id": "1a-3",
+  "subchapter": "1א",
+  "title": "דוגמאות בסגנון בגרות, טעויות וסיכום",
+  "sections": ["דוגמה בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 1א"],
+  "beats": [
+    { "line": "שאלה ראשונה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "שאלה 1", "role": "muted" },
+      { "word": "האיבר הרביעי", "act": "tex", "id": "g1", "tex": "a_4 = 10", "role": "data" },
+      { "word": "145", "act": "tex", "id": "g2", "tex": "S_{10} = 145", "role": "data" },
+      { "word": "מצא", "act": "text", "id": "ask", "text": "מצא את $a_1$ ואת $d$" },
+      { "end": true, "act": "try", "hint": "$a_1 + 3d = 10$" }
+    ]},
+    { "line": "אני מנסה", "do": [
+      { "word": "a-1 ועוד 3d", "act": "solve", "id": "s", "tex": "a_1 + 3d = 10" },
+      { "word": "והסכום", "act": "solve", "id": "s", "tex": "\\tfrac{10}{2}\\,(2a_1 + 9d) = 145" },
+      { "word": "שווה 29", "act": "solve", "id": "s", "tex": "2a_1 + 9d = 29" }
+    ]},
+    { "line": "מכפיל את המשוואה", "do": [
+      { "word": "2a-1 ועוד 6d", "act": "solve", "id": "s", "tex": "2a_1 + 6d = 20" },
+      { "word": "מחסיר", "act": "solve", "id": "s", "tex": "3d = 9" },
+      { "word": "d שווה 3", "act": "solve", "id": "s", "tex": "d = 3", "role": "result" },
+      { "word": "a-1 שווה 1", "act": "solve", "id": "s", "tex": "a_1 = 1", "role": "result" }
+    ]},
+    { "line": "מעולה. ובדיקה", "do": [
+      { "word": "1, 4, 7, 10", "act": "solve", "id": "s", "tex": "1,\\;\\; 4,\\;\\; 7,\\;\\; 10", "role": "accent" },
+      { "word": "באמת 10", "act": "mark", "id": "g1", "role": "accent" }
+    ]},
+    { "line": "שאלה שנייה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "שאלה 2", "role": "muted" },
+      { "word": "5, 8, 11", "act": "tex", "id": "g", "tex": "5,\\;\\; 8,\\;\\; 11,\\;\\; \\ldots", "role": "data" },
+      { "word": "עולה על 500", "act": "tex", "id": "g3", "tex": "S_n > 500", "role": "data" },
+      { "word": "עולה על 500", "act": "text", "id": "ask", "text": "מהו $n$ הקטן ביותר?" },
+      { "end": true, "act": "try", "hint": "$S_n = \\tfrac{n}{2}\\big(10 + 3(n-1)\\big)$" }
+    ]},
+    { "line": "S-n שווה n חלקי 2 כפול 10", "do": [
+      { "act": "solve", "id": "s", "tex": "S_n = \\tfrac{n}{2}\\big(10 + 3(n-1)\\big)" },
+      { "word": "n כפול 3n", "act": "solve", "id": "s", "tex": "S_n = \\dfrac{n(3n+7)}{2}" },
+      { "word": "גדול מ-500", "act": "solve", "id": "s", "tex": "\\dfrac{n(3n+7)}{2} > 500" }
+    ]},
+    { "line": "מקבלים אי-שוויון ריבועי", "do": [
+      { "word": "3n בריבוע", "act": "solve", "id": "s", "tex": "3n^2 + 7n - 1000 > 0" },
+      { "word": "17.1", "act": "solve", "id": "s", "tex": "n > 17.1" }
+    ]},
+    { "line": "אז n שווה 17?", "do": [
+      { "act": "mistake", "id": "m", "tex": "n = 17" }
+    ]},
+    { "line": "לא! n צריך", "do": [
+      { "act": "cross", "id": "m" },
+      { "word": "התשובה היא 18", "act": "fix", "id": "m", "tex": "n = 18" },
+      { "word": "493", "act": "solve", "id": "s", "tex": "S_{17} = 493 < 500" },
+      { "word": "549", "act": "solve", "id": "s", "tex": "S_{18} = 549 > 500", "role": "accent" }
+    ]},
+
+    { "line": "מה הטעויות שאת רואה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" }
+    ]},
+    { "line": "אחת: לספור לא נכון", "do": [
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "a_5,\\ldots,a_{12}:\\;\\; 12 - 5 = 7" },
+      { "word": "לספור לא נכון", "act": "cross", "id": "e1" },
+      { "word": "בין שני מקומות", "act": "fix", "id": "e1", "tex": "12 - 5 + 1 = 8" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "n = 17.1" },
+      { "word": "טבעי", "act": "cross", "id": "e2" },
+      { "word": "17.1", "act": "fix", "id": "e2", "tex": "n \\in \\mathbb{N}" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "a_{10} = 145" },
+      { "word": "שהוא איבר אחד", "act": "cross", "id": "e3" },
+      { "word": "שהוא סכום", "act": "fix", "id": "e3", "tex": "S_{10} = 145" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "n > 17.1 \\;\\Rightarrow\\; n = 17" },
+      { "word": "לעגל למטה", "act": "cross", "id": "e4" },
+      { "word": "למעלה", "act": "fix", "id": "e4", "tex": "n = 18" }
+    ]},
+
+    { "line": "אז בשורה התחתונה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "בסדרה חשבונית מוסיפים בכל צעד d", "do": [
+      { "act": "text", "id": "b1", "text": "בכל צעד מוסיפים $d$" },
+      { "word": "האיבר הכללי", "act": "tex", "id": "b2", "tex": "a_n = a_1 + (n-1)\\,d", "role": "data" },
+      { "word": "הסכום", "act": "tex", "id": "b3", "tex": "S_n = \\dfrac{n\\,(a_1 + a_n)}{2}", "role": "data" },
+      { "word": "ותמיד לבדוק", "act": "text", "id": "b4", "text": "בודקים את התשובה על האיברים הראשונים", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

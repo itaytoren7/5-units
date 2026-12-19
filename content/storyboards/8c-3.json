@@ -1,0 +1,125 @@
+{
+  "id": "8c-3",
+  "subchapter": "8ג",
+  "title": "דוגמה בסגנון בגרות, טעויות וסיכום",
+  "sections": ["דוגמה בסגנון בגרות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 8ג"],
+  "beats": [
+    { "line": "שאלה מלאה. הפרבולה y בריבוע", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "שאלה בסגנון בגרות", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 10], "y": [-4, 9.5], "ticks": 0 } },
+      { "word": "הפרבולה y בריבוע שווה 2px", "act": "tex", "id": "g", "tex": "y^2 = 2px,\\;\\; A(2, 4)", "role": "data" },
+      { "word": "עוברת דרך", "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "role": "text" } },
+      { "word": "A, 2 פסיק 4", "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 2, "y": 4, "label": "A", "pos": "nw", "role": "result" } },
+      { "word": "סעיף א", "act": "text", "id": "a", "text": "א. $p$, המוקד $F$ והמדריך" },
+      { "word": "סעיף ב", "act": "text", "id": "b", "text": "ב. משיק ב-$A$, חיתוך עם ציר $x$" },
+      { "word": "סעיף ג", "act": "text", "id": "c", "text": "ג. הישר $FB$ חותך שוב ב-$C$: מצאו את $C$ ואת $BC$" },
+      { "word": "B, 8 פסיק 8", "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 8, "y": 8, "label": "B", "pos": "se", "role": "result" } },
+      { "end": true, "act": "try", "hint": "הציבו את $A$ במשוואה כדי למצוא את $p$" }
+    ]},
+    { "line": "סעיף א. 16 שווה 2p", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "א. ו-ב.", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 10], "y": [-4, 9.5], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "role": "data" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "A", "x": 2, "y": 4, "label": "A(2,4)", "pos": "nw", "role": "result" } },
+      { "act": "solve", "id": "s", "tex": "16 = 2p \\cdot 2,\\;\\; p = 4" },
+      { "word": "המוקד 2 פסיק 0", "act": "solve", "id": "s", "tex": "F(2,\\, 0),\\;\\; x = -2", "role": "result" },
+      { "word": "המוקד 2 פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "F", "x": 2, "y": 0, "label": "F", "pos": "se", "role": "accent" } },
+      { "word": "המדריך x שווה מינוס 2", "act": "step", "id": "pl", "step": "line", "args": { "id": "d", "x": -2, "dashed": true, "role": "data", "label": "x = -2", "labelY": 8.6, "pos": "w" } }
+    ]},
+    { "line": "סעיף ב. המשיק ב-A", "do": [
+      { "word": "y כפול 4 שווה", "act": "solve", "id": "s", "tex": "4y = 4\\,(x + 2),\\;\\; y = x + 2" },
+      { "word": "y כפול 4 שווה", "act": "step", "id": "pl", "step": "line", "args": { "id": "tan", "m": 1, "q": 2, "role": "accent" } },
+      { "word": "חיתוך עם ציר x", "act": "solve", "id": "s", "tex": "y = 0 \\;\\Rightarrow\\; x = -2", "role": "result" },
+      { "word": "אז x שווה מינוס 2", "act": "step", "id": "pl", "step": "point", "args": { "id": "K", "x": -2, "y": 0, "label": "(-2,0)", "pos": "nw", "role": "accent" } },
+      { "word": "המדריך. יפה", "act": "step", "id": "pl", "step": "hi", "args": { "ids": ["d"], "role": "accent" } },
+      { "word": "תכונה כללית", "act": "text", "id": "gen", "text": "המשיק חותך את ציר $x$ על המדריך: תכונה כללית", "role": "accent" }
+    ]},
+    { "line": "סעיף ג. קודם בודקים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ג. הישר $FB$", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 10], "y": [-4, 9.5], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "focus": true, "directrix": true, "role": "data" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 8, "y": 8, "label": "B(8,8)", "pos": "se", "role": "result" } },
+      { "word": "64 שווה 8 כפול 8", "act": "solve", "id": "s", "tex": "64 = 8 \\cdot 8 \\;\\checkmark", "role": "accent" },
+      { "word": "שיפוע 8 חלקי 6", "act": "solve", "id": "s", "tex": "m = \\tfrac86 = \\tfrac43" },
+      { "word": "שיפוע 8 חלקי 6", "act": "step", "id": "pl", "step": "line", "args": { "id": "FB", "a": 4, "b": -3, "c": -8, "role": "text" } },
+      { "word": "y שווה 4 שלישים", "act": "solve", "id": "s", "tex": "y = \\tfrac43\\,(x - 2)", "role": "result" }
+    ]},
+    { "line": "מציבים בפרבולה. y בריבוע הוא 16 תשיעיות", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "g", "tex": "y = \\tfrac43\\,(x - 2),\\quad y^2 = 8x", "role": "data" },
+      { "word": "16 תשיעיות", "act": "solve", "id": "s", "tex": "\\tfrac{16}{9}\\,(x - 2)^2 = 8x" },
+      { "word": "כופלים ב-9", "act": "solve", "id": "s", "tex": "16\\,(x - 2)^2 = 72x" },
+      { "word": "פותחים", "act": "solve", "id": "s", "tex": "16x^2 - 64x + 64 - 72x = 0" },
+      { "word": "כלומר 16x בריבוע", "act": "solve", "id": "s", "tex": "16x^2 - 136x + 64 = 0" },
+      { "word": "מחלקים ב-8", "act": "solve", "id": "s", "tex": "2x^2 - 17x + 8 = 0", "role": "result" }
+    ]},
+    { "line": "דיסקרימיננטה: 289 פחות 64", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "g", "tex": "2x^2 - 17x + 8 = 0", "role": "data" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 10], "y": [-4, 9.5], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "focus": true, "directrix": true, "role": "data" } },
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 8, "y": 8, "label": "B", "pos": "se", "role": "result" } },
+      { "act": "step", "id": "pl", "step": "line", "args": { "id": "FB", "a": 4, "b": -3, "c": -8, "role": "text" } },
+      { "act": "solve", "id": "s", "tex": "\\Delta = 289 - 64 = 225" },
+      { "word": "x שווה 17 פלוס מינוס 15", "act": "solve", "id": "s", "tex": "x = \\dfrac{17 \\pm 15}{4}" },
+      { "word": "8 או חצי", "act": "solve", "id": "s", "tex": "x = 8 \\;(B),\\;\\; x = \\tfrac12" },
+      { "word": "C היא חצי פסיק מינוס 2", "act": "solve", "id": "s", "tex": "C\\left(\\tfrac12,\\, -2\\right)", "role": "result" },
+      { "word": "C היא חצי פסיק מינוס 2", "act": "step", "id": "pl", "step": "point", "args": { "id": "C", "x": 0.5, "y": -2, "label": "C", "pos": "e", "role": "result" } }
+    ]},
+    { "line": "בדיקה: 4 שווה 8 כפול חצי", "do": [
+      { "act": "solve", "id": "s", "tex": "4 = 8 \\cdot \\tfrac12 \\;\\checkmark", "role": "accent" },
+      { "word": "ואורך BC", "act": "clear" },
+      { "word": "ואורך BC", "act": "text", "id": "h", "text": "אורך $BC$: דרך המוקד", "role": "muted" },
+      { "word": "ואורך BC", "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 10], "y": [-4, 9.5], "ticks": 0 } },
+      { "word": "ואורך BC", "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "focus": true, "directrix": true, "role": "data" } },
+      { "word": "ואורך BC", "act": "step", "id": "pl", "step": "point", "args": { "id": "B", "x": 8, "y": 8, "label": "B", "pos": "se", "role": "result" } },
+      { "word": "ואורך BC", "act": "step", "id": "pl", "step": "point", "args": { "id": "C", "x": 0.5, "y": -2, "label": "C", "pos": "e", "role": "result" } },
+      { "word": "BF ועוד FC", "act": "step", "id": "pl", "step": "segment", "args": { "id": "BF", "from": "B", "to": [2, 0], "role": "accent" } },
+      { "word": "BF ועוד FC", "act": "step", "id": "pl", "step": "segment", "args": { "id": "FC", "from": [2, 0], "to": "C", "role": "result", "delay": 0.3 } },
+      { "word": "BF ועוד FC", "act": "solve", "id": "s", "tex": "BC = BF + FC" },
+      { "word": "8 ועוד 2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "hB", "from": "B", "to": [-2, 8], "label": "8 + 2", "pos": "n", "dashed": true, "role": "accent" } },
+      { "word": "ועוד חצי ועוד 2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "hC", "from": "C", "to": [-2, -2], "label": "\\tfrac12 + 2", "pos": "w", "along": 1, "dashed": true, "role": "result" } },
+      { "word": "12.5", "act": "solve", "id": "s", "tex": "BC = (8 + 2) + \\left(\\tfrac12 + 2\\right) = 12.5", "role": "result" },
+      { "word": "ובנוסחת המרחק", "act": "solve", "id": "s", "tex": "\\sqrt{7.5^2 + 10^2} = \\sqrt{156.25} = 12.5 \\;\\checkmark", "role": "accent" }
+    ]},
+
+    { "line": "אחת: המוקד ב-p פסיק 0", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "y^2 = 8x:\\;\\; F(4,\\, 0)" },
+      { "word": "במקום p חצי", "act": "cross", "id": "e1" },
+      { "word": "והמוקד 2 פסיק 0", "act": "fix", "id": "e1", "tex": "F(2,\\, 0)" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "y^2 = 8x \\;\\Rightarrow\\; y = 8x^2" },
+      { "word": "פה ה-y בריבוע", "act": "cross", "id": "e2" },
+      { "word": "שוכבת", "act": "fix", "id": "e2", "tex": "x = \\tfrac{y^2}{8}" }
+    ]},
+    { "line": "שלוש: להכריז על ישר אופקי", "do": [
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "y = 3 \\;\\Rightarrow\\; \\Delta = 0" },
+      { "word": "הוא מקביל לציר הסימטריה", "act": "cross", "id": "e3" },
+      { "word": "ואינו משיק", "act": "fix", "id": "e3", "tex": "y = 3 \\;\\parallel\\; y = 0" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "y^2 = 8x:\\;\\; y\\,y_0 = 8\\,(x + x_0)" },
+      { "word": "חצי מהמקדם של x", "act": "cross", "id": "e4" },
+      { "word": "מציבים p שווה 4", "act": "fix", "id": "e4", "tex": "y\\,y_0 = 4\\,(x + x_0)" }
+    ]},
+
+    { "line": "אז מה לוקחים מכאן?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" }
+    ]},
+    { "line": "פרבולה y בריבוע שווה 2px היא", "do": [
+      { "act": "tex", "id": "b1", "tex": "y^2 = 2px", "role": "data" },
+      { "word": "ששוות מרחק", "act": "text", "id": "b2", "text": "שוות מרחק מהמוקד $F(\\tfrac p2, 0)$ ומהמדריך $x = -\\tfrac p2$" },
+      { "word": "מרחק נקודה שעליה", "act": "text", "id": "b3", "text": "מרחק מהמוקד: $x_0 + \\tfrac p2$" },
+      { "word": "משיק בנקודה", "act": "text", "id": "b4", "text": "משיק: $y\\,y_0 = p\\,(x + x_0)$" },
+      { "word": "ישר כללי", "act": "text", "id": "b5", "text": "ישר כללי מול פרבולה: $\\Delta$" },
+      { "word": "שווה מרחק מנקודה ומישר", "act": "text", "id": "b6", "text": "שווה מרחק מנקודה ומישר: פרבולה", "role": "accent" }
+    ]},
+    { "line": "ובזה סיימנו את פרק 8", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

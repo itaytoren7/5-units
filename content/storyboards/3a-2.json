@@ -1,0 +1,133 @@
+{
+  "id": "3a-2",
+  "subchapter": "3א",
+  "title": "דמיון, יחס הדמיון ויחס השטחים",
+  "sections": ["משפטי דמיון", "יחס הדמיון ויחס השטחים", "דוגמה בסגנון בגרות"],
+  "beats": [
+    { "line": "ועכשיו דמיון", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "משפטי דמיון" }
+    ]},
+    { "line": "משולשים דומים הם בעלי אותה צורה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s", "scene": "similarPair" },
+      { "word": "הזוויות שוות", "act": "step", "id": "s", "step": "show", "args": { "items": "aA aD aB aE aC aF", "gap": 0.2 } },
+      { "word": "פרופורציוניות", "act": "step", "id": "s", "step": "show", "args": { "items": "lAB lDE lAC lDF lBC lEF", "gap": 0.2 } },
+      { "word": "פרופורציוניות", "act": "tex", "id": "k", "tex": "\\dfrac{6}{4} = \\dfrac{7.5}{5} = \\dfrac{9}{6} = 1.5", "role": "data", "big": true },
+      { "word": "זווית-זווית", "act": "text", "id": "k1", "text": "ז.ז: שתי זוויות שוות" },
+      { "word": "זווית-זווית", "act": "step", "id": "s", "step": "hi", "args": { "items": "aA aD aB aE", "role": "accent" } },
+      { "word": "צלע-זווית-צלע", "act": "mark", "id": "k1", "role": "muted" },
+      { "word": "צלע-זווית-צלע", "act": "text", "id": "k2", "text": "צ.ז.צ: שתי צלעות באותו יחס, והזווית שביניהן" },
+      { "word": "צלע-זווית-צלע", "act": "step", "id": "s", "step": "plain", "args": { "items": "*" } },
+      { "word": "צלע-זווית-צלע", "act": "step", "id": "s", "step": "hi", "args": { "items": "AB BC DE EF lAB lBC lDE lEF aB aE", "role": "accent" } },
+      { "word": "וצלע-צלע-צלע", "act": "mark", "id": "k2", "role": "muted" },
+      { "word": "וצלע-צלע-צלע", "act": "text", "id": "k3", "text": "צ.צ.צ: שלוש צלעות באותו יחס" },
+      { "word": "וצלע-צלע-צלע", "act": "step", "id": "s", "step": "plain", "args": { "items": "*" } },
+      { "word": "וצלע-צלע-צלע", "act": "step", "id": "s", "step": "hi", "args": { "items": "AB BC CA DE EF FD lAB lBC lAC lDE lEF lDF", "role": "accent" } }
+    ]},
+    { "line": "זווית-זווית, בלי ספק", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "src", "scene": "angleSources" },
+      { "act": "text", "id": "aa", "text": "ז.ז: המשפט הנפוץ ביותר", "role": "accent" },
+      { "word": "ומאיפה מגיעות", "act": "text", "id": "q", "text": "מאיפה מגיעות זוויות שוות?", "role": "muted" },
+      { "word": "זוויות קודקודיות", "act": "step", "id": "src", "step": "show", "args": { "items": "q1_*", "gap": 0.12 } },
+      { "word": "זווית משותפת", "act": "step", "id": "src", "step": "show", "args": { "items": "q2_*", "gap": 0.12 } },
+      { "word": "מתחלפות או מתאימות", "act": "step", "id": "src", "step": "show", "args": { "items": "q3_*", "gap": 0.12 } },
+      { "word": "וזוויות היקפיות", "act": "step", "id": "src", "step": "show", "args": { "items": "q4_*", "gap": 0.12 } },
+      { "word": "בתת-הפרק הבא", "act": "text", "id": "next", "text": "(היקפיות: בתת-פרק 3ב)", "role": "muted" }
+    ]},
+    { "line": "וטיפ קריטי", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "s2", "scene": "similarPair" },
+      { "word": "ABC דומה", "act": "tex", "id": "nm", "tex": "\\triangle [[A]][[B]][[C]] \\sim \\triangle [[D]][[E]][[F]]", "role": "text", "big": true },
+      { "word": "ABC דומה", "act": "part", "id": "nm", "n": 1 },
+      { "word": "ABC דומה", "act": "part", "id": "nm", "n": 2 },
+      { "word": "ABC דומה", "act": "part", "id": "nm", "n": 3 },
+      { "word": "DEF", "act": "part", "id": "nm", "n": 4 },
+      { "word": "DEF", "act": "part", "id": "nm", "n": 5 },
+      { "word": "DEF", "act": "part", "id": "nm", "n": 6 },
+      { "word": "A מתאים ל-D", "act": "mark", "id": "nm", "n": 1, "role": "data" },
+      { "word": "A מתאים ל-D", "act": "mark", "id": "nm", "n": 4, "role": "data" },
+      { "word": "A מתאים ל-D", "act": "step", "id": "s2", "step": "hi", "args": { "items": "A D aA aD", "role": "data" } },
+      { "word": "B ל-E", "act": "mark", "id": "nm", "n": 2, "role": "accent" },
+      { "word": "B ל-E", "act": "mark", "id": "nm", "n": 5, "role": "accent" },
+      { "word": "B ל-E", "act": "step", "id": "s2", "step": "hi", "args": { "items": "B E aB aE", "role": "accent" } },
+      { "word": "C ל-F", "act": "mark", "id": "nm", "n": 3, "role": "result" },
+      { "word": "C ל-F", "act": "mark", "id": "nm", "n": 6, "role": "result" },
+      { "word": "C ל-F", "act": "step", "id": "s2", "step": "hi", "args": { "items": "C F aC aF", "role": "result" } },
+      { "word": "ישר מהשם", "act": "tex", "id": "r", "tex": "\\dfrac{[[AB]]}{[[DE]]} [[= \\dfrac{BC}{EF}]] [[= \\dfrac{AC}{DF}]]", "role": "data" },
+      { "word": "AB חלקי DE", "act": "part", "id": "r", "n": 1 },
+      { "word": "AB חלקי DE", "act": "part", "id": "r", "n": 2 },
+      { "word": "BC חלקי EF", "act": "part", "id": "r", "n": 3 },
+      { "word": "AC חלקי DF", "act": "part", "id": "r", "n": 4 }
+    ]},
+
+    { "line": "מה זה יחס דמיון?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "k", "scene": "simRatio" },
+      { "act": "text", "id": "q", "text": "יחס הדמיון $k$", "role": "muted" }
+    ]},
+    { "line": "היחס הקבוע בין הצלעות", "do": [
+      { "act": "step", "id": "k", "step": "show", "args": { "items": "la la2", "gap": 0.5 } },
+      { "word": "נסמן אותו k", "act": "tex", "id": "kv", "tex": "k = \\dfrac{2a}{a} = 2", "role": "data" },
+      { "word": "היקפים, גבהים", "act": "step", "id": "k", "step": "show", "args": { "items": "h rh lh h2 rh2 lh2", "gap": 0.15 } },
+      { "word": "היקפים, גבהים", "act": "text", "id": "same", "text": "אותו $k$: היקפים, גבהים, תיכונים, חוצי זוויות" },
+      { "word": "יחס השטחים הוא k בריבוע", "act": "tex", "id": "S", "tex": "\\dfrac{S_2}{S_1} = k^2", "role": "result", "big": true }
+    ]},
+    { "line": "כי שטח הוא אורך כפול אורך", "do": [
+      { "word": "שטח הוא", "act": "step", "id": "k", "step": "show", "args": { "items": "f lf" } },
+      { "word": "גם את הבסיס", "act": "step", "id": "k", "step": "hi", "args": { "items": "la la2", "role": "accent" } },
+      { "word": "וגם את הגובה", "act": "step", "id": "k", "step": "hi", "args": { "items": "h h2 lh lh2", "role": "accent" } },
+      { "word": "השטח גדל פי 4", "act": "step", "id": "k", "step": "hide", "args": { "items": "h rh lh h2 rh2 lh2" } },
+      { "word": "השטח גדל פי 4", "act": "step", "id": "k", "step": "show", "args": { "items": "mid t1 l1 t2 l2 t3 l3 t4 l4", "gap": 0.3 } },
+      { "end": true, "act": "step", "id": "k", "step": "show", "args": { "items": "tot" } },
+      { "end": true, "act": "tex", "id": "x4", "tex": "k = 2 \\;\\Rightarrow\\; S_2 = 4\\,S_1", "role": "result" }
+    ]},
+
+    { "line": "במשולש ABC, הנקודה D על AB", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "e", "scene": "trapezoidArea" },
+      { "act": "text", "id": "q", "text": "שאלה בסגנון בגרות", "role": "muted" },
+      { "word": "DE מקביל ל-BC", "act": "tex", "id": "g1", "tex": "DE \\parallel BC", "role": "data" },
+      { "word": "AD שווה 4", "act": "tex", "id": "g2", "tex": "AD = 4,\\;\\; DB = 2", "role": "data" },
+      { "word": "ושטח המשולש ABC", "act": "tex", "id": "g3", "tex": "S_{ABC} = 45", "role": "data" },
+      { "word": "מצא את שטח הטרפז", "act": "text", "id": "ask", "text": "מצא את שטח הטרפז $DECB$" },
+      { "end": true, "act": "try", "hint": "$\\triangle ADE \\sim \\triangle ABC$, ויחס השטחים הוא $k^2$" }
+    ]},
+    { "line": "קודם דמיון. זווית A משותפת", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "e", "scene": "trapezoidArea" },
+      { "act": "tex", "id": "g", "tex": "AD = 4,\\;\\; DB = 2,\\;\\; S_{ABC} = 45", "role": "data" },
+      { "word": "זווית A משותפת", "act": "step", "id": "e", "step": "show", "args": { "items": "aA" } },
+      { "word": "זווית A משותפת", "act": "solve", "id": "s", "text": "$\\angle A$ משותפת" },
+      { "word": "זווית ADE שווה", "act": "step", "id": "e", "step": "show", "args": { "items": "aD aB", "gap": 0.5 } },
+      { "word": "זווית ADE שווה", "act": "step", "id": "e", "step": "hi", "args": { "items": "pDE pBC", "role": "accent" } },
+      { "word": "זווית ADE שווה", "act": "solve", "id": "s", "text": "$\\angle ADE = \\angle ABC$ (מתאימות)" },
+      { "word": "דומים לפי זווית-זווית", "act": "solve", "id": "s", "tex": "\\triangle ADE \\sim \\triangle ABC", "role": "accent" }
+    ]},
+    { "line": "AD חלקי AB. AB זה 4 ועוד 2", "do": [
+      { "act": "step", "id": "e", "step": "hi", "args": { "items": "AD l4", "role": "data" } },
+      { "word": "4 ועוד 2", "act": "step", "id": "e", "step": "hi", "args": { "items": "DB l2", "role": "data" } },
+      { "word": "4 ועוד 2", "act": "solve", "id": "s", "tex": "AB = 4 + 2 = 6" },
+      { "word": "שני שלישים", "act": "solve", "id": "s", "tex": "k = \\dfrac{AD}{AB} = \\dfrac{4}{6} = \\dfrac23", "role": "result" }
+    ]},
+    { "line": "ושים לב למלכודת", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "e", "scene": "trapezoidArea" },
+      { "word": "לא 4 חלקי 2", "act": "mistake", "id": "m", "tex": "k = \\dfrac{4}{2}" },
+      { "word": "לא 4 חלקי 2", "act": "step", "id": "e", "step": "hi", "args": { "items": "AD l4", "role": "omer" } },
+      { "word": "לא 4 חלקי 2", "act": "step", "id": "e", "step": "hi", "args": { "items": "DB l2", "role": "omer" } },
+      { "word": "בין צלעות מתאימות", "act": "cross", "id": "m" },
+      { "word": "ו-DB הוא לא צלע", "act": "step", "id": "e", "step": "hi", "args": { "items": "DB l2", "role": "error" } },
+      { "word": "ו-DB הוא לא צלע", "act": "fix", "id": "m", "tex": "k = \\dfrac{AD}{AB} = \\dfrac23" },
+      { "word": "עכשיו יחס השטחים", "act": "step", "id": "e", "step": "plain", "args": { "items": "AD l4 DB l2" } },
+      { "word": "עכשיו יחס השטחים", "act": "solve", "id": "s", "tex": "\\dfrac{S_{ADE}}{S_{ABC}} = k^2 = \\dfrac49" },
+      { "word": "שטח ADE הוא", "act": "step", "id": "e", "step": "show", "args": { "items": "fADE" } },
+      { "word": "כלומר 20", "act": "step", "id": "e", "step": "show", "args": { "items": "s20" } },
+      { "word": "כלומר 20", "act": "solve", "id": "s", "tex": "S_{ADE} = \\tfrac49 \\cdot 45 = 20" },
+      { "word": "והטרפז", "act": "step", "id": "e", "step": "show", "args": { "items": "fTrap" } },
+      { "word": "שנשאר: 25", "act": "step", "id": "e", "step": "show", "args": { "items": "s25" } },
+      { "word": "שנשאר: 25", "act": "solve", "id": "s", "tex": "S_{DECB} = 45 - 20 = 25", "role": "result" }
+    ]}
+  ]
+}

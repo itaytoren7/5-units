@@ -1,0 +1,125 @@
+{
+  "id": "5b-1",
+  "subchapter": "5ב",
+  "title": "מישור גאוס, ערך מוחלט וזווית",
+  "sections": ["פתיחה", "מישור גאוס", "ערך מוחלט", "הזווית, או הארגומנט"],
+  "beats": [
+    { "line": "בתת-פרק הקודם הכול היה אלגברה", "do": [
+      { "act": "title", "text": "מישור גאוס, הצגה קוטבית ומשפט דה-מואבר", "sub": "תת-פרק 5ב" }
+    ]},
+    { "line": "כן, וזה הרגע שבו מספרים מרוכבים נהיים יפים", "do": [
+      { "word": "כפל הופך לסיבוב", "act": "text", "id": "mul", "text": "כפל: סיבוב", "role": "data" },
+      { "word": "וחזקה הופכת לסיבוב כפול", "act": "text", "id": "pow", "text": "חזקה: סיבוב כפול", "role": "accent" },
+      { "word": "הופך לחישוב של שורה אחת", "act": "text", "id": "one", "text": "במקום פתיחת סוגריים: שורה אחת", "role": "result" }
+    ]},
+
+    { "line": "כל מספר מרוכב a ועוד bi", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "מישור גאוס", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-5, 5], "y": [-5, 5], "numbers": false } },
+      { "word": "מתאים לנקודה", "act": "tex", "id": "z", "tex": "z = a + bi \\;\\leftrightarrow\\; (a,\\, b)", "role": "data", "big": true },
+      { "word": "מתאים לנקודה", "act": "step", "id": "g", "step": "point", "args": { "name": "z", "at": [3, 4], "vec": true, "pos": "ne" } },
+      { "word": "שהשיעורים שלה a ו-b", "act": "step", "id": "g", "step": "seg", "args": { "from": [3, 0], "to": "z", "dashed": true, "role": "muted" } },
+      { "word": "שהשיעורים שלה a ו-b", "act": "step", "id": "g", "step": "seg", "args": { "from": [0, 4], "to": "z", "dashed": true, "role": "muted", "delay": 0.2 } },
+      { "word": "שהשיעורים שלה a ו-b", "act": "step", "id": "g", "step": "tag", "args": { "at": [3, -0.6], "tex": "a", "role": "data", "delay": 0.4 } },
+      { "word": "שהשיעורים שלה a ו-b", "act": "step", "id": "g", "step": "tag", "args": { "at": [-0.6, 4], "tex": "b", "role": "accent", "delay": 0.6 } },
+      { "word": "הציר האופקי הוא הציר הממשי", "act": "step", "id": "g", "step": "names" },
+      { "word": "הציר האופקי הוא הציר הממשי", "act": "text", "id": "re", "text": "אופקי: הציר הממשי", "role": "data" },
+      { "word": "והציר האנכי הוא הציר המדומה", "act": "text", "id": "im", "text": "אנכי: הציר המדומה", "role": "accent" }
+    ]},
+    { "line": "שיקוף של הנקודה במראה", "do": [
+      { "act": "step", "id": "g", "step": "mirror", "args": { "of": "z", "name": "zb", "tex": "\\bar z", "pos": "se" } },
+      { "act": "text", "id": "bar", "text": "$\\bar z = a - bi$: שיקוף בציר הממשי", "role": "result" },
+      { "word": "ומינוס z", "act": "step", "id": "g", "step": "mirror", "args": { "of": "z", "kind": "neg", "name": "nz", "tex": "-z", "pos": "sw", "vec": true } },
+      { "word": "ומינוס z", "act": "text", "id": "neg", "text": "$-z$: שיקוף דרך הראשית", "role": "accent" }
+    ]},
+
+    { "line": "מה זה ערך מוחלט של מספר מרוכב?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "ערך מוחלט", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-2, 6], "y": [-1, 5] } },
+      { "act": "step", "id": "g", "step": "point", "args": { "name": "z", "at": [3, 4], "tex": "3 + 4i", "pos": "ne" } }
+    ]},
+    { "line": "המרחק מראשית הצירים. לפי פיתגורס", "do": [
+      { "act": "text", "id": "d", "text": "$|z|$: המרחק מהראשית", "role": "result" },
+      { "act": "step", "id": "g", "step": "seg", "args": { "from": "O", "to": "z", "role": "result", "tex": "|z|", "pos": "nw" } },
+      { "word": "לפי פיתגורס", "act": "step", "id": "g", "step": "legs", "args": { "of": "z", "a": "3", "b": "4" } },
+      { "word": "שורש של a בריבוע", "act": "tex", "id": "f", "tex": "|z| = \\sqrt{a^2 + b^2}", "role": "data", "big": true },
+      { "word": "הוא 5", "act": "solve", "id": "s", "tex": "|3 + 4i| = \\sqrt{9 + 16} = 5", "role": "result" }
+    ]},
+    { "line": "ושתי תכונות חשובות", "do": [
+      { "word": "אחת:", "act": "step", "id": "g", "step": "reset" },
+      { "word": "אחת:", "act": "step", "id": "g", "step": "point", "args": { "name": "z1", "at": [3, 4], "tex": "z_1", "pos": "ne" } },
+      { "word": "אחת:", "act": "step", "id": "g", "step": "point", "args": { "name": "z2", "at": [-1, 1], "tex": "z_2", "pos": "w", "delay": 0.3 } },
+      { "word": "המרחק בין שתי הנקודות", "act": "step", "id": "g", "step": "seg", "args": { "from": "z2", "to": "z1", "tex": "|z_1 - z_2|", "pos": "se", "dist": 40 } },
+      { "word": "המרחק בין שתי הנקודות", "act": "text", "id": "p1", "text": "$|z_1 - z_2|$: המרחק בין הנקודות", "role": "accent" },
+      { "word": "שתיים:", "act": "tex", "id": "p2", "tex": "|z_1 \\cdot z_2| = |z_1| \\cdot |z_2|" },
+      { "word": "וערך מוחלט בריבוע", "act": "tex", "id": "p3", "tex": "|z|^2 = z\\,\\bar z" }
+    ]},
+
+    { "line": "ומה זו הזווית?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "הזווית (הארגומנט)", "role": "muted" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-5, 5], "y": [-4, 4] } }
+    ]},
+    { "line": "הזווית שהקו מראשית הצירים לנקודה", "do": [
+      { "act": "step", "id": "g", "step": "point", "args": { "name": "z", "at": [3, 2], "vec": true, "tex": "a + bi", "pos": "ne" } },
+      { "word": "עם הכיוון החיובי של הציר הממשי", "act": "step", "id": "g", "step": "arc", "args": { "of": "z", "r": 46, "tex": "\\theta" } },
+      { "word": "הטנגנס שלה הוא b חלקי a", "act": "step", "id": "g", "step": "legs", "args": { "of": "z", "a": "a", "b": "b" } },
+      { "word": "הטנגנס שלה הוא b חלקי a", "act": "tex", "id": "f", "tex": "\\tan\\theta = \\dfrac{b}{a}", "role": "data", "big": true }
+    ]},
+    { "line": "אז פשוט עושים ארקטנגנס במחשבון?", "do": [
+      { "act": "mistake", "id": "e1", "tex": "\\theta = \\arctan(b/a)" }
+    ]},
+    { "line": "זה בדיוק המלכודת הגדולה של הפרק", "do": [
+      { "word": "המלכודת", "act": "cross", "id": "e1" },
+      { "word": "המחשבון נותן תמיד", "act": "step", "id": "g", "step": "reset" },
+      { "word": "המחשבון נותן תמיד", "act": "step", "id": "g", "step": "half", "args": { "right": 0, "role": "data" } },
+      { "word": "בין מינוס 90 ל-90", "act": "step", "id": "g", "step": "arc", "args": { "from": -90, "to": 90, "r": 70, "role": "data", "arrow": false } },
+      { "word": "בין מינוס 90 ל-90", "act": "step", "id": "g", "step": "tag", "args": { "at": [2.5, 3.4], "text": "טווח המחשבון", "role": "data", "size": 22 } },
+      { "word": "בין מינוס 90 ל-90", "act": "fix", "id": "e1", "tex": "\\arctan \\in (-90^\\circ,\\, 90^\\circ)" },
+      { "word": "רביע ראשון או רביעי", "act": "step", "id": "g", "step": "quadrants" },
+      { "word": "באיזה רביע הנקודה", "act": "text", "id": "q", "text": "קודם בודקים רביע, לפי הסימנים של $a$ ו-$b$", "role": "accent" }
+    ]},
+    { "line": "בוא נעבור על ארבע דוגמאות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-3.2, 3.2], "y": [-3.4, 2.4] } },
+      { "act": "tex", "id": "q", "tex": "1 + i,\\;\\; -1 + i\\sqrt3,\\;\\; -2 - 2i,\\;\\; -3i", "role": "data" },
+      { "word": "1 ועוד i:", "act": "try", "hint": "לכל מספר: באיזה רביע? ואז $|z|$ והזווית החדה עם הציר" },
+      { "word": "1 ועוד i:", "act": "step", "id": "g", "step": "point", "args": { "name": "z1", "at": [1, 1], "vec": true, "tex": "1 + i", "pos": "ne", "group": "e1" } },
+      { "word": "והזווית 45", "act": "step", "id": "g", "step": "arc", "args": { "of": "z1", "r": 36, "tex": "45^\\circ", "group": "e1" } },
+      { "word": "והזווית 45", "act": "solve", "id": "s", "tex": "1 + i:\\;\\; |z| = \\sqrt2,\\;\\; \\theta = 45^\\circ" },
+      { "word": "מינוס 1 ועוד i שורש 3:", "act": "step", "id": "g", "step": "dim", "args": { "only": "e1" } },
+      { "word": "מינוס 1 ועוד i שורש 3:", "act": "step", "id": "g", "step": "point", "args": { "name": "z2", "at": [-1, 1.732], "vec": true, "tex": "-1 + i\\sqrt3", "pos": "nw", "group": "e2" } },
+      { "word": "והזווית 120", "act": "step", "id": "g", "step": "arc", "args": { "of": "z2", "r": 36, "tex": "120^\\circ", "group": "e2" } },
+      { "word": "והזווית 120", "act": "solve", "id": "s", "tex": "-1 + i\\sqrt3:\\;\\; |z| = 2,\\;\\; \\theta = 120^\\circ" },
+      { "word": "מינוס 2 פחות 2i:", "act": "step", "id": "g", "step": "dim", "args": { "only": "e2" } },
+      { "word": "מינוס 2 פחות 2i:", "act": "step", "id": "g", "step": "point", "args": { "name": "z3", "at": [-2, -2], "vec": true, "tex": "-2 - 2i", "pos": "w", "group": "e3" } },
+      { "word": "והזווית 225", "act": "step", "id": "g", "step": "arc", "args": { "of": "z3", "r": 36, "tex": "225^\\circ", "group": "e3" } },
+      { "word": "והזווית 225", "act": "solve", "id": "s", "tex": "-2 - 2i:\\;\\; |z| = 2\\sqrt2,\\;\\; \\theta = 225^\\circ" },
+      { "word": "ומינוס 3i:", "act": "step", "id": "g", "step": "dim", "args": { "only": "e3" } },
+      { "word": "ומינוס 3i:", "act": "step", "id": "g", "step": "point", "args": { "name": "z4", "at": [0, -3], "vec": true, "tex": "-3i", "pos": "e", "group": "e4" } },
+      { "word": "והזווית 270", "act": "step", "id": "g", "step": "arc", "args": { "of": "z4", "r": 36, "tex": "270^\\circ", "group": "e4" } },
+      { "word": "והזווית 270", "act": "solve", "id": "s", "tex": "-3i:\\;\\; |z| = 3,\\;\\; \\theta = 270^\\circ" }
+    ]},
+    { "line": "בדוגמה של 120, המחשבון היה נותן מינוס 60", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "gaussPlane", "props": { "x": [-3, 3], "y": [-2.2, 2.6] } },
+      { "act": "step", "id": "g", "step": "point", "args": { "name": "z", "at": [-1, 1.732], "vec": true, "tex": "-1 + i\\sqrt3", "pos": "nw" } },
+      { "word": "המחשבון היה נותן", "act": "mistake", "id": "e1", "tex": "\\theta = -60^\\circ" },
+      { "word": "מינוס 60", "act": "step", "id": "g", "step": "ray", "args": { "angle": -60, "role": "error", "dashed": true } },
+      { "word": "מינוס 60", "act": "step", "id": "g", "step": "arc", "args": { "from": 0, "to": -60, "r": 40, "role": "error", "tex": "-60^\\circ" } }
+    ]},
+    { "line": "בדיוק. ואז מוסיפים 180", "do": [
+      { "act": "cross", "id": "e1" },
+      { "word": "מוסיפים 180", "act": "step", "id": "g", "step": "arc", "args": { "from": -60, "to": 120, "r": 62, "role": "accent", "tex": "+180^\\circ", "labelAt": 0.35 } },
+      { "word": "מוסיפים 180", "act": "fix", "id": "e1", "tex": "-60^\\circ + 180^\\circ = 120^\\circ" },
+      { "word": "הכלל הפשוט", "act": "step", "id": "g", "step": "dim" },
+      { "word": "משרטטים את הנקודה", "act": "text", "id": "r1", "text": "1. משרטטים את הנקודה" },
+      { "word": "מוצאים את הזווית החדה עם הציר", "act": "step", "id": "g", "step": "arc", "args": { "from": 180, "to": 120, "r": 40, "role": "data", "tex": "60^\\circ" } },
+      { "word": "מוצאים את הזווית החדה עם הציר", "act": "text", "id": "r2", "text": "2. הזווית החדה עם הציר", "role": "data" },
+      { "word": "וממקמים לפי הרביע", "act": "step", "id": "g", "step": "tag", "args": { "at": [-2, 0.8], "text": "רביע 2", "role": "accent", "size": 22 } },
+      { "word": "וממקמים לפי הרביע", "act": "text", "id": "r3", "text": "3. ממקמים לפי הרביע", "role": "accent" }
+    ]}
+  ]
+}

@@ -1,0 +1,27 @@
+/* Chapter 6 scenes (calculus): a shaded area sweeping in, a point/tangent riding a curve, discs of a solid. */
+
+.vb-ch6-sweep { animation: vb-ch6-sweep calc(1100ms / var(--vb-rate)) var(--vb-move) both; }
+@keyframes vb-ch6-sweep {
+  from { clip-path: inset(-10% 100% -10% -2%); }
+  to { clip-path: inset(-10% -2% -10% -2%); }
+}
+
+/* the moving group: colour comes from its keyframes (green rising, red falling, yellow flat) */
+.vb-ch6-track { color: var(--vb-result); }
+.vb-ch6-track .vb-stroke { filter: drop-shadow(0 0 6px color-mix(in srgb, currentColor 55%, transparent)); }
+.vb-ch6-mover { fill: currentColor; stroke: var(--vb-bg); stroke-width: 2.5; }
+.vb-ch6-link { color: var(--vb-result); stroke-width: 2.6; stroke-dasharray: 7 7; vector-effect: non-scaling-stroke; }
+.vb-ch6-rect {
+  color: var(--vb-result);
+  fill: color-mix(in srgb, var(--vb-result) 22%, transparent);
+  stroke: currentColor; stroke-width: 2.6; vector-effect: non-scaling-stroke;
+}
+
+.vb-ch6-hollow { fill: var(--vb-bg); stroke: currentColor; stroke-width: 3; transform-box: fill-box; transform-origin: center; }
+
+.vb-ch6-disc {
+  fill: color-mix(in srgb, currentColor 14%, transparent); stroke: currentColor; stroke-width: 2;
+  transform-box: fill-box; transform-origin: center;
+}
+.vb-ch6-disc[data-hole] { fill: var(--vb-bg); fill-opacity: 0.9; }
+.vb-ch6-disc[data-strong] { fill: color-mix(in srgb, currentColor 30%, transparent); stroke-width: 3; }

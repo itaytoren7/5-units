@@ -1,0 +1,115 @@
+{
+  "id": "8c-1",
+  "subchapter": "8ג",
+  "title": "פרבולה: מוקד, מדריך ומשוואה",
+  "sections": ["פתיחה", "הפרבולה כמקום גאומטרי", "מרחק מהמוקד ומציאת p"],
+  "beats": [
+    { "line": "פרבולה. אבל את זה אני מכיר", "do": [
+      { "act": "title", "text": "פרבולה", "sub": "תת-פרק 8ג" }
+    ]},
+    { "line": "זאת אותה צורה, אבל כאן", "do": [
+      { "word": "כמקום גאומטרי", "act": "text", "id": "p1", "text": "לא גרף של פונקציה, אלא מקום גאומטרי", "role": "muted" },
+      { "word": "חזרה למיקוד", "act": "text", "id": "p2", "text": "חזרה למיקוד 2027, שאלון 572", "role": "accent" }
+    ]},
+    { "line": "בשאלה 1, יחד עם ישרים ומעגל", "do": [
+      { "act": "text", "id": "p3", "text": "שאלה 1: עם ישרים ומעגל, ולרוב אליפסה או פרבולה", "role": "muted" }
+    ]},
+
+    { "line": "אז מה ההגדרה?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 7], "y": [-6, 6], "ticks": 0 } }
+    ]},
+    { "line": "הפרבולה היא כל הנקודות שמרחקן", "do": [
+      { "act": "text", "id": "def", "text": "פרבולה: כל הנקודות שמרחקן מהמוקד שווה למרחקן מהמדריך", "role": "accent" },
+      { "word": "המוקד", "act": "step", "id": "pl", "step": "point", "args": { "id": "F", "x": 2, "y": 0, "label": "F", "pos": "se", "role": "accent" } },
+      { "word": "המדריך", "act": "step", "id": "pl", "step": "line", "args": { "id": "d", "x": -2, "dashed": true, "role": "data", "label": "מדריך", "labelY": 5.2, "pos": "w" } },
+      { "word": "המדריך", "act": "step", "id": "pl", "step": "equal", "args": { "id": "eq", "p": 4, "from": -5.5, "to": 5.5, "dur": 6, "delay": 0.8, "traceRole": "result" } },
+      { "word": "המוקד הוא p חצי", "act": "tex", "id": "f", "tex": "F\\left(\\tfrac p2,\\, 0\\right)", "role": "data" },
+      { "word": "x שווה מינוס p חצי", "act": "tex", "id": "dir", "tex": "x = -\\tfrac p2", "role": "data" },
+      { "word": "הקודקוד בראשית", "act": "text", "id": "ax", "text": "קודקוד בראשית, ציר הסימטריה: ציר $x$", "role": "muted" },
+      { "word": "הקודקוד בראשית", "act": "step", "id": "pl", "step": "point", "args": { "id": "O", "x": 0, "y": 0, "role": "result" } },
+      { "word": "וציר הסימטריה", "act": "step", "id": "pl", "step": "segment", "args": { "id": "axis", "from": [-3, 0], "to": [7, 0], "role": "accent" } }
+    ]},
+    { "line": "ואיך מגיעים מזה למשוואה?", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "q", "text": "מההגדרה למשוואה", "role": "muted" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 7], "y": [-6, 6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "focus": true, "directrix": true, "role": "data" } }
+    ]},
+    { "line": "נקודה כללית x פסיק y", "do": [
+      { "act": "step", "id": "pl", "step": "point", "args": { "id": "P", "x": 3.125, "y": 5, "label": "P(x,y)", "pos": "e", "role": "result" } },
+      { "word": "המרחק מהמוקד", "act": "step", "id": "pl", "step": "segment", "args": { "id": "PF", "from": "P", "to": [2, 0], "role": "accent" } },
+      { "word": "שורש של x פחות p חצי", "act": "tex", "id": "eq", "tex": "\\sqrt{[[(x - \\tfrac p2)^2 + y^2]]} = [[x + \\tfrac p2]]", "role": "data", "big": true },
+      { "word": "שורש של x פחות p חצי", "act": "part", "id": "eq", "n": 1 },
+      { "word": "המרחק מהמדריך", "act": "step", "id": "pl", "step": "segment", "args": { "id": "PD", "from": "P", "to": [-2, 5], "role": "data", "label": "x + \\tfrac p2", "pos": "n", "along": 0.25 } },
+      { "word": "x ועוד p חצי", "act": "part", "id": "eq", "n": 2 },
+      { "word": "משווים ומעלים בריבוע", "act": "tex", "id": "ex", "tex": "[[x^2]] - px + [[\\tfrac{p^2}{4}]] + y^2 = [[x^2]] + px + [[\\tfrac{p^2}{4}]]", "role": "text" },
+      { "word": "משווים ומעלים בריבוע", "act": "part", "id": "ex", "n": 1 },
+      { "word": "משווים ומעלים בריבוע", "act": "part", "id": "ex", "n": 2 },
+      { "word": "משווים ומעלים בריבוע", "act": "part", "id": "ex", "n": 3 },
+      { "word": "משווים ומעלים בריבוע", "act": "part", "id": "ex", "n": 4 },
+      { "word": "מתקזזים", "act": "mark", "id": "ex", "n": 1, "role": "error" },
+      { "word": "מתקזזים", "act": "mark", "id": "ex", "n": 3, "role": "error" },
+      { "word": "משני הצדדים", "act": "mark", "id": "ex", "n": 2, "role": "error" },
+      { "word": "משני הצדדים", "act": "mark", "id": "ex", "n": 4, "role": "error" },
+      { "word": "נותן y בריבוע", "act": "tex", "id": "res", "tex": "y^2 = 2px", "role": "result", "big": true }
+    ]},
+    { "line": "אז בפרבולה y בריבוע שווה 8x", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 7], "y": [-6, 6], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "role": "data" } },
+      { "word": "בפרבולה y בריבוע שווה 8x", "act": "tex", "id": "g", "tex": "y^2 = 8x", "role": "data" }
+    ]},
+    { "line": "נכון, 2p שווה 8", "do": [
+      { "act": "solve", "id": "s", "tex": "2p = 8,\\;\\; p = 4" },
+      { "word": "כלומר 2 פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "F", "x": 2, "y": 0, "label": "F(2,0)", "pos": "se", "role": "accent" } },
+      { "word": "והמדריך x שווה מינוס 2", "act": "solve", "id": "s", "tex": "F(2,\\, 0),\\;\\; x = -2", "role": "result" },
+      { "word": "והמדריך x שווה מינוס 2", "act": "step", "id": "pl", "step": "line", "args": { "id": "d", "x": -2, "dashed": true, "role": "data", "label": "x = -2", "labelY": 5.2, "pos": "w" } },
+      { "word": "לכתוב מוקד 4 פסיק 0", "act": "mistake", "id": "e", "tex": "F(4,\\, 0)" },
+      { "word": "לכתוב מוקד 4 פסיק 0", "act": "step", "id": "pl", "step": "point", "args": { "id": "bad", "x": 4, "y": 0, "label": "(4,0)", "pos": "ne", "role": "omer" } },
+      { "word": "תמיד p חצי", "act": "cross", "id": "e" },
+      { "word": "תמיד p חצי", "act": "step", "id": "pl", "step": "hi", "args": { "ids": ["bad"], "role": "error" } },
+      { "word": "תמיד p חצי", "act": "fix", "id": "e", "tex": "F\\left(\\tfrac p2,\\, 0\\right) = (2,\\, 0)" },
+      { "end": true, "act": "step", "id": "pl", "step": "remove", "args": { "ids": ["bad"] } }
+    ]},
+    { "line": "בוא נבדוק על נקודה. 2 פסיק 4", "do": [
+      { "word": "2 פסיק 4", "act": "step", "id": "pl", "step": "point", "args": { "id": "P", "x": 2, "y": 4, "label": "(2,4)", "pos": "se", "role": "result" } },
+      { "word": "כי 16", "act": "solve", "id": "s", "tex": "16 = 8 \\cdot 2 \\;\\checkmark", "role": "accent" }
+    ]},
+    { "line": "המרחק שלה מהמוקד 2 פסיק 0", "do": [
+      { "word": "הוא 4, אנכי", "act": "step", "id": "pl", "step": "segment", "args": { "id": "PF", "from": "P", "to": "F", "label": "4", "pos": "e", "role": "accent" } },
+      { "word": "2 ועוד 2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "PD", "from": "P", "to": [-2, 4], "label": "4", "pos": "n", "along": 0.75, "role": "data" } },
+      { "word": "2 ועוד 2", "act": "step", "id": "pl", "step": "angle", "args": { "id": "ra", "at": [-2, 4], "u": "P", "v": [-2, 0], "role": "data" } },
+      { "word": "שווים", "act": "solve", "id": "s", "tex": "PF = PD = 4", "role": "accent" }
+    ]},
+
+    { "line": "יש לזה שימוש פרקטי", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "pl", "scene": "anaPlane", "props": { "x": [-3, 10], "y": [-4, 9.5], "ticks": 0 } },
+      { "act": "step", "id": "pl", "step": "parabola", "args": { "id": "par", "p": 4, "focus": true, "directrix": true, "role": "data" } }
+    ]},
+    { "line": "שימוש גדול. המרחק של נקודה", "do": [
+      { "word": "שהוא פשוט x0", "act": "tex", "id": "pf", "tex": "PF = [[x_0]] [[+ \\tfrac p2]]", "role": "data", "big": true },
+      { "word": "שהוא פשוט x0", "act": "part", "id": "pf", "n": 1 },
+      { "word": "ועוד p חצי", "act": "part", "id": "pf", "n": 2 },
+      { "word": "הנקודה עם x0 שווה 8", "act": "step", "id": "pl", "step": "point", "args": { "id": "P", "x": 8, "y": 8, "label": "P(8,8)", "pos": "se", "role": "result" } },
+      { "word": "8 ועוד 2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "h1", "from": [-2, 8], "to": [0, 8], "label": "2", "pos": "n", "role": "data" } },
+      { "word": "8 ועוד 2", "act": "step", "id": "pl", "step": "segment", "args": { "id": "h2", "from": [0, 8], "to": "P", "label": "x_0 = 8", "pos": "n", "role": "data", "delay": 0.3 } },
+      { "word": "8 ועוד 2, 10", "act": "step", "id": "pl", "step": "segment", "args": { "id": "PF", "from": "P", "to": [2, 0], "label": "10", "pos": "nw", "role": "accent" } },
+      { "word": "8 ועוד 2, 10", "act": "solve", "id": "s", "tex": "PF = 8 + 2 = 10", "role": "result" }
+    ]},
+    { "line": "בוא נבדוק. y בריבוע שווה 64", "do": [
+      { "word": "הפרשים 6 ו-8", "act": "step", "id": "pl", "step": "segment", "args": { "id": "lx", "from": [2, 0], "to": [8, 0], "label": "6", "pos": "s", "dashed": true, "role": "muted" } },
+      { "word": "הפרשים 6 ו-8", "act": "step", "id": "pl", "step": "segment", "args": { "id": "ly", "from": [8, 0], "to": "P", "label": "8", "pos": "e", "dashed": true, "role": "muted", "delay": 0.3 } },
+      { "word": "עובד", "act": "solve", "id": "s", "tex": "\\sqrt{6^2 + 8^2} = 10 \\;\\checkmark", "role": "accent" }
+    ]},
+    { "line": "ועכשיו הפוך: הפרבולה", "do": [
+      { "act": "step", "id": "pl", "step": "dim", "args": { "ids": ["P", "h1", "h2", "PF", "lx", "ly"] } },
+      { "act": "text", "id": "q", "text": "הפוך: $x_0 = 3$, $PF = 5$. מה $p$?", "role": "muted" },
+      { "word": "3 ועוד p חצי שווה 5", "act": "solve", "id": "s2", "tex": "3 + \\tfrac p2 = 5" },
+      { "word": "p שווה 4", "act": "solve", "id": "s2", "tex": "\\tfrac p2 = 2,\\;\\; p = 4", "role": "result" },
+      { "word": "p שווה 4", "act": "step", "id": "pl", "step": "point", "args": { "id": "Q", "x": 3, "y": 4.899, "label": "x_0 = 3", "pos": "nw", "role": "result" } },
+      { "word": "p שווה 4", "act": "step", "id": "pl", "step": "segment", "args": { "id": "QF", "from": "Q", "to": [2, 0], "label": "5", "pos": "e", "role": "accent", "delay": 0.3 } }
+    ]}
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "1d-2",
+  "subchapter": "1ד",
+  "title": "הוכחת התחלקות, ונוסחה לסדרת נסיגה",
+  "sections": ["סוג 2: הוכחת התחלקות", "סוג 3: נוסחה מפורשת לסדרת נסיגה"],
+  "beats": [
+    { "line": "ומה עם שאלות של", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סוג 2: הוכחת התחלקות" }
+    ]},
+    { "line": "קודם כל, מה זה אומר", "do": [
+      { "word": "מתחלק ב-6?", "act": "text", "id": "q", "text": "מתחלק ב-$6$:", "role": "muted" },
+      { "word": "שאפשר לכתוב אותו", "act": "tex", "id": "m", "tex": "x = 6\\cdot m", "role": "data", "big": true },
+      { "word": "מספר שלם", "act": "text", "id": "int", "text": "$m$ מספר שלם", "role": "muted" },
+      { "word": "בהנחה כותבים", "act": "text", "id": "as", "text": "בהנחה כותבים בדיוק את זה", "role": "accent" }
+    ]},
+    { "line": "דוגמה: נוכיח ש-7", "do": [
+      { "act": "clear" },
+      { "word": "נוכיח ש-7", "act": "text", "id": "ask", "text": "הוכח: $7^n - 1$ מתחלק ב-$6$ לכל $n$ טבעי" },
+      { "word": "בסיס", "act": "solve", "id": "p", "text": "בסיס: $7 - 1 = 6$ ✓" },
+      { "word": "הנחה", "act": "solve", "id": "p", "text": "הנחה: $7^k - 1 = 6m$", "role": "data" },
+      { "end": true, "act": "try", "hint": "כתבו את $7^{k+1} - 1$ כך שיופיע בו $7^k - 1$" }
+    ]},
+    { "line": "צעד: 7 בחזקת k ועוד 1", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "bl", "scene": "divBlocks", "props": { "whole": "7^{k+1} - 1", "groups": [
+        { "tex": "7^k - 1", "count": 7, "w": 60, "label": "7\\,(7^k - 1)", "brace": "7\\,(7^k - 1) = 7^{k+1} - 7", "role": "data" },
+        { "tex": "6", "count": 1, "w": 56, "role": "result" }
+      ] } },
+      { "act": "text", "id": "h", "text": "צעד", "role": "muted" },
+      { "act": "solve", "id": "p", "tex": "7^{k+1} - 1 = 7\\cdot 7^k - 1" },
+      { "word": "7 כפול סוגריים", "act": "step", "id": "bl", "step": "piece", "args": { "upto": 1 } },
+      { "word": "ועוד 6", "act": "step", "id": "bl", "step": "piece", "args": { "upto": 2 } },
+      { "word": "ועוד 6", "act": "solve", "id": "p", "tex": "= 7\\,(7^k - 1) + 6", "role": "result" }
+    ]},
+    { "line": "כשפותחים את הסוגריים", "do": [
+      { "word": "מקבלים 7 בחזקת", "act": "step", "id": "bl", "step": "brace", "args": { "g": 1 } },
+      { "word": "מוסיפים 6 כדי לתקן", "act": "text", "id": "fix6", "text": "מוסיפים $6$ כדי לתקן", "role": "result" },
+      { "word": "לפי ההנחה", "act": "solve", "id": "p", "tex": "= 7\\cdot 6m + 6" },
+      { "word": "סכום של שני מספרים", "act": "step", "id": "bl", "step": "check", "args": { "text": "כל חלק מתחלק ב-$6$" } },
+      { "word": "סכום של שני מספרים", "act": "solve", "id": "p", "text": "שני החלקים מתחלקים ב-$6$", "role": "accent" }
+    ]},
+    { "line": "דוגמה שנייה, עם פולינום", "do": [
+      { "act": "clear" },
+      { "word": "n בשלישית ועוד 2n", "act": "text", "id": "ask", "text": "הוכח: $n^3 + 2n$ מתחלק ב-$3$" },
+      { "word": "בסיס", "act": "solve", "id": "p", "text": "בסיס: $1 + 2 = 3$ ✓" },
+      { "word": "בצעד פותחים", "act": "scene", "id": "bl", "scene": "divBlocks", "props": { "whole": "(k+1)^3 + 2(k+1)", "groups": [
+        { "tex": "k^3 + 2k", "count": 1, "w": 220, "role": "data" },
+        { "tex": "3k^2 + 3k + 3", "count": 1, "w": 250, "brace": "3\\,(k^2 + k + 1)", "role": "result" }
+      ] } },
+      { "word": "בצעד פותחים", "act": "solve", "id": "s", "tex": "(k+1)^3 + 2(k+1)" },
+      { "word": "מסדרים", "act": "step", "id": "bl", "step": "piece", "args": { "upto": 1 } },
+      { "word": "ועוד 3k בריבוע", "act": "step", "id": "bl", "step": "piece", "args": { "upto": 2 } },
+      { "word": "ועוד 3k בריבוע", "act": "solve", "id": "s", "tex": "= (k^3 + 2k) + 3k^2 + 3k + 3" },
+      { "word": "כותבים כ-3 כפול", "act": "step", "id": "bl", "step": "brace", "args": { "g": 2 } },
+      { "word": "כותבים כ-3 כפול", "act": "solve", "id": "s", "tex": "= (k^3 + 2k) + 3\\,(k^2 + k + 1)", "role": "result" },
+      { "word": "שני החלקים מתחלקים", "act": "step", "id": "bl", "step": "check", "args": { "text": "כל חלק מתחלק ב-$3$" } }
+    ]},
+    { "line": "אז הרעיון תמיד אותו דבר", "do": [
+      { "word": "לפרק את הביטוי", "act": "text", "id": "idea", "text": "חלק מההנחה, וחלק שמתחלק בבירור", "role": "accent" }
+    ]},
+
+    { "line": "הבטחת שנוכיח", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סוג 3: נוסחה מפורשת לסדרת נסיגה" }
+    ]},
+    { "line": "נכון. a-1 שווה 5", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "ch", "scene": "recurChain", "props": { "labels": ["a_1", "\\cdots", "a_k", "a_{k+1}"], "rule": "\\times 2 - 3" } },
+      { "word": "a-1 שווה 5", "act": "tex", "id": "g", "tex": "a_1 = 5,\\qquad a_{n+1} = 2a_n - 3", "role": "data" },
+      { "word": "a-1 שווה 5", "act": "step", "id": "ch", "step": "next", "args": { "upto": 1 } },
+      { "word": "נוכיח ש-a-n", "act": "text", "id": "ask", "text": "הוכח: $a_n = 2^n + 3$" },
+      { "word": "בסיס", "act": "solve", "id": "p", "text": "בסיס: $2^1 + 3 = 5 = a_1$ ✓" },
+      { "word": "בסיס", "act": "step", "id": "ch", "step": "below", "args": { "i": 1, "tex": "2^1 + 3 = 5", "role": "accent" } },
+      { "word": "הנחה", "act": "step", "id": "ch", "step": "next", "args": { "upto": 3 } },
+      { "word": "הנחה", "act": "solve", "id": "p", "text": "הנחה: $a_k = 2^k + 3$", "role": "data" },
+      { "word": "הנחה", "act": "step", "id": "ch", "step": "below", "args": { "i": 3, "tex": "2^k + 3", "role": "data" } },
+      { "end": true, "act": "try", "hint": "$a_{k+1} = 2a_k - 3$: הציבו בו את ההנחה" }
+    ]},
+    { "line": "צעד: a-k-ועוד-1 שווה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "ch", "scene": "recurChain", "props": { "labels": ["a_1", "\\cdots", "a_k", "a_{k+1}"], "rule": "\\times 2 - 3" } },
+      { "act": "step", "id": "ch", "step": "next", "args": { "upto": 3 } },
+      { "act": "step", "id": "ch", "step": "below", "args": { "i": 3, "tex": "2^k + 3", "role": "data" } },
+      { "act": "text", "id": "h", "text": "צעד", "role": "muted" },
+      { "word": "לפי כלל הנסיגה", "act": "step", "id": "ch", "step": "next", "args": { "upto": 4 } },
+      { "word": "לפי כלל הנסיגה", "act": "solve", "id": "p", "tex": "a_{k+1} = 2a_k - 3" },
+      { "word": "לפי ההנחה זה", "act": "solve", "id": "p", "tex": "= 2\\,(2^k + 3) - 3" },
+      { "word": "כלומר 2 בחזקת", "act": "solve", "id": "p", "tex": "= 2^{k+1} + 6 - 3" },
+      { "word": "יוצא 2 בחזקת", "act": "solve", "id": "p", "tex": "= 2^{k+1} + 3", "role": "result" },
+      { "word": "בדיוק הנוסחה", "act": "step", "id": "ch", "step": "below", "args": { "i": 4, "tex": "2^{k+1} + 3", "role": "result" } }
+    ]},
+    { "line": "כי בסדרת נסיגה", "do": [
+      { "word": "הוא הגשר", "act": "step", "id": "ch", "step": "bridge", "args": { "i": 3 } },
+      { "word": "הוא הגשר", "act": "text", "id": "br", "text": "כלל הנסיגה הוא הגשר מ-$k$ ל-$k+1$", "role": "accent" }
+    ]}
+  ]
+}

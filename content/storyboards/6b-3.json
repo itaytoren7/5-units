@@ -1,0 +1,100 @@
+{
+  "id": "6b-3",
+  "subchapter": "6ב",
+  "title": "פרמטרים, וקריאת גרף הנגזרת",
+  "sections": ["פרמטרים", "קריאת גרף הנגזרת", "טעויות נפוצות", "סיכום", "דף נוסחאות – 6ב"],
+  "beats": [
+    { "line": "ומה עם פונקציות עם פרמטר", "do": [
+      { "act": "title", "text": "פונקציות עם פרמטרים" }
+    ]},
+    { "line": "כל נתון בשאלה הופך למשוואה", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "כל נתון בשאלה הופך למשוואה", "role": "muted" },
+      { "word": "הופך לשתי משוואות", "act": "text", "id": "c", "text": "קיצון ב-$(1,\\, 2)$: $f(1) = 2$, $f'(1) = 0$", "role": "data" },
+      { "word": "ניקח x בשלישית", "act": "solve", "id": "s", "tex": "f(x) = x^3 + ax^2 + bx", "role": "data" },
+      { "word": "מקבלים", "act": "try", "hint": "$f(1) = 2$ וגם $f'(1) = 0$, כאשר $f'(x) = 3x^2 + 2ax + b$" },
+      { "word": "1 ועוד a ועוד b", "act": "solve", "id": "s", "tex": "1 + a + b = 2" },
+      { "word": "ו-3 ועוד 2a", "act": "solve", "id": "s", "tex": "3 + 2a + b = 0" },
+      { "word": "מחסירים", "act": "solve", "id": "s", "tex": "2 + a = -2" },
+      { "word": "a שווה מינוס 4", "act": "solve", "id": "s", "tex": "a = -4,\\quad b = 5", "role": "result" }
+    ]},
+    { "line": "ואחרי שמוצאים את הפרמטרים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-0.4, 3], "y": [-0.6, 3.4], "table": true } },
+      { "act": "solve", "id": "s", "tex": "f(x) = x^3 - 4x^2 + 5x", "role": "data" },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x^3 - 4x^2 + 5x" } },
+      { "act": "solve", "id": "s", "tex": "f'(x) = (3x - 5)(x - 1)" },
+      { "word": "שבאמת יש שם קיצון", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": 1, "label": "(1,\\, 2)", "dy": -30 } },
+      { "word": "עם טבלת סימנים", "act": "step", "id": "g", "step": "table", "args": { "at": [1, "5/3"], "labels": ["1", "\\tfrac53"] } },
+      { "word": "עם טבלת סימנים", "act": "step", "id": "g", "step": "sign", "args": { "i": 0, "s": "+", "on": "f", "delay": 0.5 } },
+      { "word": "עם טבלת סימנים", "act": "step", "id": "g", "step": "sign", "args": { "i": 1, "s": "-", "on": "f", "delay": 1 } },
+      { "word": "עם טבלת סימנים", "act": "step", "id": "g", "step": "sign", "args": { "i": 2, "s": "+", "on": "f", "delay": 1.5 } },
+      { "end": true, "act": "text", "id": "ok", "text": "$+ \\to -$: באמת מקסימום", "role": "result" }
+    ]},
+
+    { "line": "ומה עם שאלות שנותנות את הגרף של הנגזרת", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-2.5, 3.5], "y": [-4, 3], "table": true } },
+      { "word": "את הגרף של הנגזרת", "act": "step", "id": "g", "step": "curve", "args": { "id": "d", "f": "-x^2 + x + 2", "role": "data", "label": "f'(x)", "at": [2.75, 1.6] } }
+    ]},
+    { "line": "אלה שאלות שכדאי לתרגל", "do": [
+      { "word": "מעל ציר x", "act": "step", "id": "g", "step": "table", "args": { "at": [-1, 2] } },
+      { "word": "מעל ציר x", "act": "step", "id": "g", "step": "area", "args": { "on": "d", "from": -1, "to": 2, "role": "accent" } },
+      { "word": "הפונקציה עולה", "act": "step", "id": "g", "step": "sign", "args": { "i": 1, "s": "+" } },
+      { "word": "הפונקציה עולה", "act": "text", "id": "up", "text": "$f'$ מעל הציר: $f$ עולה", "role": "accent" },
+      { "word": "מתחת לציר", "act": "step", "id": "g", "step": "area", "args": { "on": "d", "from": -2.5, "to": -1, "role": "error" } },
+      { "word": "מתחת לציר", "act": "step", "id": "g", "step": "area", "args": { "on": "d", "from": 2, "to": 3.5, "role": "error", "delay": 0.2 } },
+      { "word": "יורדת", "act": "step", "id": "g", "step": "sign", "args": { "i": 0, "s": "-" } },
+      { "word": "יורדת", "act": "step", "id": "g", "step": "sign", "args": { "i": 2, "s": "-", "delay": 0.3 } },
+      { "word": "יורדת", "act": "text", "id": "down", "text": "$f'$ מתחת לציר: $f$ יורדת", "role": "error" },
+      { "word": "חוצה את הציר", "act": "step", "id": "g", "step": "point", "args": { "x": -1, "y": 0, "role": "result" } },
+      { "word": "חוצה את הציר", "act": "step", "id": "g", "step": "point", "args": { "x": 2, "y": 0, "role": "result", "delay": 0.3 } },
+      { "word": "יש לפונקציה קיצון", "act": "text", "id": "ext", "text": "$f'$ חוצה את הציר: קיצון של $f$", "role": "result" },
+      { "word": "שלגרף הנגזרת יש קיצון", "act": "step", "id": "g", "step": "point", "args": { "on": "d", "x": 0.5, "role": "data" } },
+      { "word": "נקודת פיתול", "act": "text", "id": "inf", "text": "קיצון של $f'$: פיתול של $f$", "role": "data" }
+    ]},
+    { "line": "כלומר הגובה של גרף הנגזרת", "do": [
+      { "word": "רק הסימן", "act": "mark", "id": "up", "role": "result" },
+      { "word": "רק הסימן", "act": "mark", "id": "down", "role": "result" }
+    ]},
+    { "line": "בדיוק. זו המלכודת", "do": [
+      { "word": "המלכודת", "act": "text", "id": "trap", "text": "מלכודת: לקרוא את $f'$ כאילו הוא $f$", "role": "error" },
+      { "word": "נקודת מקסימום של גרף הנגזרת", "act": "step", "id": "g", "step": "point", "args": { "on": "d", "x": 0.5, "role": "result", "label": "(0.5,\\, 2.25)", "dy": -28 } },
+      { "word": "עולה הכי מהר", "act": "text", "id": "fast", "text": "מקסימום של $f'$: שם $f$ עולה הכי מהר", "role": "result" }
+    ]},
+
+    { "line": "אחת: לדלג על תחום ההגדרה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "x\\sqrt{4 - x^2}:\\;\\; x = 3" },
+      { "word": "תחום ההגדרה", "act": "cross", "id": "e1" },
+      { "word": "תחום ההגדרה", "act": "fix", "id": "e1", "tex": "-2 \\le x \\le 2" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "f = x^3:\\;\\; f'(0) = 0" },
+      { "word": "רק כי הנגזרת אפס", "act": "cross", "id": "e2" },
+      { "word": "בלי טבלת סימנים", "act": "fix", "id": "e2", "tex": "+ \\;\\big|\\; +" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "x:\\;\\; 0,\\;\\; 2" },
+      { "word": "שמחוץ לתחום", "act": "cross", "id": "e3" },
+      { "word": "שמחוץ לתחום", "act": "fix", "id": "e3", "tex": "x:\\;\\; 0,\\;\\; 1,\\;\\; 2" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "x = -1" },
+      { "word": "רק את ה-x", "act": "cross", "id": "e4" },
+      { "word": "שתי הקואורדינטות", "act": "fix", "id": "e4", "tex": "(-1,\\; 10)" },
+      { "word": "חמש", "act": "mistake", "id": "e5", "tex": "\\pm\\sqrt{2}" },
+      { "word": "נקודות קיצון בקצוות", "act": "cross", "id": "e5" },
+      { "word": "תחום סגור", "act": "fix", "id": "e5", "tex": "\\pm\\sqrt{2},\\;\\; \\pm 2" }
+    ]},
+
+    { "line": "ששה שלבים: תחום", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום: ששה שלבים" },
+      { "word": "תחום", "act": "text", "id": "r1", "text": "1. תחום   ·   2. חיתוך עם הצירים", "role": "data" },
+      { "word": "אסימפטוטות", "act": "text", "id": "r2", "text": "3. אסימפטוטות   ·   4. $f'$ וטבלת סימנים", "role": "data" },
+      { "word": "נגזרת שנייה", "act": "text", "id": "r3", "text": "5. $f''$ ופיתול   ·   6. סרטוט", "role": "data" },
+      { "word": "קיצון דורש", "act": "text", "id": "r4", "text": "קיצון: רק עם החלפת סימן", "role": "accent" },
+      { "word": "וקיצון הוא מקומי", "act": "text", "id": "r5", "text": "וקיצון הוא מקומי", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא מפעילים", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

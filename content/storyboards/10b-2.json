@@ -1,0 +1,117 @@
+{
+  "id": "10b-2",
+  "subchapter": "10ב",
+  "title": "מציאת הזמן, מחצית חיים והצורה עם e",
+  "sections": ["מציאת הזמן בעזרת לוגריתם", "זמן מחצית החיים", "הצורה הרציפה: M0 כפול e בחזקת kt", "השוואת שני תהליכים"],
+  "beats": [
+    { "line": "וכשהנעלם הוא t?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "expPlot", "props": { "x": [0, 21], "y": [0, 48000], "xn": "t", "yn": "M", "xt": [5, 15], "yt": [[10000, "10{,}000"], [20000, "20{,}000"], [40000, "40{,}000"]], "left": 100, "yo": 48 } }
+    ]},
+    { "line": "בשביל זה יש לוגריתם", "do": [
+      { "word": "אם q בחזקת t שווה c", "act": "tex", "id": "T", "tex": "q^t = c \\;\\Rightarrow\\; t = \\dfrac{\\ln c}{\\ln q}", "role": "data", "big": true },
+      { "word": "חוזרים לפיקדון", "act": "step", "id": "g", "step": "curve", "args": { "fn": "deposit", "label": "10{,}000\\cdot 1.08^t", "at": 15, "dx": -84, "dy": -8 } },
+      { "word": "אחרי כמה שנים", "act": "text", "id": "ask", "text": "מתי הסכום יוכפל?" },
+      { "end": true, "act": "try", "hint": "מחלקים ב-$M_0$: $1.08^t = 2$" }
+    ]},
+    { "line": "10,000 כפול 1.08 בחזקת t שווה 20,000", "do": [
+      { "act": "solve", "id": "s", "tex": "10{,}000 \\cdot 1.08^t = 20{,}000" },
+      { "word": "מחלקים", "act": "solve", "id": "s", "tex": "1.08^t = 2" }
+    ]},
+    { "line": "ו-t שווה ln 2 חלקי ln 1.08", "do": [
+      { "word": "בערך 0.693", "act": "solve", "id": "s", "tex": "t = \\dfrac{\\ln 2}{\\ln 1.08} \\approx \\dfrac{0.693}{0.077} \\approx 9", "role": "result" },
+      { "word": "בערך 9 שנים", "act": "step", "id": "g", "step": "periods", "args": { "T": 9, "n": 1, "y0": 10000, "factor": 2, "xlabels": ["9", "18"] } },
+      { "word": "זה זמן ההכפלה", "act": "text", "id": "dbl", "text": "זמן הכפלה: לא תלוי ב-$M_0$", "role": "accent" },
+      { "word": "לא תלוי בסכום", "act": "step", "id": "g", "step": "periods", "args": { "T": 9, "n": 2, "y0": 10000, "factor": 2, "xlabels": ["9", "18"] } }
+    ]},
+    { "line": "ובדעיכה: החומר של 800 גרם", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "d", "scene": "expPlot", "props": { "x": [0, 10], "y": [0, 880], "xn": "t", "yn": "M", "xt": [2, 4, 6], "yt": [[80, "80"], [800, "800"]], "left": 70, "yo": 28 } },
+      { "word": "החומר של 800 גרם", "act": "step", "id": "d", "step": "curve", "args": { "fn": "decay800", "label": "800\\cdot 0.75^t", "at": 2, "dx": 70, "dy": -18 } },
+      { "word": "החומר של 800 גרם", "act": "text", "id": "h", "text": "$800$ גרם, ירידה של 25% בשעה", "role": "data" },
+      { "word": "יישארו 10 אחוז", "act": "step", "id": "d", "step": "hline", "args": { "v": 80, "role": "data", "label": "10\\%", "dy": -2 } },
+      { "word": "0.75 בחזקת t", "act": "solve", "id": "s", "tex": "0.75^t = 0.1" },
+      { "word": "t שווה ln 0.1", "act": "solve", "id": "s", "tex": "t = \\dfrac{\\ln 0.1}{\\ln 0.75}" },
+      { "word": "בערך מינוס 2.303", "act": "solve", "id": "s", "tex": "\\approx \\dfrac{-2.303}{-0.288} \\approx 8", "role": "result" },
+      { "word": "בערך 8 שעות", "act": "step", "id": "d", "step": "drop", "args": { "fn": "decay800", "x": 8, "label": "8" } },
+      { "word": "שני המספרים שליליים", "act": "text", "id": "sg", "text": "שלילי חלקי שלילי: זמן חיובי", "role": "accent" }
+    ]},
+
+    { "line": "וזמן מחצית חיים זה אותו רעיון?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "h", "scene": "expPlot", "props": { "x": [0, 42], "y": [0, 1.15], "xn": "t", "yn": "M", "yt": [[1, "M_0"]], "left": 84, "yo": 40 } },
+      { "act": "step", "id": "h", "step": "curve", "args": { "fn": "half10", "role": "data" } }
+    ]},
+    { "line": "בדיוק, עם c שווה חצי", "do": [
+      { "word": "זמן מחצית החיים T", "act": "step", "id": "h", "step": "periods", "args": { "T": 10, "n": 1, "y0": 1, "ylabels": ["\\tfrac12 M_0", "\\tfrac14 M_0", "\\tfrac18 M_0"], "xlabels": ["T", "2T", "3T"] } },
+      { "word": "q בחזקת T שווה חצי", "act": "tex", "id": "hl", "tex": "q^T = \\tfrac12 \\;\\Rightarrow\\; T = \\dfrac{\\ln\\frac12}{\\ln q}", "role": "data", "big": true },
+      { "word": "וגם הוא לא תלוי", "act": "text", "id": "ind", "text": "לא תלוי בכמות ההתחלתית", "role": "accent" }
+    ]},
+    { "line": "ויש דרך נוחה לכתוב", "do": [
+      { "word": "M של t שווה M0 כפול חצי", "act": "tex", "id": "mt", "tex": "M(t) = M_0 \\cdot \\left(\\tfrac12\\right)^{t/T}", "role": "data" },
+      { "word": "כל מחצית חיים", "act": "step", "id": "h", "step": "periods", "args": { "T": 10, "n": 2, "y0": 1, "ylabels": ["\\tfrac12 M_0", "\\tfrac14 M_0", "\\tfrac18 M_0"], "xlabels": ["T", "2T", "3T"] } },
+      { "word": "3 מחציות חיים", "act": "step", "id": "h", "step": "periods", "args": { "T": 10, "n": 3, "y0": 1, "ylabels": ["\\tfrac12 M_0", "\\tfrac14 M_0", "\\tfrac18 M_0"], "xlabels": ["T", "2T", "3T"] } },
+      { "word": "ונשארת שמינית", "act": "solve", "id": "s", "tex": "30 = 3T:\\qquad \\left(\\tfrac12\\right)^3 = \\tfrac18", "role": "result" },
+      { "word": "q שווה חצי בחזקת 1", "act": "solve", "id": "s", "tex": "q = \\left(\\tfrac12\\right)^{\\frac{1}{10}} \\approx 0.933" },
+      { "word": "ירידה של כ-6.7", "act": "text", "id": "r", "text": "ירידה של כ-6.7% ביום", "role": "muted" }
+    ]},
+
+    { "line": "ולמה בחלק מהשאלות", "do": [
+      { "act": "clear" }
+    ]},
+    { "line": "הוא הבסיס הטבעי", "do": [
+      { "word": "הנגזרת של M0", "act": "tex", "id": "m", "tex": "M(t) = M_0\\,e^{kt}", "role": "data", "big": true },
+      { "word": "היא k כפול M", "act": "tex", "id": "d", "tex": "M'(t) = k \\cdot M(t)", "role": "result" },
+      { "word": "קצב השינוי", "act": "text", "id": "p", "text": "קצב השינוי פרופורציוני לכמות", "role": "muted" },
+      { "word": "שתי הצורות שקולות", "act": "tex", "id": "eq", "tex": "[[q^t = e^{kt}]] \\;\\Rightarrow\\; [[q = e^k]],\\qquad [[k = \\ln q]]", "role": "data" },
+      { "word": "q בחזקת t שווה e", "act": "part", "id": "eq", "n": 1 },
+      { "word": "ולכן q שווה e", "act": "part", "id": "eq", "n": 2 },
+      { "word": "ו-k שווה ln q", "act": "part", "id": "eq", "n": 3 },
+      { "word": "גדילה של 8 אחוז", "act": "solve", "id": "s", "tex": "k = \\ln 1.08 \\approx 0.077", "role": "result" }
+    ]},
+    { "line": "ולהפך: אם נתון", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "k", "scene": "expPlot", "props": { "x": [0, 12.5], "y": [0, 560], "xn": "t", "yn": "M", "xt": [2, 6, 8, 10], "yt": [[250, "250"], [500, "500"]], "left": 70, "yo": 28 } },
+      { "word": "אם נתון", "act": "solve", "id": "s", "tex": "M(t) = 500\\,e^{-0.2t}", "role": "data" },
+      { "word": "אם נתון", "act": "step", "id": "k", "step": "curve", "args": { "fn": "k500", "label": "500\\,e^{-0.2t}", "at": 6, "dx": 40, "dy": -34 } },
+      { "word": "אז q שווה e", "act": "solve", "id": "s", "tex": "q = e^{-0.2} \\approx 0.819" },
+      { "word": "בערך 0.819", "act": "step", "id": "k", "step": "periods", "args": { "T": 1, "n": 1, "y0": 500, "factor": 0.819, "xlabels": ["1"] } },
+      { "word": "ירידה של כ-18.1", "act": "text", "id": "r", "text": "ירידה של כ-18.1% ליחידת זמן", "role": "muted" },
+      { "word": "k שלילי זה דעיכה", "act": "text", "id": "kk", "text": "$k < 0$ דעיכה, $k > 0$ גדילה", "role": "accent" }
+    ]},
+    { "line": "וזמן מחצית חיים מהצורה הזאת?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "k", "scene": "expPlot", "props": { "x": [0, 12.5], "y": [0, 560], "xn": "t", "yn": "M", "xt": [2, 6, 8, 10], "yt": [[250, "250"], [500, "500"]], "left": 70, "yo": 28 } },
+      { "act": "step", "id": "k", "step": "curve", "args": { "fn": "k500", "label": "500\\,e^{-0.2t}", "at": 6, "dx": 40, "dy": -34 } },
+      { "act": "tex", "id": "f", "tex": "M(t) = 500\\,e^{-0.2t}", "role": "muted" }
+    ]},
+    { "line": "e בחזקת מינוס 0.2T שווה חצי", "do": [
+      { "act": "solve", "id": "s", "tex": "e^{-0.2T} = \\tfrac12", "role": "data" },
+      { "act": "step", "id": "k", "step": "hline", "args": { "v": 250, "role": "data" } },
+      { "word": "מפעילים ln", "act": "solve", "id": "s", "tex": "-0.2T = \\ln\\tfrac12 \\approx -0.693" },
+      { "word": "אז T שווה", "act": "solve", "id": "s", "tex": "T = \\dfrac{0.693}{0.2} \\approx 3.47", "role": "result" },
+      { "word": "בערך 3.47", "act": "step", "id": "k", "step": "drop", "args": { "fn": "k500", "x": 3.47, "label": "3.47" } }
+    ]},
+
+    { "line": "יש שאלות שבהן שני דברים", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "c", "scene": "expPlot", "props": { "x": [0, 14], "y": [70, 160], "xn": "t", "yn": "M", "xt": [2, 4, 6, 10, 12], "yt": [[80, "80{,}000"], [100, "100{,}000"], [120, "120{,}000"], [140, "140{,}000"]], "left": 108, "yo": 50 } }
+    ]},
+    { "line": "כן, ושואלים מתי הם ישתוו", "do": [
+      { "word": "עיר א'", "act": "text", "id": "A", "text": "עיר א': $100{,}000$, גדלה ב-2%", "role": "data" },
+      { "word": "עיר א'", "act": "step", "id": "c", "step": "curve", "args": { "fn": "townA", "text": "א'", "at": 13, "dx": 0, "dy": 26 } },
+      { "word": "עיר ב'", "act": "text", "id": "B", "text": "עיר ב': $80{,}000$, גדלה ב-5%", "role": "accent" },
+      { "word": "עיר ב'", "act": "step", "id": "c", "step": "curve", "args": { "fn": "townB", "role": "accent", "text": "ב'", "at": 11, "dx": -14, "dy": -24 } },
+      { "end": true, "act": "try", "hint": "מחלקים, כדי לקבל חזקה אחת: $\\left(\\tfrac{1.05}{1.02}\\right)^t$" }
+    ]},
+    { "line": "100,000 כפול 1.02 בחזקת t שווה", "do": [
+      { "act": "solve", "id": "s", "tex": "100{,}000 \\cdot 1.02^t = 80{,}000 \\cdot 1.05^t" }
+    ]},
+    { "line": "מחלקים ב-80,000", "do": [
+      { "word": "1.05 חלקי 1.02, הכול", "act": "solve", "id": "s", "tex": "\\left(\\dfrac{1.05}{1.02}\\right)^t = 1.25" },
+      { "word": "בערך 0.223", "act": "solve", "id": "s", "tex": "t = \\dfrac{\\ln 1.25}{\\ln\\frac{1.05}{1.02}} \\approx \\dfrac{0.223}{0.029} \\approx 7.7", "role": "result" },
+      { "word": "בערך 7.7 שנים", "act": "step", "id": "c", "step": "drop", "args": { "fn": "townA", "x": 7.7, "label": "7.7", "base": 70 } },
+      { "word": "הטריק", "act": "text", "id": "tr", "text": "הטריק: חזקה אחת שבסיסה מנה", "role": "accent" }
+    ]}
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "5a-2",
+  "subchapter": "5א",
+  "title": "חילוק, השוואת חלקים ומשוואה ריבועית",
+  "sections": ["חילוק", "השוואת חלקים", "משוואה ריבועית", "טעויות נפוצות", "סיכום", "דף נוסחאות – 5א"],
+  "beats": [
+    { "line": "ואיך מחלקים במספר מרוכב?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "חילוק" }
+    ]},
+    { "line": "כאן הצמוד נכנס לפעולה", "do": [
+      { "act": "clear" },
+      { "word": "כופלים את המונה והמכנה", "act": "text", "id": "how", "text": "כופלים מונה ומכנה בצמוד של המכנה" },
+      { "word": "כופלים את המונה והמכנה", "act": "tex", "id": "f", "tex": "\\dfrac{z_1}{z_2} = \\dfrac{z_1\\,\\bar z_2}{z_2\\,\\bar z_2}", "role": "data", "big": true },
+      { "word": "המכנה הופך למספר ממשי", "act": "text", "id": "real", "text": "המכנה הופך לממשי: $z\\,\\bar z = a^2 + b^2$", "role": "accent" }
+    ]},
+    { "line": "דוגמה: 3 ועוד 4i חלקי 1 פחות 2i", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "q", "tex": "\\dfrac{3 + 4i}{1 - 2i}", "role": "data", "big": true },
+      { "act": "scene", "id": "g", "scene": "foilGrid" },
+      { "word": "כופלים למעלה", "act": "try", "hint": "כופלים את המונה ואת המכנה ב-$1 + 2i$" },
+      { "word": "כופלים למעלה", "act": "solve", "id": "s", "tex": "= \\dfrac{(3 + 4i)(1 + 2i)}{(1 - 2i)(1 + 2i)}" },
+      { "word": "במכנה: 1 ועוד 4", "act": "step", "id": "g", "step": "set", "args": { "rows": ["1", "-2i"], "cols": ["1", "2i"], "cells": ["1", "2i", "-2i", "-4i^2"] } },
+      { "word": "במכנה: 1 ועוד 4", "act": "step", "id": "g", "step": "cell", "args": { "upto": 4, "gap": 0.25 } },
+      { "word": "כלומר 5", "act": "step", "id": "g", "step": "cancel", "args": { "cells": [2, 3] } },
+      { "word": "כלומר 5", "act": "step", "id": "g", "step": "flip", "args": { "n": 4, "tex": "+4" } },
+      { "word": "כלומר 5", "act": "step", "id": "g", "step": "sum", "args": { "tex": "= 5" } },
+      { "word": "כלומר 5", "act": "solve", "id": "s", "tex": "(1 - 2i)(1 + 2i) = 1 + 4 = 5" },
+      { "word": "במונה: 3", "act": "step", "id": "g", "step": "set", "args": { "rows": ["3", "4i"], "cols": ["1", "2i"], "cells": ["3", "6i", "4i", "8i^2"] } },
+      { "word": "במונה: 3", "act": "step", "id": "g", "step": "cell", "args": { "n": 1 } },
+      { "word": "6i ועוד", "act": "step", "id": "g", "step": "cell", "args": { "n": 2 } },
+      { "word": "4i ועוד", "act": "step", "id": "g", "step": "cell", "args": { "n": 3 } },
+      { "word": "8 i בריבוע", "act": "step", "id": "g", "step": "cell", "args": { "n": 4 } },
+      { "word": "כלומר מינוס 5", "act": "step", "id": "g", "step": "flip", "args": { "n": 4, "tex": "-8" } },
+      { "word": "כלומר מינוס 5", "act": "step", "id": "g", "step": "sum", "args": { "tex": "= -5 + 10i" } },
+      { "word": "מחלקים ב-5", "act": "solve", "id": "s", "tex": "\\dfrac{-5 + 10i}{5} = -1 + 2i", "role": "result" }
+    ]},
+    { "line": "תמיד. מינוס 1 ועוד 2i", "do": [
+      { "word": "וזה בדיוק מה שיוצא", "act": "solve", "id": "s", "tex": "(-1 + 2i)(1 - 2i) = 3 + 4i \\;\\checkmark", "role": "accent" }
+    ]},
+
+    { "line": "ומה עם משוואות עם z?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "השוואת חלקים" }
+    ]},
+    { "line": "הכלי הכי חזק", "do": [
+      { "act": "clear" },
+      { "act": "tex", "id": "eq", "tex": "a + bi = c + di", "role": "text", "big": true },
+      { "word": "החלקים הממשיים שווים", "act": "text", "id": "re", "text": "החלקים הממשיים שווים: $a = c$", "role": "data" },
+      { "word": "והחלקים המדומים שווים", "act": "text", "id": "im", "text": "החלקים המדומים שווים: $b = d$", "role": "accent" },
+      { "word": "שתי משוואות ממשיות", "act": "text", "id": "two", "text": "משוואה מרוכבת אחת: שתי משוואות ממשיות", "role": "result" }
+    ]},
+    { "line": "דוגמה: פעמיים z ועוד הצמוד", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "m", "scene": "partsMatch" },
+      { "act": "tex", "id": "q", "tex": "2z + \\bar z = 6 - 3i", "role": "data", "big": true },
+      { "word": "מציבים", "act": "try", "hint": "מציבים $z = a + bi$, ומשווים חלקים" },
+      { "word": "מציבים", "act": "solve", "id": "s", "tex": "z = a + bi" },
+      { "word": "משמאל", "act": "solve", "id": "s", "tex": "2(a + bi) + (a - bi)" },
+      { "word": "כלומר 3a ועוד bi", "act": "solve", "id": "s", "tex": "= 3a + bi" },
+      { "word": "כלומר 3a ועוד bi", "act": "step", "id": "m", "step": "sides", "args": { "left": ["3a", "+\\,b\\,i"], "right": ["6", "-3i"] } },
+      { "word": "3a שווה 6", "act": "step", "id": "m", "step": "re", "args": { "tex": "3a = 6" } },
+      { "word": "ו-b שווה מינוס 3", "act": "step", "id": "m", "step": "im", "args": { "tex": "b = -3" } },
+      { "word": "אז z שווה 2 פחות 3i", "act": "step", "id": "m", "step": "result", "args": { "tex": "z = 2 - 3i" } },
+      { "word": "אז z שווה 2 פחות 3i", "act": "solve", "id": "s", "tex": "z = 2 - 3i", "role": "result" }
+    ]},
+    { "line": "וגם שורש ריבועי", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "m", "scene": "partsMatch" },
+      { "word": "5 ועוד 12i", "act": "tex", "id": "q", "tex": "z^2 = 5 + 12i", "role": "data", "big": true },
+      { "word": "a ועוד bi בריבוע", "act": "solve", "id": "s", "tex": "(a + bi)^2 = a^2 - b^2 + 2ab\\,i" },
+      { "word": "a ועוד bi בריבוע", "act": "step", "id": "m", "step": "sides", "args": { "left": ["a^2 - b^2", "+2ab\\,i"], "right": ["5", "+12i"] } },
+      { "word": "שווה 5, ו-2ab", "act": "step", "id": "m", "step": "re", "args": { "tex": "a^2 - b^2 = 5" } },
+      { "word": "ו-2ab שווה 12", "act": "step", "id": "m", "step": "im", "args": { "tex": "2ab = 12" } },
+      { "word": "הפתרונות", "act": "step", "id": "m", "step": "result", "args": { "tex": "3 + 2i,\\quad -3 - 2i" } },
+      { "word": "הפתרונות", "act": "solve", "id": "s", "tex": "z = 3 + 2i,\\quad z = -3 - 2i", "role": "result" }
+    ]},
+
+    { "line": "ומה קורה עכשיו למשוואה ריבועית", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "משוואה ריבועית עם $\\Delta < 0$", "role": "muted" },
+      { "act": "scene", "id": "p", "scene": "parabolaNoRoots" }
+    ]},
+    { "line": "עכשיו יש לה פתרונות!", "do": [
+      { "word": "x בריבוע פחות 4x", "act": "tex", "id": "q", "tex": "x^2 - 4x + 13 = 0", "role": "data" },
+      { "word": "x בריבוע פחות 4x", "act": "step", "id": "p", "step": "graph" },
+      { "word": "הדלתא 16 פחות 52", "act": "solve", "id": "s", "tex": "\\Delta = 16 - 52 = -36" },
+      { "word": "הדלתא 16 פחות 52", "act": "step", "id": "p", "step": "miss" },
+      { "word": "הוא 6i", "act": "solve", "id": "s", "tex": "\\sqrt{-36} = 6i" },
+      { "word": "4 פלוס מינוס 6i", "act": "solve", "id": "s", "tex": "x = \\dfrac{4 \\pm 6i}{2}" },
+      { "word": "כלומר 2 ועוד 3i", "act": "solve", "id": "s", "tex": "x = 2 \\pm 3i", "role": "result" },
+      { "word": "כלומר 2 ועוד 3i", "act": "step", "id": "p", "step": "roots" }
+    ]},
+    { "line": "ושני הפתרונות צמודים", "do": [
+      { "word": "צמודים", "act": "step", "id": "p", "step": "conj" }
+    ]},
+    { "line": "זה תמיד ככה כשהמקדמים ממשיים", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "rule", "text": "מקדמים ממשיים: השורשים באים בזוגות צמודים", "role": "accent" },
+      { "word": "אם אומרים לך", "act": "tex", "id": "pair", "tex": "2 + 3i \\;\\Rightarrow\\; 2 - 3i", "role": "data", "big": true },
+      { "word": "וגם וייטה עובדת", "act": "text", "id": "v", "text": "וגם וייטה:", "role": "muted" },
+      { "word": "סכום השורשים 4", "act": "solve", "id": "s", "tex": "x_1 + x_2 = 4" },
+      { "word": "והמכפלה 4 ועוד 9", "act": "solve", "id": "s", "tex": "x_1\\,x_2 = 4 + 9 = 13", "role": "result" }
+    ]},
+
+    { "line": "אחת: לשכוח ש-i בריבוע", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "אחת", "act": "mistake", "id": "e1", "tex": "2 - 5i - 12i^2" },
+      { "word": "לשכוח", "act": "cross", "id": "e1" },
+      { "word": "ולהשאיר אותו ככה", "act": "fix", "id": "e1", "tex": "-12i^2 = +12" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\overline{3 - 4i} = -3 + 4i" },
+      { "word": "לטעות", "act": "cross", "id": "e2" },
+      { "word": "בסימן של הצמוד", "act": "fix", "id": "e2", "tex": "\\overline{3 - 4i} = 3 + 4i" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "\\dfrac{3 + 4i}{1 - 2i} = \\dfrac{3}{1} + \\dfrac{4i}{-2i}" },
+      { "word": "בלי להכפיל", "act": "cross", "id": "e3" },
+      { "word": "בצמוד", "act": "fix", "id": "e3", "tex": "\\dfrac{3 + 4i}{1 - 2i} \\cdot \\dfrac{1 + 2i}{1 + 2i}" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "\\operatorname{Im}(3 + 4i) = 4i" },
+      { "word": "הוא 4i", "act": "cross", "id": "e4" },
+      { "word": "הוא 4.", "act": "fix", "id": "e4", "tex": "\\operatorname{Im}(3 + 4i) = 4" }
+    ]},
+
+    { "line": "i בריבוע שווה מינוס 1, וחזקות", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "tex", "id": "b1", "tex": "i^2 = -1", "role": "data" },
+      { "word": "חוזרות במחזור של 4", "act": "text", "id": "b2", "text": "חזקות של $i$: מחזור של 4" },
+      { "word": "כפל זה פתיחת סוגריים", "act": "text", "id": "b3", "text": "כפל: פתיחת סוגריים. חילוק: הכפלה בצמוד" },
+      { "word": "משוואה עם z", "act": "text", "id": "b4", "text": "משוואה עם $z$: השוואת חלקים" },
+      { "word": "ולמשוואה ריבועית", "act": "text", "id": "b5", "text": "$\\Delta < 0$: שני פתרונות צמודים", "role": "accent" }
+    ]},
+    { "line": "ובתת-פרק הבא: מציירים", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "2b-1",
+  "subchapter": "2ב",
+  "title": "מה זו הסתברות מותנית, וטבלה דו-ממדית",
+  "sections": ["פתיחה", "מה זו הסתברות מותנית", "טבלה דו-ממדית"],
+  "beats": [
+    { "line": "אני יודע את הנוסחה", "do": [
+      { "act": "title", "text": "הסתברות מותנית וטבלה דו-ממדית", "sub": "תת-פרק 2ב" },
+      { "word": "מה לחלק במה", "act": "text", "id": "q", "text": "מה לחלק במה?", "role": "muted" }
+    ]},
+    { "line": "אז נתחיל מהאינטואיציה", "do": [
+      { "word": "מהאינטואיציה", "act": "text", "id": "plan", "text": "קודם אינטואיציה, ורק אחר כך נוסחה" },
+      { "word": "מה המכנה", "act": "text", "id": "goal", "text": "בסוף: לדעת בדיוק מה המכנה", "role": "accent" }
+    ]},
+
+    { "line": "הסתברות מותנית עונה על השאלה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "v", "scene": "vennSets", "props": { "two": true } },
+      { "act": "step", "id": "v", "step": "space" },
+      { "act": "step", "id": "v", "step": "a" },
+      { "act": "step", "id": "v", "step": "b" },
+      { "word": "בהינתן ש-B קרה", "act": "text", "id": "q", "text": "בהינתן ש-$B$ קרה, מה הסיכוי שגם $A$ קרה?" },
+      { "word": "כותבים P של A", "act": "tex", "id": "n", "tex": "P(A \\mid B)", "role": "data" },
+      { "word": "עם קו אנכי", "act": "text", "id": "bar", "text": "הקו האנכי $\\mid$ פירושו: בהינתן", "role": "muted" }
+    ]},
+    { "line": "המידע על B מצמצם", "do": [
+      { "word": "מצמצם את העולם", "act": "step", "id": "v", "step": "given" },
+      { "word": "איזה חלק מהם הם גם A", "act": "step", "id": "v", "step": "lens" },
+      { "word": "לכן הנוסחה היא", "act": "tex", "id": "f", "tex": "P(A \\mid B) = \\dfrac{[[P(A \\cap B)]]}{[[P(B)]]}", "role": "data", "big": true },
+      { "word": "A וגם B", "act": "part", "id": "f", "n": 1 },
+      { "word": "חלקי ההסתברות של B", "act": "part", "id": "f", "n": 2 }
+    ]},
+    { "line": "אז מחלקים תמיד במה שידוע", "do": [
+      { "word": "במה שידוע", "act": "mark", "id": "f", "n": 2, "role": "accent" }
+    ]},
+    { "line": "מה שבא אחרי המילה", "do": [
+      { "act": "clear" },
+      { "word": "הוא המכנה", "act": "text", "id": "h", "text": "מה שבא אחרי \"בהינתן\" הוא המכנה", "role": "accent" },
+      { "word": "המילים שכדאי לסמן", "act": "text", "id": "w0", "text": "מילים לסמן בשאלה:", "role": "muted" },
+      { "word": "המילים שכדאי לסמן", "act": "text", "id": "w", "text": "\"ידוע ש\" · \"מבין ה\" · \"בהנחה ש\"", "role": "data" },
+      { "word": "מבין הבנים, מה הסיכוי", "act": "text", "id": "ex", "text": "\"מבין הבנים, מה הסיכוי לשחק כדורסל?\"" },
+      { "word": "זה P של כדורסל", "act": "text", "id": "exr", "text": "כדורסל, בהינתן בן: המכנה הוא הבנים", "role": "result" }
+    ]},
+
+    { "line": "ואיך זה מתחבר לטבלה?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "tb", "scene": "twoWayTable", "props": { "rows": ["בן", "בת"], "cols": ["משחק", "לא משחק"] } }
+    ]},
+    { "line": "טבלה דו-ממדית מתאימה", "do": [
+      { "word": "שתי תכונות", "act": "text", "id": "t1", "text": "כל פרט מסווג לפי שתי תכונות" },
+      { "word": "למשל תלמידים", "act": "step", "id": "tb", "step": "grid" },
+      { "word": "כל תא פנימי הוא חיתוך", "act": "step", "id": "tb", "step": "zone", "args": { "zone": "inner" } },
+      { "word": "כל תא פנימי הוא חיתוך", "act": "text", "id": "t2", "text": "תא פנימי: חיתוך (בן וגם משחק)", "role": "accent" },
+      { "word": "ובשוליים יש סכומים", "act": "step", "id": "tb", "step": "zone", "args": { "zone": "margins" } },
+      { "word": "ובשוליים יש סכומים", "act": "text", "id": "t3", "text": "בשוליים: סכומים", "role": "data" },
+      { "word": "ובפינה הסכום הכולל", "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 2, "value": "1", "role": "accent" } },
+      { "word": "ובפינה הסכום הכולל", "act": "text", "id": "t4", "text": "בפינה: הסכום הכולל, $1$", "role": "data" }
+    ]},
+    { "line": "בוא נמלא אחת", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "tb", "scene": "twoWayTable", "props": { "rows": ["בן", "בת"], "cols": ["משחק", "לא משחק"] } },
+      { "act": "step", "id": "tb", "step": "grid" },
+      { "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 2, "value": "1", "role": "accent" } },
+      { "word": "60 אחוז", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 2, "value": "0.6", "role": "data" } },
+      { "word": "60 אחוז", "act": "text", "id": "g1", "text": "בנים: $0.6$", "role": "data" },
+      { "word": "מבין הבנים, חצי", "act": "text", "id": "g2", "text": "מבין הבנים: חצי משחקים", "role": "data" },
+      { "word": "42 אחוז", "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 0, "value": "0.42", "role": "data" } },
+      { "word": "42 אחוז", "act": "text", "id": "g3", "text": "משחקים, בסך הכול: $0.42$", "role": "data" }
+    ]},
+    { "line": "אז בן ומשחק זה חצי", "do": [
+      { "word": "חצי מ-0.6", "act": "solve", "id": "s", "tex": "0.6 \\cdot 0.5 = 0.3" },
+      { "word": "כלומר 0.3", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 0, "value": "0.3", "role": "result" } }
+    ]},
+    { "line": "נכון, כי חיתוך שווה", "do": [
+      { "word": "חיתוך שווה", "act": "tex", "id": "m", "tex": "P(A \\cap B) = P(B) \\cdot P(A \\mid B)", "role": "accent" },
+      { "word": "ובן שלא משחק", "act": "step", "id": "tb", "step": "cell", "args": { "r": 0, "c": 1, "value": "0.3" } },
+      { "word": "כלומר 0.12", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 0, "value": "0.12" } },
+      { "word": "הבנות בסך הכול", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 2, "value": "0.4", "role": "data" } },
+      { "word": "בת שלא משחקת", "act": "step", "id": "tb", "step": "cell", "args": { "r": 1, "c": 1, "value": "0.28" } },
+      { "word": "ולא משחקים בסך הכול", "act": "step", "id": "tb", "step": "cell", "args": { "r": 2, "c": 1, "value": "0.58", "role": "data" } }
+    ]},
+
+    { "line": "ועכשיו אפשר לשאול שאלות מותנות", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "tb", "scene": "twoWayTable", "props": { "rows": ["בן", "בת"], "cols": ["משחק", "לא משחק"] } },
+      { "act": "step", "id": "tb", "step": "grid" },
+      { "act": "step", "id": "tb", "step": "fill", "args": { "values": [["0.3", "0.3", "0.6"], ["0.12", "0.28", "0.4"], ["0.42", "0.58", "1"]] } }
+    ]},
+    { "line": "מבין הבנות, מה הסיכוי שבת משחקת?", "do": [
+      { "word": "מבין הבנות", "act": "step", "id": "tb", "step": "row", "args": { "r": 1 } },
+      { "word": "0.12 חלקי 0.4", "act": "step", "id": "tb", "step": "ratio", "args": { "num": [1, 0], "den": [1, 2] } },
+      { "word": "0.12 חלקי 0.4", "act": "solve", "id": "s", "text": "משחקת, מבין הבנות: $\\dfrac{0.12}{0.4} = 0.3$" },
+      { "word": "ידוע שתלמיד משחק", "act": "step", "id": "tb", "step": "col", "args": { "c": 0 } },
+      { "word": "0.3 חלקי 0.42", "act": "step", "id": "tb", "step": "ratio", "args": { "num": [0, 0], "den": [2, 0] } },
+      { "word": "חמש שביעיות", "act": "solve", "id": "s", "text": "בן, מבין המשחקים: $\\dfrac{0.3}{0.42} \\approx 0.714$", "role": "result" }
+    ]},
+    { "line": "אז ההבדל בין", "do": [
+      { "word": "במה מחלקים", "act": "text", "id": "d", "text": "ההבדל: במה מחלקים", "role": "accent" }
+    ]},
+    { "line": "המונה אותו מונה", "do": [
+      { "word": "משחק בהינתן בן", "act": "step", "id": "tb", "step": "row", "args": { "r": 0 } },
+      { "word": "0.3 חלקי 0.6", "act": "step", "id": "tb", "step": "ratio", "args": { "num": [0, 0], "den": [0, 2] } },
+      { "word": "0.3 חלקי 0.6", "act": "solve", "id": "s2", "text": "משחק, מבין הבנים: $\\dfrac{0.3}{0.6} = 0.5$" },
+      { "word": "בן בהינתן משחק", "act": "step", "id": "tb", "step": "col", "args": { "c": 0 } },
+      { "word": "בן בהינתן משחק", "act": "step", "id": "tb", "step": "ratio", "args": { "num": [0, 0], "den": [2, 0] } },
+      { "word": "שני מספרים שונים", "act": "text", "id": "d2", "text": "אותו מונה, מכנה אחר: מספרים שונים לגמרי", "role": "result" }
+    ]},
+
+    { "line": "ואיך בודקים אי-תלות בטבלה?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "tb", "scene": "twoWayTable", "props": { "rows": ["בן", "בת"], "cols": ["משחק", "לא משחק"] } },
+      { "act": "step", "id": "tb", "step": "grid" },
+      { "act": "step", "id": "tb", "step": "fill", "args": { "values": [["0.3", "0.3", "0.6"], ["0.12", "0.28", "0.4"], ["0.42", "0.58", "1"]] } }
+    ]},
+    { "line": "כופלים את שני השוליים", "do": [
+      { "act": "text", "id": "r", "text": "התא שווה למכפלת השוליים?", "role": "accent" },
+      { "word": "0.6 כפול 0.42", "act": "step", "id": "tb", "step": "product", "args": { "r": 0, "c": 0 } },
+      { "word": "0.6 כפול 0.42", "act": "solve", "id": "s", "tex": "0.6 \\cdot 0.42 = 0.252" },
+      { "word": "בתא כתוב 0.3", "act": "solve", "id": "s", "tex": "0.252 \\neq 0.3", "role": "error" },
+      { "word": "המאורעות תלויים", "act": "text", "id": "v", "text": "המאורעות תלויים", "role": "result" },
+      { "word": "בין הבנים חצי", "act": "step", "id": "tb", "step": "row", "args": { "r": 0 } },
+      { "word": "בין הבנים חצי", "act": "step", "id": "tb", "step": "ratio", "args": { "num": [0, 0], "den": [0, 2] } },
+      { "word": "בין הבנים חצי", "act": "text", "id": "a", "text": "מבין הבנים: חצי משחקים" },
+      { "word": "בין הבנות", "act": "step", "id": "tb", "step": "row", "args": { "r": 1 } },
+      { "word": "בין הבנות", "act": "step", "id": "tb", "step": "ratio", "args": { "num": [1, 0], "den": [1, 2] } },
+      { "word": "בין הבנות", "act": "text", "id": "b", "text": "מבין הבנות: רק $0.3$" }
+    ]}
+  ]
+}

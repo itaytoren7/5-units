@@ -1,0 +1,143 @@
+{
+  "id": "6a-2",
+  "subchapter": "6א",
+  "title": "שרשרת, פונקציות מיוחדות ומשוואת משיק",
+  "sections": ["כלל השרשרת", "נגזרות של פונקציות מיוחדות", "משוואת משיק", "טעויות נפוצות", "סיכום", "דף נוסחאות – 6א"],
+  "beats": [
+    { "line": "ועכשיו הכלל שכולם שוכחים", "do": [
+      { "act": "title", "text": "כלל השרשרת" },
+      { "act": "scene", "id": "o", "scene": "calcPlot", "props": { "x": [-3, 3], "y": [-2.4, 2.4], "axes": false } }
+    ]},
+    { "line": "כשיש פונקציה בתוך פונקציה", "do": [
+      { "act": "tex", "id": "ch", "tex": "\\big[f(g(x))\\big]' = [[f'(g(x))]] [[\\cdot\\, g'(x)]]", "role": "data", "big": true },
+      { "word": "פונקציה בתוך פונקציה", "act": "step", "id": "o", "step": "ellipse", "args": { "name": "out", "c": [0, 0], "rx": 2.7, "ry": 2.1, "role": "data", "fill": 0.06 } },
+      { "word": "פונקציה בתוך פונקציה", "act": "step", "id": "o", "step": "ellipse", "args": { "c": [0, -0.35], "rx": 1.6, "ry": 1.1, "role": "accent", "fill": 0.1, "delay": 0.4 } },
+      { "word": "פונקציה בתוך פונקציה", "act": "step", "id": "o", "step": "label", "args": { "name": "fl", "tex": "f", "at": [0, 1.4], "size": 40, "role": "data" } },
+      { "word": "פונקציה בתוך פונקציה", "act": "step", "id": "o", "step": "label", "args": { "name": "gl", "tex": "g", "at": [0, -0.35], "size": 40, "role": "accent", "delay": 0.4 } },
+      { "word": "גוזרים את החיצונית", "act": "part", "id": "ch", "n": 1 },
+      { "word": "כופלים בנגזרת של הפנימית", "act": "part", "id": "ch", "n": 2 },
+      { "word": "קולפים שכבה", "act": "step", "id": "o", "step": "label", "args": { "name": "peel", "text": "קולפים מבחוץ פנימה", "at": [0, -2.3], "size": 22, "role": "muted" } }
+    ]},
+    { "line": "3x בריבוע ועוד 1, בחזקת 5", "do": [
+      { "act": "step", "id": "o", "step": "hide", "args": { "names": ["fl", "gl"] } },
+      { "word": "3x בריבוע", "act": "solve", "id": "e", "tex": "\\big[(3x^2+1)^5\\big]'", "role": "data" },
+      { "word": "3x בריבוע", "act": "step", "id": "o", "step": "label", "args": { "name": "o5", "tex": "(\\;\\cdots\\;)^5", "at": [0, 1.4], "size": 40, "role": "data" } },
+      { "word": "3x בריבוע", "act": "step", "id": "o", "step": "label", "args": { "name": "in", "tex": "3x^2+1", "at": [0, -0.35], "size": 40, "role": "accent" } },
+      { "word": "5 כפול הסוגריים", "act": "step", "id": "o", "step": "hide", "args": { "names": ["o5", "out"] } },
+      { "word": "5 כפול הסוגריים", "act": "step", "id": "o", "step": "label", "args": { "tex": "5(\\;\\cdots\\;)^4", "at": [0, 1.4], "size": 40, "role": "result" } },
+      { "word": "כפול הנגזרת של מה שבפנים", "act": "step", "id": "o", "step": "hide", "args": { "names": ["in"] } },
+      { "word": "כפול הנגזרת של מה שבפנים", "act": "step", "id": "o", "step": "label", "args": { "tex": "\\cdot\\; 6x", "at": [0, -0.35], "size": 40, "role": "result" } },
+      { "word": "6x", "act": "solve", "id": "e", "tex": "= 5(3x^2+1)^4 \\cdot 6x" },
+      { "word": "30x", "act": "solve", "id": "e", "tex": "= 30x\\,(3x^2+1)^4", "role": "result" }
+    ]},
+    { "line": "ומקרה שמופיע כל הזמן", "do": [
+      { "act": "clear" },
+      { "act": "text", "id": "h", "text": "שורש של פונקציה", "role": "muted" },
+      { "word": "הנגזרת של שורש g", "act": "tex", "id": "sq", "tex": "(\\sqrt{g})' = \\dfrac{[[g']]}{[[2\\sqrt{g}]]}", "role": "data", "big": true },
+      { "word": "g שפריים", "act": "part", "id": "sq", "n": 1 },
+      { "word": "חלקי 2 שורש g", "act": "part", "id": "sq", "n": 2 },
+      { "word": "שורש של x בריבוע ועוד 9", "act": "solve", "id": "e", "tex": "\\left(\\sqrt{x^2+9}\\right)'", "role": "data" },
+      { "word": "2x חלקי 2 שורש", "act": "solve", "id": "e", "tex": "= \\dfrac{2x}{2\\sqrt{x^2+9}}" },
+      { "word": "כלומר x חלקי", "act": "solve", "id": "e", "tex": "= \\dfrac{x}{\\sqrt{x^2+9}}", "role": "result" }
+    ]},
+
+    { "line": "ומה עם טריגונומטריות", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "נגזרות של פונקציות מיוחדות" }
+    ]},
+    { "line": "נעמיק בהן בתתי-פרקים", "do": [
+      { "word": "נגזרת סינוס x", "act": "tex", "id": "sin", "tex": "(\\sin x)' = \\cos x", "role": "data" },
+      { "word": "נגזרת קוסינוס x", "act": "tex", "id": "cos", "tex": "(\\cos x)' = -\\sin x", "role": "data" },
+      { "word": "מינוס סינוס", "act": "mark", "id": "cos", "role": "accent" },
+      { "word": "נגזרת טנגנס", "act": "tex", "id": "tan", "tex": "(\\tan x)' = \\dfrac{1}{\\cos^2 x}", "role": "data" },
+      { "word": "נגזרת e", "act": "tex", "id": "exp", "tex": "(e^x)' = e^x", "role": "data" },
+      { "word": "ונגזרת ln x", "act": "tex", "id": "ln", "tex": "(\\ln x)' = \\dfrac{1}{x}", "role": "data" }
+    ]},
+
+    { "line": "ואיך מוצאים משוואת משיק?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "משוואת משיק" }
+    ]},
+    { "line": "צריך נקודה ושיפוע", "do": [
+      { "word": "הנקודה היא", "act": "text", "id": "pt", "text": "נקודה: $(x_0,\\; f(x_0))$", "role": "data" },
+      { "word": "השיפוע הוא", "act": "text", "id": "m", "text": "שיפוע: $m = f'(x_0)$", "role": "data" },
+      { "word": "ואז y פחות", "act": "tex", "id": "eq", "tex": "y - y_0 = m\\,(x - x_0)", "role": "result", "big": true }
+    ]},
+    { "line": "דוגמה: f של x שווה x בשלישית", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-2.4, 2.6], "y": [-3, 3.4], "xTicks": [1], "yTicks": [[-1, "-1"]] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x^3 - 2x", "label": "f(x)", "at": [1.45, 2.9] } },
+      { "act": "solve", "id": "s", "tex": "f(x) = x^3 - 2x,\\quad x_0 = 1", "role": "data" },
+      { "word": "f של 1 שווה", "act": "try", "hint": "נקודה $(1,\\, f(1))$, שיפוע $f'(1)$" },
+      { "word": "f של 1 שווה", "act": "solve", "id": "s", "tex": "f(1) = -1" },
+      { "word": "f של 1 שווה", "act": "step", "id": "g", "step": "point", "args": { "on": "f", "x": 1, "label": "(1,\\,-1)", "dx": 58, "dy": 18 } },
+      { "word": "הנגזרת 3x", "act": "solve", "id": "s", "tex": "f'(x) = 3x^2 - 2" },
+      { "word": "וב-1 היא 1", "act": "solve", "id": "s", "tex": "m = f'(1) = 1" },
+      { "word": "וב-1 היא 1", "act": "step", "id": "g", "step": "tangent", "args": { "on": "f", "x": 1, "len": 360 } },
+      { "word": "אז y ועוד 1", "act": "solve", "id": "s", "tex": "y + 1 = 1\\cdot(x - 1)" },
+      { "word": "כלומר y שווה", "act": "solve", "id": "s", "tex": "y = x - 2", "role": "result" },
+      { "word": "כלומר y שווה", "act": "step", "id": "g", "step": "label", "args": { "tex": "y = x - 2", "at": [2.05, -0.6], "role": "accent", "size": 24 } }
+    ]},
+    { "line": "ומה עוד שואלים על משיקים?", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-2.4, 2.4], "y": [-3, 3.4] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x^3 - 2x" } },
+      { "act": "text", "id": "h", "text": "שלושה סוגי שאלות על משיקים", "role": "muted" }
+    ]},
+    { "line": "שלושה סוגים. אחד", "do": [
+      { "word": "אחד", "act": "text", "id": "t1", "text": "1. משיק אופקי: $f'(x) = 0$", "role": "result" },
+      { "word": "אחד", "act": "step", "id": "g", "step": "tangent", "args": { "on": "f", "x": "sqrt(2/3)", "role": "result", "len": 260 } },
+      { "word": "שתיים", "act": "text", "id": "t2", "text": "2. מקביל ל-$y = 3x + 1$: $f'(x) = 3$", "role": "data" },
+      { "word": "למשל ל-y", "act": "step", "id": "g", "step": "segment", "args": { "a": [-2.2, -5.6], "b": [2.2, 7.6], "role": "muted", "dashed": true, "width": 2.4, "label": "y = 3x + 1", "at": [-1.35, 2.6] } },
+      { "word": "אז משווים נגזרת ל-3", "act": "step", "id": "g", "step": "tangent", "args": { "on": "f", "x": "sqrt(5/3)", "role": "data", "len": 300 } },
+      { "word": "שלוש", "act": "text", "id": "t3", "text": "3. מאונך: $m_1 \\cdot m_2 = -1$", "role": "accent" },
+      { "word": "מכפלת השיפועים", "act": "step", "id": "g", "step": "tangent", "args": { "on": "f", "x": "-sqrt(5)/3", "role": "accent", "len": 300 } }
+    ]},
+    { "line": "ואם המשיק עובר דרך נקודה", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "g", "scene": "calcPlot", "props": { "x": [-2.6, 2.6], "y": [-2, 5] } },
+      { "act": "step", "id": "g", "step": "curve", "args": { "id": "f", "f": "x^2" } },
+      { "act": "text", "id": "h", "text": "משיק דרך נקודה שלא על הגרף", "role": "muted" },
+      { "word": "שלא על הגרף", "act": "step", "id": "g", "step": "point", "args": { "x": 0, "y": -1, "role": "omer", "label": "P", "dx": -24, "dy": 0 } }
+    ]},
+    { "line": "אז מסמנים את נקודת ההשקה", "do": [
+      { "act": "text", "id": "a", "text": "נקודת ההשקה: $(a,\\; f(a))$", "role": "data" },
+      { "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": 2.3, "to": 1.75, "dur": 1.5, "len": 340, "color": false } },
+      { "word": "כותבים את משוואת המשיק", "act": "tex", "id": "eq", "tex": "y - f(a) = f'(a)\\,(x - a)", "role": "data" },
+      { "word": "מציבים את הנקודה החיצונית", "act": "step", "id": "g", "step": "slide", "args": { "on": "f", "from": 1.75, "to": 1, "dur": 2.4, "len": 340, "color": false, "label": "(a,\\, f(a))", "dx": 62, "dy": 8 } },
+      { "word": "מציבים את הנקודה החיצונית", "act": "text", "id": "sub", "text": "מציבים את $P$, ופותרים ב-$a$", "role": "result" }
+    ]},
+
+    { "line": "אחת, הגדולה", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" },
+      { "word": "לשכוח את הנגזרת", "act": "mistake", "id": "e1", "tex": "\\big[(3x^2+1)^5\\big]' = 5(3x^2+1)^4" },
+      { "word": "הפנימית", "act": "cross", "id": "e1" },
+      { "word": "בשרשרת", "act": "fix", "id": "e1", "tex": "\\cdots \\cdot 6x" },
+      { "word": "שתיים", "act": "mistake", "id": "e2", "tex": "\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u\\,v' - u'\\,v}{v^2}" },
+      { "word": "להחליף את הסדר", "act": "cross", "id": "e2" },
+      { "word": "נגזרת מנה", "act": "fix", "id": "e2", "tex": "\\dfrac{u'\\,v - u\\,v'}{v^2}" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "(u\\,v)' = u'\\,v'" },
+      { "word": "כמו מכפלת נגזרות", "act": "cross", "id": "e3" },
+      { "word": "כמו מכפלת נגזרות", "act": "fix", "id": "e3", "tex": "u'\\,v + u\\,v'" },
+      { "word": "ארבע", "act": "mistake", "id": "e4", "tex": "y - y_0 = (3x^2 - 2)(x - x_0)" },
+      { "word": "הנגזרת הכללית עם x", "act": "cross", "id": "e4" },
+      { "word": "המספר של השיפוע", "act": "fix", "id": "e4", "tex": "m = f'(x_0)" }
+    ]},
+
+    { "line": "נגזרת היא שיפוע המשיק", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "סיכום" },
+      { "act": "text", "id": "s1", "text": "נגזרת = שיפוע המשיק", "role": "accent" },
+      { "word": "חזקה", "act": "tex", "id": "s2", "tex": "(x^n)' = n\\,x^{n-1}", "role": "data" },
+      { "word": "מכפלה", "act": "tex", "id": "s3", "tex": "(u\\,v)' = u'\\,v + u\\,v'", "role": "data" },
+      { "word": "מנה", "act": "tex", "id": "s4", "tex": "\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'\\,v - u\\,v'}{v^2}", "role": "data" },
+      { "word": "שרשרת", "act": "tex", "id": "s5", "tex": "\\big[f(g(x))\\big]' = f'(g(x))\\cdot g'(x)", "role": "data" },
+      { "word": "ומשיק", "act": "text", "id": "s6", "text": "משיק: נקודה ושיפוע", "role": "result" }
+    ]},
+    { "line": "ובתת-פרק הבא משתמשים", "do": [
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

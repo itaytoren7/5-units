@@ -1,0 +1,57 @@
+{
+  "id": "1d-3",
+  "subchapter": "1ד",
+  "title": "אי-שוויונות, טעויות וסיכום",
+  "sections": ["על אי-שוויונות", "טעויות נפוצות", "סיכום", "דף נוסחאות – 1ד"],
+  "beats": [
+    { "line": "והוכחת אי-שוויון?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "על אי-שוויונות" }
+    ]},
+    { "line": "זה פחות נפוץ", "do": [
+      { "word": "במיקוד", "act": "text", "id": "f", "text": "פחות נפוץ: בדקו במיקוד של המועד", "role": "muted" },
+      { "word": "בצעד משתמשים בהנחה", "act": "text", "id": "idea", "text": "בצעד: משתמשים בהנחה, ומראים שמה שנשאר חיובי" },
+      { "word": "למשל 2 בחזקת n", "act": "tex", "id": "c", "tex": "2^n \\ge n + 1", "role": "data", "big": true },
+      { "word": "בצעד: 2 בחזקת", "act": "solve", "id": "p", "tex": "2^{k+1} = 2\\cdot 2^k" },
+      { "word": "שלפי ההנחה", "act": "solve", "id": "p", "tex": "\\ge 2\\,(k+1) = 2k + 2" },
+      { "word": "ו-2k ועוד 2 גדול", "act": "solve", "id": "p", "tex": "2k + 2 \\ge k + 2", "role": "result" }
+    ]},
+
+    { "line": "הטעויות?", "do": [
+      { "act": "clear" },
+      { "act": "title", "text": "טעויות נפוצות" }
+    ]},
+    { "line": "אחת: לכתוב בהנחה", "do": [
+      { "word": "לכל n", "act": "mistake", "id": "e1", "tex": "n = 1,\\, 2,\\, 3, \\ldots" },
+      { "word": "זה בדיוק מה שצריך להוכיח", "act": "cross", "id": "e1" },
+      { "word": "מניחים רק עבור k", "act": "fix", "id": "e1", "tex": "n = k" },
+      { "word": "שתיים", "act": "text", "id": "e2", "text": "צעד שלא משתמש בהנחה", "role": "omer" },
+      { "word": "שלוש", "act": "mistake", "id": "e3", "tex": "\\cdots + (2k-1) + (2k-1)" },
+      { "word": "או להוסיף את האיבר הלא נכון", "act": "cross", "id": "e3" },
+      { "word": "ארבע", "act": "fix", "id": "e3", "tex": "\\cdots + (2k-1) + (2k+1)" },
+      { "word": "לפתוח סוגריים", "act": "mistake", "id": "e4", "tex": "\\tfrac{k^3 + 3k^2 + 2k}{3} + k^2 + 3k + 2" },
+      { "word": "במקום להוציא", "act": "cross", "id": "e4" },
+      { "word": "ולהיתקע באלגברה", "act": "fix", "id": "e4", "tex": "(k+1)(k+2)\\,\\big(\\ldots\\big)" },
+      { "word": "חמש", "act": "text", "id": "e5", "text": "בסיס שנבדק רק באגף אחד", "role": "omer" }
+    ]},
+
+    { "line": "בסיס, הנחה, צעד. בצעד", "do": [
+      { "act": "clear" },
+      { "act": "scene", "id": "dm", "scene": "dominoes", "props": { "labels": ["1", "2", "3", "\\cdots", "k", "k+1", "\\cdots"] } },
+      { "act": "title", "text": "סיכום" },
+      { "word": "בסיס", "act": "step", "id": "dm", "step": "fall", "args": { "i": 1, "role": "accent" } },
+      { "word": "הנחה", "act": "step", "id": "dm", "step": "fall", "args": { "i": 5, "role": "data" } },
+      { "word": "צעד.", "act": "step", "id": "dm", "step": "knock", "args": { "i": 5 } },
+      { "word": "צעד.", "act": "step", "id": "dm", "step": "fall", "args": { "i": 6, "role": "result", "delay": 0.6 } },
+      { "word": "בצעד משתמשים", "act": "text", "id": "s1", "text": "בצעד: משתמשים בהנחה, וכותבים איפה", "role": "accent" },
+      { "word": "בסכומים", "act": "text", "id": "s2", "text": "סכומים: מפרידים את האיבר האחרון, ומוציאים גורם משותף" },
+      { "word": "בהתחלקות", "act": "text", "id": "s3", "text": "התחלקות: חלק של ההנחה, וחלק שמתחלק בבירור" },
+      { "word": "בסדרת נסיגה", "act": "text", "id": "s4", "text": "נסיגה: מציבים את ההנחה בתוך כלל הנסיגה" }
+    ]},
+    { "line": "ובזה סיימנו את הסדרות", "do": [
+      { "word": "סיימנו את הסדרות", "act": "step", "id": "dm", "step": "all" },
+      { "end": true, "act": "clear" },
+      { "end": true, "act": "sheet" }
+    ]}
+  ]
+}

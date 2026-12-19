@@ -1,0 +1,228 @@
+/* The video board. A dark chalkboard with a fixed palette, the same in both site themes (it is
+   part of the video, like the studio): givens blue, results yellow, emphasis green, errors red,
+   Omer's handwriting orange. Drawn at 1280 × 720 and scaled to its box. */
+
+.vb-board {
+  --vb-bg: #10131a;
+  --vb-text: #eef1f6;
+  --vb-muted: #8b95a8;
+  --vb-data: #62c6ff;
+  --vb-result: #ffd36b;
+  --vb-accent: #5fe0a3;
+  --vb-error: #ff5f70;
+  --vb-omer: #ffa55e;
+  --vb-out: var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+  --vb-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --vb-rate: 1;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #1a2030 0%, transparent 60%),
+    radial-gradient(80% 70% at 100% 100%, #141a26 0%, transparent 70%),
+    var(--vb-bg);
+  color: var(--vb-text);
+  font-family: 'Rubik', system-ui, sans-serif;
+  isolation: isolate;
+  contain: layout paint;
+}
+
+.vb-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+
+/* roles: one colour each, everywhere on the board */
+.vb-board [data-role='text'] { color: var(--vb-text); }
+.vb-board [data-role='muted'] { color: var(--vb-muted); }
+.vb-board [data-role='data'] { color: var(--vb-data); }
+.vb-board [data-role='result'] { color: var(--vb-result); }
+.vb-board [data-role='accent'] { color: var(--vb-accent); }
+.vb-board [data-role='error'] { color: var(--vb-error); }
+.vb-board [data-role='omer'] { color: var(--vb-omer); }
+
+/* ------------------------------------------------------------------ pages and layouts */
+
+.vb-page {
+  position: absolute; inset: 0;
+  display: grid; padding: 48px 56px;
+}
+.vb-page[data-layout='cover'] { place-items: center; text-align: center; }
+.vb-page[data-layout='notes'] { grid-template-columns: minmax(0, 960px); justify-content: center; text-align: center; }
+/* RTL: the notes column is on the right, the drawing on the left */
+.vb-page[data-layout='scene'] { grid-template-columns: 420px 1fr; column-gap: 36px; text-align: start; }
+.vb-page[data-layout='sheet'] { place-items: center; }
+
+.vb-notes { position: relative; min-height: 0; height: 100%; }
+.vb-page[data-layout='cover'] .vb-notes { height: auto; }
+.vb-notes-inner {
+  display: flex; flex-direction: column; gap: 26px;
+  transform-origin: top center;
+  transition: transform calc(400ms / var(--vb-rate)) var(--vb-out);
+}
+.vb-page[data-layout='scene'] .vb-notes-inner { transform-origin: top right; align-items: flex-start; }
+.vb-page[data-layout='notes'] .vb-notes-inner,
+.vb-page[data-layout='cover'] .vb-notes-inner { align-items: center; }
+
+.vb-scene-slot { display: grid; place-items: center; min-width: 0; }
+
+/* ------------------------------------------------------------------ text, formulas */
+
+.vb-title { display: flex; flex-direction: column; gap: 14px; align-items: inherit; }
+.vb-title-sub { font-size: 28px; font-weight: 500; color: var(--vb-accent); letter-spacing: 0.02em; }
+.vb-title-text { font-size: 76px; font-weight: 700; line-height: 1.1; }
+.vb-page:not([data-layout='cover']) .vb-title-text { font-size: 52px; }
+.vb-page:not([data-layout='cover']) .vb-title-sub { font-size: 24px; }
+
+.vb-text { margin: 0; font-size: 36px; line-height: 1.35; font-weight: 450; max-width: 100%; transition: color calc(300ms / var(--vb-rate)) ease, text-shadow calc(300ms / var(--vb-rate)) ease; }
+.vb-page[data-layout='cover'] .vb-text { font-size: 32px; }
+.vb-page[data-layout='scene'] .vb-text { font-size: 32px; }
+
+/* formulas are left-to-right islands in the Hebrew; a prefix like ה- stays on the formula's line */
+.vb-nowrap { white-space: nowrap; }
+.vb-math { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; }
+.vb-math .katex, .vb-math .katex-html { white-space: nowrap; }
+.vb-math .katex { font-size: 1em; }
+.vb-text .vb-math { font-size: 1.05em; }
+
+.vb-tex { font-size: 46px; line-height: 1.2; transition: color calc(300ms / var(--vb-rate)) ease, text-shadow calc(300ms / var(--vb-rate)) ease; }
+.vb-tex[data-big] { font-size: 66px; }
+.vb-page[data-layout='scene'] .vb-tex { font-size: 40px; }
+.vb-page[data-layout='scene'] .vb-tex[data-big] { font-size: 54px; }
+.vb-tex[data-marked], .vb-text[data-marked] { text-shadow: 0 0 22px color-mix(in srgb, currentColor 45%, transparent); }
+
+/* parts of a formula wait, invisible but in place, until they are said */
+.vb-board .vb-part { opacity: 0; transition: color calc(300ms / var(--vb-rate)) ease; }
+.vb-board .vb-part[data-shown] {
+  opacity: 1;
+  animation: vb-part-in calc(450ms / var(--vb-rate)) var(--vb-out) both;
+}
+.vb-board .vb-part[data-role] { text-shadow: 0 0 18px color-mix(in srgb, currentColor 50%, transparent); }
+@keyframes vb-part-in {
+  from { opacity: 0; filter: blur(6px); }
+}
+
+/* ------------------------------------------------------------------ solutions */
+
+.vb-solve { display: flex; flex-direction: column; gap: 6px; align-items: inherit; }
+.vb-solve-line {
+  position: relative; font-size: 40px; line-height: 1.35; padding: 2px 22px; border-radius: 12px;
+  opacity: 0.5;
+  transition: opacity calc(350ms / var(--vb-rate)) ease, background-color calc(350ms / var(--vb-rate)) ease;
+}
+.vb-page[data-layout='scene'] .vb-solve-line { font-size: 34px; }
+.vb-solve-line[data-current] { opacity: 1; background: rgb(255 255 255 / 0.06); }
+.vb-solve-line[data-role='result'], .vb-solve-line[data-role='accent'] { opacity: 0.85; }
+.vb-solve-line[data-current][data-role] { opacity: 1; }
+
+/* ------------------------------------------------------------------ mistakes */
+
+.vb-mistake { display: flex; align-items: center; gap: 30px; font-size: 42px; }
+.vb-page[data-layout='scene'] .vb-mistake { font-size: 34px; }
+.vb-wrong { position: relative; color: var(--vb-omer); padding: 4px 14px; }
+.vb-wrong-tex { display: inline-block; }
+.vb-cross { position: absolute; inset: -6px -4px; width: calc(100% + 8px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
+.vb-cross line { stroke: var(--vb-error); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.vb-fix { display: flex; align-items: center; gap: 22px; color: var(--vb-result); }
+.vb-fix-arrow { color: var(--vb-muted); font-size: 0.8em; }
+
+/* ------------------------------------------------------------------ formula sheet */
+
+.vb-sheet { width: 1040px; transform-origin: center; }
+.vb-sheet-title { font-size: 46px; font-weight: 700; color: var(--vb-result); margin-bottom: 28px; text-align: center; }
+/* the pages of a long sheet share one place: each leaves as the next comes in */
+.vb-sheet-pages { display: grid; }
+.vb-sheet-pages > ul { grid-area: 1 / 1; }
+.vb-sheet ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.vb-sheet li {
+  display: flex; align-items: baseline; gap: 20px; font-size: 30px; line-height: 1.3;
+  padding: 14px 24px; border-radius: 14px; background: rgb(255 255 255 / 0.045);
+  border-inline-start: 4px solid var(--vb-data);
+}
+.vb-sheet-label { color: var(--vb-muted); flex: none; }
+.vb-sheet-formula { font-size: 1.15em; color: var(--vb-text); }
+.vb-sheet-note { color: var(--vb-muted); }
+.vb-sheet-body { color: var(--vb-muted); }
+.vb-sheet-body .vb-math { color: var(--vb-text); font-size: 1.1em; margin-inline: 0.12em; }
+/* longer sheets: tighter rows (6–7 entries), then two columns (8 and up) so all of it fits the board */
+.vb-sheet[data-size='m'] .vb-sheet-title { margin-bottom: 18px; }
+.vb-sheet[data-size='m'] ul { gap: 10px; }
+.vb-sheet[data-size='m'] li { font-size: 27px; padding: 9px 22px; }
+.vb-sheet[data-size='l'] { width: 1180px; }
+.vb-sheet[data-size='l'] .vb-sheet-title { margin-bottom: 18px; }
+.vb-sheet[data-size='l'] ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.vb-sheet[data-size='l'] li { font-size: 23px; padding: 9px 18px; gap: 14px; flex-wrap: wrap; }
+
+/* ------------------------------------------------------------------ scenes */
+
+.vb-scene { position: relative; flex: none; transform-origin: center; }
+.vb-scene-svg { position: absolute; inset: 0; overflow: visible; }
+.vb-label { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; line-height: 1; }
+.vb-scene-label { font-size: 22px; }
+
+.vb-stroke { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: color calc(300ms / var(--vb-rate)) ease; }
+.vb-stroke[data-dashed] { stroke-dasharray: 7 7; }
+.vb-stroke[data-hi] { filter: drop-shadow(0 0 6px color-mix(in srgb, currentColor 60%, transparent)); }
+.vb-scene-svg [data-role='text'] { color: var(--vb-text); }
+
+.vb-dot { fill: currentColor; transform-box: fill-box; transform-origin: center; }
+.vb-dot[data-ring] { stroke: currentColor; stroke-width: 10; stroke-opacity: 0.25; }
+
+.vb-box {
+  fill: rgb(255 255 255 / 0.04); stroke: currentColor; stroke-width: 2;
+  transform-box: fill-box; transform-origin: center;
+  transition: fill calc(300ms / var(--vb-rate)) ease, opacity calc(300ms / var(--vb-rate)) ease, color calc(300ms / var(--vb-rate)) ease;
+}
+.vb-box[data-dashed] { stroke-dasharray: 6 6; }
+.vb-box[data-role='result'] { fill: none; stroke-width: 3; }
+.vb-box[data-role='accent'] { fill: color-mix(in srgb, var(--vb-accent) 8%, transparent); }
+.vb-box[data-state='on'] { color: var(--vb-accent); fill: color-mix(in srgb, var(--vb-accent) 14%, transparent); }
+.vb-box[data-state='off'] { opacity: 0.4; }
+.vb-bar {
+  fill: currentColor; fill-opacity: 0.85; transform-box: fill-box;
+  transition: color calc(350ms / var(--vb-rate)) ease, opacity calc(350ms / var(--vb-rate)) ease;
+}
+.vb-bar[data-dim] { opacity: 0.3; }
+.vb-area { fill: currentColor; stroke: none; transition: color calc(300ms / var(--vb-rate)) ease; }
+.vb-scene-label [data-role] { transition: color calc(300ms / var(--vb-rate)) ease; }
+
+/* ------------------------------------------------------------------ entrances
+   Every entrance is a CSS animation whose delay the board sets from the video clock (a negative
+   delay = already partway through). All durations follow the playback speed. */
+
+.vb-a-in { animation: vb-in calc(480ms / var(--vb-rate)) var(--vb-out) both; }
+.vb-a-pop { animation: vb-pop calc(420ms / var(--vb-rate)) var(--vb-out) both; }
+.vb-a-drop { animation: vb-drop calc(520ms / var(--vb-rate)) var(--vb-out) both; transform-box: fill-box; }
+.vb-a-fade { animation: vb-fade calc(400ms / var(--vb-rate)) ease both; }
+/* a bar grows out of the axis (its transform-origin is set at the axis) */
+.vb-a-grow { animation: vb-grow calc(560ms / var(--vb-rate)) var(--vb-out) both; }
+.vb-a-draw { stroke-dasharray: 1; animation: vb-draw calc(520ms / var(--vb-rate)) var(--vb-move) both; }
+.vb-a-move { animation: vb-move calc(1000ms / var(--vb-rate)) var(--vb-move) both; }
+/* handwriting: a formula is revealed left to right */
+.vb-a-write { display: inline-block; animation: vb-write calc(800ms / var(--vb-rate)) cubic-bezier(0.4, 0.1, 0.4, 1) both; }
+.vb-a-dim { animation: vb-dim calc(600ms / var(--vb-rate)) ease both; }
+.vb-a-leave { animation: vb-leave calc(450ms / var(--vb-rate)) ease both; pointer-events: none; }
+
+@keyframes vb-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes vb-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes vb-drop { from { opacity: 0; transform: translateY(-38px); } }
+@keyframes vb-fade { from { opacity: 0; } }
+@keyframes vb-grow { from { transform: scaleY(0.02); } }
+@keyframes vb-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes vb-move { from { transform: translate(var(--dx), var(--dy)); } }
+@keyframes vb-write { from { clip-path: inset(-20% 100% -20% -2%); } to { clip-path: inset(-20% -2% -20% -2%); } }
+@keyframes vb-dim { to { opacity: 0.42; } }
+@keyframes vb-leave { to { opacity: 0; } }
+
+/* a paused video holds every motion where it is */
+.vb-board[data-playing='false'] * { animation-play-state: paused !important; }
+
+/* reduced motion: things still appear in step with the words, but fade in instead of moving */
+@media (prefers-reduced-motion: reduce) {
+  .vb-a-in, .vb-a-pop, .vb-a-drop, .vb-a-move, .vb-a-write, .vb-a-grow, .vb-board .vb-part[data-shown] { animation-name: vb-fade; }
+  .vb-a-draw { animation-name: vb-fade; stroke-dasharray: none; }
+  .vb-notes-inner { transition: none; }
+}
+:root[data-motion='reduced'] :is(.vb-a-in, .vb-a-pop, .vb-a-drop, .vb-a-move, .vb-a-write, .vb-a-grow) { animation-name: vb-fade; }
+:root[data-motion='reduced'] .vb-board .vb-part[data-shown] { animation-name: vb-fade; }
+:root[data-motion='reduced'] .vb-a-draw { animation-name: vb-fade; stroke-dasharray: none; }

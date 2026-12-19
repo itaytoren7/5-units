@@ -7,6 +7,7 @@
     python3 make_podcast.py --only 1א       # פרק אחד לבדיקה
     python3 make_podcast.py                 # כל הפרקים
     python3 make_podcast.py --captions      # רק כתוביות, לפרקים שכבר קיימים (בלי מפתח API)
+    python3 make_podcast.py --voice         # רק הקול (עוצמה וצורת פה, לדמויות באתר), בלי לגעת בשורות
 
 הקבצים נשמרים ישר לתיקייה שהאתר מגיש: public/podcast/episodes.
 שם נוצרים ep-1a.mp3, ep-1a.captions.json ו-episodes.json (רשימת הפרקים שהאתר קורא).
@@ -32,7 +33,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from captions import build_captions, decode_to_pcm, make_cues, write_captions  # noqa: E402
+from captions import build_captions, decode_to_pcm, make_cues, voice_levels, write_captions  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # הגדרות שאפשר לשנות
@@ -265,6 +266,25 @@ def captions_from_audio(episode, audio_path: Path, captions_path: Path):
     return captions
 
 
+def add_voice(episode, out_dir: Path) -> None:
+    """מוסיף לקובץ הכתוביות הקיים את עוצמת הקול לאורך הפרק. השורות והזמנים שלהן לא משתנים."""
+    slug = episode["slug"]
+    captions_path = out_dir / f"{slug}.captions.json"
+    existing = [p for p in (out_dir / f"{slug}.mp3", out_dir / f"{slug}.m4a", out_dir / f"{slug}.wav") if p.exists()]
+    if not existing or not captions_path.exists():
+        print(f"{episode['id']}: אין אודיו או כתוביות, מדלגים.")
+        return
+    pcm = decode_to_pcm(existing[0])
+    if pcm is None:
+        print(f"{episode['id']}: אין כלי לפענוח האודיו (ffmpeg או afconvert).")
+        return
+    captions = json.loads(captions_path.read_text(encoding="utf-8"))
+    captions["voice"] = voice_levels(pcm)
+    write_captions(captions_path, captions)
+    shapes = "עם צורות פה" if "shapes" in captions["voice"] else "בלי צורות פה (אין numpy)"
+    print(f"{episode['id']}: נוספה עוצמת הקול ({len(captions['voice']['levels'])} ערכים, {shapes})")
+
+
 def build_episode(client, episode, out_dir: Path, previous=None, force=False, captions_only=False) -> dict:
     """יוצר (או משלים) פרק אחד ומחזיר את הרשומה שלו לרשימת הפרקים."""
     slug = episode["slug"]
@@ -352,6 +372,7 @@ def main():
     parser.add_argument("--list", action="store_true", help="הצגת תתי-הפרקים בלבד")
     parser.add_argument("--force", action="store_true", help="ליצור מחדש גם פרקים שכבר קיימים")
     parser.add_argument("--captions", action="store_true", help="ליצור רק כתוביות לפרקים שהאודיו שלהם כבר קיים (בלי הקראה ובלי מפתח)")
+    parser.add_argument("--voice", action="store_true", help="להוסיף לכתוביות הקיימות רק את עוצמת הקול (בשביל הדמויות באתר)")
     parser.add_argument("--script", default=SCRIPT_FILE, help="נתיב לקובץ התסריט")
     args = parser.parse_args()
 
@@ -388,6 +409,10 @@ def main():
 
     out_dir = OUT_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
+    if args.voice:
+        for episode in episodes:
+            add_voice(episode, out_dir)
+        return
     client = None if args.captions else make_client()
     index = {k: v for k, v in load_index(out_dir).items() if k not in SKIP}
 
