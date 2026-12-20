@@ -167,7 +167,7 @@ describe('35581 short questions – structure', () => {
       expect(all.has(topic), topic).toBe(true);
     }
     const subtopics = new Set(shortProblems.flatMap((problem) => problem.subtopicIds));
-    for (const id of ['word-motion', 'word-work-rate', 'word-percentages', 'probability-conditional', 'probability-binomial', 'induction-sums', 'induction-recursive']) {
+    for (const id of ['word-work-rate', 'word-percentages', 'probability-conditional', 'probability-binomial', 'induction-sums', 'induction-recursive']) {
       expect(subtopics.has(id), id).toBe(true);
     }
   });
@@ -243,16 +243,15 @@ describe('35581-1-201 – probability / geometric series / median / tangent', ()
   });
 });
 
-describe('35581-1-202 – delayed train / induction / chords / sign-changing area', () => {
-  it('a: 240 km, 20 min stop at half way, +18 km/h, arrives on time (simulation)', () => {
-    const arrival = (v: number) => {
-      const t1 = 120 / v;
-      const position: RealFn = (t) => (t <= t1 ? v * t : t <= t1 + 1 / 3 ? 120 : 120 + (v + 18) * (t - t1 - 1 / 3));
-      return bisect((t) => position(t) - 240, 0, 1000);
-    };
-    const roots = findRoots((v) => arrival(v) - 240 / v, 5, 400, 800);
-    expect(roots.length).toBe(1);
-    expectAnswer('35581-1-202-a', roots[0], 6);
+describe('35581-1-202 – price cut and revenue / induction / chords / sign-changing area', () => {
+  it('a: price 80 cut by p%, units sold up by 2p%, revenue up 12%, new price above 60', () => {
+    const N = 1000;
+    const revenue = (p: number) => 80 * (1 - p / 100) * N * (1 + (2 * p) / 100);
+    const roots = findRoots((p) => revenue(p) - 1.12 * 80 * N, 0, 100, 2000);
+    expect(roots.length).toBe(2);
+    const valid = roots.filter((p) => 80 * (1 - p / 100) > 60);
+    expect(valid.length).toBe(1);
+    expectAnswer('35581-1-202-a', valid[0], 6);
   });
 
   it('b: the sum formula and the induction step hold (direct summation)', () => {

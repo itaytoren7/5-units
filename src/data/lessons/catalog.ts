@@ -12,7 +12,7 @@ export const chapters: Chapter[] = [
   { id: 'calculus', questionnaire: '35581', title: 'חדו״א של פולינום, מנה, שורש ופונקציות טריגונומטריות', description: 'נגזרות, חקירה, בעיות קיצון גאומטריות וגרפיות, אינטגרלים ושטחים. שאלות 6, 7 ו-8 בשאלון 571.', topicIds: ['differential-calculus', 'integral-calculus'], slots: [6, 7, 8] },
   { id: 'sequences', questionnaire: '35581', title: 'סדרות', description: 'סדרה הנדסית סופית ואינסופית וכלל נסיגה. שאלה 3 בשאלון 571 (יחד עם אינדוקציה). הסדרה החשבונית לא בבחינה.', topicIds: ['sequences'], slots: [2] },
   { id: 'probability', questionnaire: '35581', title: 'הסתברות', description: 'חוקי ההסתברות, עצים, טבלאות, תלות והתפלגות בינומית. שאלה 2 בשאלון 571.', topicIds: ['probability'], slots: [3] },
-  { id: 'word-problems', questionnaire: '35581', title: 'בעיות מילוליות', description: 'בעיות תנועה, אחוזים והספק. בשאלון 571 אין שאלה מילולית נפרדת, אבל הנושא יכול להופיע בסעיפים הקצרים של שאלה 1.', topicIds: ['word-problems'], slots: [1] },
+  { id: 'word-problems', questionnaire: '35581', title: 'בעיות מילוליות', description: 'בעיות אחוזים והספק. בשאלון 571 אין שאלה מילולית נפרדת, אבל הנושא יכול להופיע בסעיפים הקצרים של שאלה 1.', topicIds: ['word-problems'], slots: [1] },
 ];
 
 interface Options {
@@ -43,6 +43,7 @@ function lesson(chapterId: ChapterId, id: string, title: string, status: LessonS
 }
 
 const OUT_2026 = 'לא בבחינה לפי המיקוד של 2027. מוצג לידיעה בלבד.';
+const MOTION_OUT = 'הוצא לבקשתך: בעיות תנועה לא נלמדות. מוצג לידיעה בלבד.';
 const PENDING = 'הנושא בבחינה לפי המיקוד של 2027. לשיעור הזה אין עדיין תרגילים משלו; התרגול נמצא בסט לתרגול בנושא.';
 
 const G = 'euclidean-geometry';
@@ -154,11 +155,11 @@ export const lessonCatalog: LessonMeta[] = [
   lesson(P, 'prob-advanced', 'שאלות מתקדמות לעבודה עצמית', 'in', ['probability-conditional', 'probability-trees', 'probability-binomial'], [3], { kind: 'review' }),
 
   // בעיות מילוליות
-  lesson(W, 'word-motion', 'בעיות תנועה', 'in', ['word-motion'], [1], { note: 'נשאר במפורש במיקוד.' }),
-  lesson(W, 'word-motion-advanced', 'בעיות תנועה: תרגילים מתקדמים', 'in', ['word-motion'], [1]),
+  lesson(W, 'word-motion', 'בעיות תנועה', 'out-2026', ['word-motion'], [1], { note: MOTION_OUT }),
+  lesson(W, 'word-motion-advanced', 'בעיות תנועה: תרגילים מתקדמים', 'out-2026', ['word-motion'], [1], { note: MOTION_OUT }),
   lesson(W, 'word-work', 'בעיות הספק', 'pending', ['word-work-rate'], [1], { note: PENDING, setId: 'word-work-rate' }),
   lesson(W, 'word-work-advanced', 'בעיות הספק: תרגילים מתקדמים', 'pending', ['word-work-rate'], [1], { note: PENDING, setId: 'word-work-rate' }),
-  lesson(W, 'word-motion-practice', 'בעיות תנועה: שאלות לעבודה עצמית', 'in', ['word-motion'], [1], { kind: 'review' }),
+  lesson(W, 'word-motion-practice', 'בעיות תנועה: שאלות לעבודה עצמית', 'out-2026', ['word-motion'], [1], { kind: 'review', note: MOTION_OUT }),
   lesson(W, 'word-work-practice', 'בעיות הספק: שאלות לעבודה עצמית', 'pending', ['word-work-rate'], [1], { note: PENDING, setId: 'word-work-rate' }),
   lesson(W, 'word-percentages', 'בעיות אחוזים', 'in', ['word-percentages'], [1], { extra: true, note: 'לא פרק נפרד בספר, אבל שאלות אחוזים יכולות להופיע בשאלה 1 ובכל נושא אחר.' }),
 ];

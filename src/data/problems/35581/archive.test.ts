@@ -111,9 +111,6 @@ const exactly = (n: number, k: number, p: number) => enumerateProbability(trials
 /** The Wikibooks pages (paths under "פתרונות מבחני בגרות/") imported into the archive. */
 const BOOK_PATH = 'מתמטיקה תיכונית/מתמטיקה לבגרות/פתרונות מבחני בגרות/';
 const importedPages: Record<string, string> = {
-  '35581-1-101': 'אינטרני/קיץ א, תשס"ט (ניסוי)/035806/תרגיל 3',
-  '35581-1-102': 'אינטרני/קיץ, תשע"ז/035806/תרגיל 1',
-  '35581-1-103': 'אינטרני/קיץ מועד א, תשע"ו/035806/תרגיל 1',
   '35581-2-101': 'אינטרני/קיץ, תשע"ז/035806/תרגיל 2',
   '35581-3-101': 'אינטרני/חורף, תשע"ד/035806/תרגיל 3',
   '35581-3-102': 'אינטרני/חורף, תשע"ה/035806/תרגיל 3',
@@ -202,90 +199,6 @@ describe('archive (Wikibooks 035806) – structure', () => {
       expect(item.figureSvg).toContain('viewBox="0 0 320 240"');
       expect(item.figureSvg).not.toMatch(/<svg[^>]*\s(width|height)=/);
     }
-  });
-});
-
-describe('archive slot 1 – motion problems (simulation)', () => {
-  it('35581-1-101 (two speeds for every 0<m<5; |x1-x2|<11 exactly when 4<m<5)', () => {
-    for (let i = 1; i < 100; i += 1) {
-      const m = i / 20;
-      // second rider's speed x: rider 1 arrives after 45/(x+m) h, rider 2 has then ridden one hour less and is 25 km from B.
-      const story = (x: number) => x * (45 / (x + m) - 1) - 20;
-      const roots = findRoots(story, 0.01, 45 - m - 0.01, 20000);
-      expect(roots.length).toBe(2);
-      for (const x of roots) {
-        const firstArrival = 45 / (x + m);
-        expect(firstArrival).toBeGreaterThan(1);
-        expect(45 - x * (firstArrival - 1)).toBeCloseTo(25, 6);
-      }
-      const delta = m * m - 130 * m + 625;
-      expect(roots[0]).toBeCloseTo((25 - m - Math.sqrt(delta)) / 2, 6);
-      expect(roots[1]).toBeCloseTo((25 - m + Math.sqrt(delta)) / 2, 6);
-      if (i !== 80) expect(Math.abs(roots[1] - roots[0]) < 11).toBe(m > 4);
-    }
-  });
-
-  /** Noga: four equal quarters at speeds 5, 10, 20, 40 km/h; her km-position t hours after 8:00. */
-  function nogaPosition(length: number, t: number): number {
-    let position = 0;
-    let time = 0;
-    for (const speed of [5, 10, 20, 40]) {
-      const duration = length / 4 / speed;
-      if (t <= time + duration) return position + speed * (t - time);
-      position += length / 4;
-      time += duration;
-    }
-    return length;
-  }
-
-  it('35581-1-102-a', () => {
-    const totalTime = (length: number) => [5, 10, 20, 40].reduce((sum, speed) => sum + length / 4 / speed, 0);
-    expectAnswer('35581-1-102-a', bisect((length) => totalTime(length) - 3.75, 1, 200));
-  });
-
-  it('35581-1-102-b (first meeting simulated)', () => {
-    const length = 40;
-    const danielSpeed = length / 2; // 9:45 → 11:45
-    let meeting = Number.NaN;
-    for (let t = 1.75; t <= 3.75; t += 1e-5) {
-      if (danielSpeed * (t - 1.75) >= nogaPosition(length, t) - 1e-9) {
-        meeting = t;
-        break;
-      }
-    }
-    expect(8 + meeting).toBeCloseTo(10.5, 4);
-    const place = nogaPosition(length, meeting);
-    expect(place).toBeCloseTo(15, 3);
-    expect(Math.floor(place / (length / 4)) + 1).toBe(2);
-    expect(section('35581-1-102-b').finalAnswer).toContain('10:30');
-  });
-
-  /** Distance first − second, t hours after departure, for second-car speed x. */
-  function carGap(x: number, t: number): number {
-    const first = t <= 1.5 ? (x + 25) * t : 1.5 * (x + 25) + ((x + 25) / 2) * (t - 1.5);
-    return first - x * t;
-  }
-
-  function arrivalDifference(x: number): number {
-    const firstTime = 1.5 + (300 - 1.5 * (x + 25)) / ((x + 25) / 2);
-    return firstTime - 300 / x;
-  }
-
-  it('35581-1-103-a', () => {
-    const roots = findRoots((x) => arrivalDifference(x) - 0.5, 20, 170, 15000);
-    expect(roots.length).toBe(2);
-    expect(roots[0]).toBeCloseTo(50, 6);
-    expectAnswer('35581-1-103-a', roots.filter((x) => x > 60)[0], 6);
-  });
-
-  it('35581-1-103-b (distance of 12.5 km before the overtaking)', () => {
-    const x = 75;
-    const overtaking = findRoots((t) => carGap(x, t), 0.1, 4, 4000)[0];
-    expect(overtaking).toBeCloseTo(3, 6);
-    const times = findRoots((t) => carGap(x, t) - 12.5, 0.01, overtaking, 4000);
-    expect(times.length).toBe(2);
-    expect(times[0]).toBeCloseTo(0.5, 6);
-    expect(times[1]).toBeCloseTo(2.5, 6);
   });
 });
 
