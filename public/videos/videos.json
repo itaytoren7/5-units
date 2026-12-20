@@ -626,42 +626,6 @@
    "timeline": "6f-3.timeline.json"
   },
   {
-   "id": "7a-1",
-   "subchapter": "7א",
-   "subchapterTitle": "שאלות תנועה",
-   "chapter": 7,
-   "chapterTitle": "שאלות מילוליות",
-   "index": 1,
-   "title": "הטבלה, מפגש והשגה",
-   "duration": 250.72,
-   "audio": "7a-1.m4a",
-   "timeline": "7a-1.timeline.json"
-  },
-  {
-   "id": "7a-2",
-   "subchapter": "7א",
-   "subchapterTitle": "שאלות תנועה",
-   "chapter": 7,
-   "chapterTitle": "שאלות מילוליות",
-   "index": 2,
-   "title": "איחורים, הלוך ושוב, מסלול מעגלי וזרם",
-   "duration": 268.78,
-   "audio": "7a-2.m4a",
-   "timeline": "7a-2.timeline.json"
-  },
-  {
-   "id": "7a-3",
-   "subchapter": "7א",
-   "subchapterTitle": "שאלות תנועה",
-   "chapter": 7,
-   "chapterTitle": "שאלות מילוליות",
-   "index": 3,
-   "title": "דוגמה בסגנון בגרות, טעויות וסיכום",
-   "duration": 223.73,
-   "audio": "7a-3.m4a",
-   "timeline": "7a-3.timeline.json"
-  },
-  {
    "id": "7b-1",
    "subchapter": "7ב",
    "subchapterTitle": "שאלות אחוזים",

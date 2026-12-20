@@ -15,7 +15,7 @@ missing() { npm run -s build:video "$1" -- --dry 2>&1 | grep -oE '[0-9]+ to synt
 {
   echo "=== $(date '+%Y-%m-%d %H:%M')"
   done_today=()
-  for s in 1a 1b 1c 1d 2a 2b 2c 3a 3b 3c 3d 4a 4b 5a 5b 5c 6a 6b 6c 6d 6e 6f 7a 7b 7c 8a 8b 8c 9a 9b 9c 9d 10a 10b; do
+  for s in 1a 1b 1c 1d 2a 2b 2c 3a 3b 3c 3d 4a 4b 5a 5b 5c 6a 6b 6c 6d 6e 6f 7b 7c 8a 8b 8c 9a 9b 9c 9d 10a 10b; do
     [ "$(missing "$s")" = "0" ] && continue
     npm run -s build:video "$s" 2>&1 | grep -E '→|quota|rror|402|kept, listen' | grep -v '^\s*at ' | cut -c1-200
     if [ "$(missing "$s")" = "0" ]; then done_today+=("$s"); else echo "stopped at $s ($(missing "$s") lines left)"; break; fi
