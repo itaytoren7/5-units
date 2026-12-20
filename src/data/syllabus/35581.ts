@@ -50,7 +50,7 @@ export const questionnaire35581: Questionnaire = {
       { id: 'alg-polynomial-division', title: 'חילוק פולינום בפולינום ליניארי', status: 'in' },
     ] },
     { id: 'word-problems', title: 'שאלות מילוליות', subtopics: [
-      { id: 'word-motion', title: 'שאלות תנועה', status: 'in' },
+      { id: 'word-motion', title: 'שאלות תנועה', status: 'out-2026' },
       { id: 'word-work-rate', title: 'שאלות הספק', status: 'in' },
       { id: 'word-percentages', title: 'שאלות עם אחוזים (יכולות להופיע בכל הנושאים)', status: 'in' },
     ] },

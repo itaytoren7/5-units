@@ -37,7 +37,6 @@ const TARGET_LESSONS = [
   'ag-line-equation',
   'ag-slope-parallel',
   'ag-perpendicular',
-  'word-motion',
   'word-percentages',
 ];
 
@@ -622,27 +621,6 @@ const checks: Record<string, () => void> = {
     const [m, n] = ex('ag-perpendicular-os4').answers!.map((a) => a.value);
     expect(m * -0.01).toBeCloseTo(-1, 12);
     expect(m * 1 + n).toBeCloseTo(2, 12);
-  },
-
-  // ───────── word-motion (simulated positions) ─────────
-  'word-motion-os1': () => {
-    const gap = (t: number) => 450 * t - -550 * t; // positions on opposite sides of the start
-    expectAnswers('word-motion-os1', [bisect((t) => gap(t) - 4000, 0, 100)]);
-  },
-  'word-motion-os2': () => {
-    const ben = (t: number) => 4 * t; // t = hours since Ben left
-    const amanda = (t: number) => (t < 1.5 ? 0 : 6 * (t - 1.5));
-    const meet = bisect((t) => amanda(t) - ben(t), 1.5, 100);
-    expectAnswers('word-motion-os2', [meet - 1.5]);
-  },
-  'word-motion-os3': () => {
-    const fast = bisect((t) => 20 * t + 12 * (4.5 - t) - 70, 0, 4.5);
-    expectAnswers('word-motion-os3', [20 * fast]);
-  },
-  'word-motion-os4': () => {
-    const gap = (v: number) => 2 * v - -(2.5 * (v - 7)); // pickup east for 2 h, jeep west for 2.5 h
-    const v = bisect((s) => gap(s) - 306.5, 7, 300);
-    expectAnswers('word-motion-os4', [v, v - 7]);
   },
 
   // ───────── word-percentages ─────────
