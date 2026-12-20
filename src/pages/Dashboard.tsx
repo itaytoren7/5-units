@@ -23,6 +23,7 @@ import { useMotivation } from '../motivation/store';
 import { useStore } from '../state/store';
 import { examNumber } from '@/lib/questionnaires';
 import { CountUp } from '../motion/components';
+import { StartPracticeButton } from '../journal/StartPracticeButton';
 
 function greeting(now = new Date()): string {
   const hour = now.getHours();
@@ -209,7 +210,8 @@ export function Dashboard() {
               {practiced > 0 ? `תרגלתם עד עכשיו ${practiced} תרגילים.` : 'המקום הכי טוב להתחיל בו: מפת הלמידה.'}
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <Button variant="primary" size="lg" to="/learn" icon={<GraduationCap size={18} />}>
+              <StartPracticeButton />
+              <Button size="lg" to="/learn" icon={<GraduationCap size={18} />}>
                 לשיעורים
               </Button>
               <Button size="lg" to="/syllabus" icon={<BookOpen size={18} />}>

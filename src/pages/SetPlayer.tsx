@@ -11,6 +11,7 @@ import { useReadAloud } from '../sets/speech';
 import { loadSets, recordOutcome, resetSet, setCurrentExercise, setSpeechRate, useSetsState, type SectionOutcome } from '../sets/storage';
 import { useStore } from '../state/store';
 import { ScoreReveal } from '../motion/components';
+import { JournalSetBridge } from '../journal/JournalSetBridge';
 import { NotFound } from './NotFound';
 
 const levelLabels = { 1: 'בסיסי', 2: 'בינוני', 3: 'רמת בגרות' } as const;
@@ -235,6 +236,7 @@ export function SetPlayer() {
     return (
       <>
         <PageHeader eyebrow={<Link to="/sets" className="hover:underline">סטים לתרגול</Link>} title={set.title} description="סיימתם את הסט. כך זה הלך:" />
+        <JournalSetBridge set={set} exercises={exercises} retry={retry} finished={finished} />
         <Card className="mb-5">
           <div className="mb-4 flex items-center gap-4">
             <ScoreReveal percent={percent} className={`text-4xl font-bold tabular-nums ${percent >= 85 ? 'text-green' : percent >= 55 ? 'text-orange' : 'text-red'}`} />
@@ -313,6 +315,8 @@ export function SetPlayer() {
           <ProgressBar percent={Math.round(((index + 1) / exercises.length) * 100)} size="sm" className="flex-1" label={`תרגיל ${index + 1} מתוך ${exercises.length}`} />
         </div>
       </PageHeader>
+
+      <JournalSetBridge set={set} exercises={exercises} retry={retry} finished={finished} />
 
       <div className="mb-4">
         <NoHebrewVoiceNote aloud={aloud} />
